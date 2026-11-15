@@ -1,11 +1,12 @@
-# ORIX & CO — marketing site
+# ORIX & Co. — marketing site
 
-A static three-page site built with plain HTML, CSS and vanilla JS. There is no build step, there are no dependencies and nothing loads from external servers. Every link and asset uses a relative path.
+A static site built with plain HTML, CSS and vanilla JS. There is no build step and every link and asset uses a relative path. The only outside service is Supabase, used by the Account page for sign-in (see "Accounts" below); until you connect it, nothing loads from external servers.
 
 ```
 index.html          Home
 products.html       Products
 institute.html      Institute of Adore
+account.html        Create account / sign in / dashboard (applications and courses)
 404.html            Not-found page (picked up automatically by Netlify, Vercel and GitHub Pages)
 style.css           All styles. Colours, fonts and spacing are CSS variables in :root
 script.js           CONFIG (all copy) at the top, site behaviour below
@@ -13,6 +14,8 @@ assets/logo.svg     The ORIX logo mark (vector, traced from the supplied logo)
 assets/institute/   Adore Institute of Technology logo (transparent WebP, 1600 and 640 px wide)
 assets/products/    Product screenshots (Elements)
 assets/partners/    Partner logos for the marquee (white on transparent)
+assets/vendor/      supabase.js, the Supabase browser library (v2.119.0, MIT), loaded only by account.html
+supabase/schema.sql Database tables and privacy rules. Run once in Supabase
 assets/fonts/       Self-hosted Tinos (Times New Roman–compatible fallback, Apache 2.0)
 favicon.svg, apple-touch-icon.png, og-image.png, robots.txt
 screenshots/        Full-page screenshots of each page at 1440 / 768 / 390px
@@ -66,9 +69,56 @@ Each product row has an abstract panel drawn from the logo's geometry (`visual: 
 
 ### Enquiry form
 
-The form validates in the browser and shows a thank-you message, but nothing is sent yet. See the `TODO` in `initForm()` in `script.js`. The simplest options are:
+This is the short form on the Institute page, separate from accounts. The form validates in the browser and shows a thank-you message, but nothing is sent yet. See the `TODO` in `initForm()` in `script.js`. The simplest options are:
 - **Netlify Forms:** add `name="enquiry" data-netlify="true"` to the `<form>` and post the data with `fetch`.
 - **Formspree** or your own API: `fetch(endpoint, { method: "POST", body: ... })`.
+
+## Accounts
+
+The home page has three buttons: **Apply for training**, **Apply for an internship** and **Work on our products**. Each opens `account.html`, where a visitor creates an account (name, email, password) and their application is saved with it. They can sign in again at any time to see their applications, their status, and any courses you have given them access to.
+
+Until you connect Supabase, the Account page shows "Accounts are coming" and saves nothing.
+
+### Switch it on (about 10 minutes, free)
+
+1. Create a project at supabase.com. Choose a region near your visitors.
+2. Open **SQL Editor → New query**, paste the whole of `supabase/schema.sql`, and press **Run**.
+3. Open **Project Settings → API**. Copy the **Project URL** and the **anon public** key into `BACKEND` at the top of `script.js`:
+   ```js
+   BACKEND: {
+     SUPABASE_URL: "https://abcdefgh.supabase.co",
+     SUPABASE_ANON_KEY: "eyJ...",
+   },
+   ```
+   The anon key is meant to be public. Never put the `service_role` key in this file.
+4. Open **Authentication → URL Configuration**. Set **Site URL** to your live address and add `https://yourdomain.com/account.html` to **Redirect URLs** (add `http://localhost:8000/account.html` too while testing).
+5. Before launch, set up your own email sender under **Authentication → Emails → SMTP Settings**. The built-in sender only allows a few emails an hour, which is fine for testing but not for real sign-ups.
+
+### Where you see people
+
+- **Table Editor → applications_overview**: every application with the person's name, email, what they applied for, status and date.
+- **Table Editor → profiles**: everyone who has an account.
+- **Authentication → Users**: the same people, with last sign-in time, and buttons to send a password reset or delete a user.
+
+To update someone's application, edit `status` in the `applications` table: `received`, `reviewing`, `accepted` or `declined`. They see the change on their dashboard.
+
+### Passwords
+
+Passwords are stored hashed by Supabase. Nobody can read them, including you, and that is deliberate: people reuse passwords, so a readable list would put your users and your company at risk. Someone who forgets theirs uses **Forgot password?** on the Account page, or you send a reset from **Authentication → Users**.
+
+### Giving someone a course
+
+1. Add the course once in the `courses` table: `title`, `description`, and `content_url` (the link the **Open course** button goes to).
+2. When someone has paid, add a row to `enrollments` with their `user_id` (copy it from **Authentication → Users**) and the `course_id`.
+
+Only enrolled people can see a course or its link in their dashboard; the database enforces this, not just the page. Two limits to know about:
+
+- Payment is not built yet. Enrolling is a manual step for now. A payment provider (Razorpay, Stripe) can later add the `enrollments` row automatically.
+- The site protects the *link*, not what is behind it. If `content_url` points to a public page or an unlisted video, anyone who is sent the link can open it. For lessons that must stay private, host them somewhere that checks the login as well (for example Supabase Storage with a private bucket).
+
+### Changing the wording
+
+All Account page text is in `account` in `CONFIG`; the home section is `home.join`. If you rename a track `key` (`training`, `internship`, `projects`), change it in `supabase/schema.sql` too.
 
 ## Run locally
 

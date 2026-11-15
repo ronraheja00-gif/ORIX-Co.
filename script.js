@@ -19,6 +19,14 @@ const CONFIG = {
   PLACEMENT_CLAIM: "Dedicated placement support",
   PLACEMENT_NOTE: "Placement outcomes published transparently.",
 
+  // Accounts: sign-up, sign-in, applications and courses. See README → "Accounts".
+  // Both values come from your Supabase project (Settings → API). The anon key is
+  // meant to be public. NEVER paste the service_role key here.
+  BACKEND: {
+    SUPABASE_URL: "",
+    SUPABASE_ANON_KEY: "",
+  },
+
   meta: {
     home: {
       title: "{name} — Quiet, considered technology",
@@ -32,6 +40,10 @@ const CONFIG = {
       title: "{institute} — {name}",
       description: "Training, mentorship and careers at the {institute}, by {name}",
     },
+    account: {
+      title: "Account — {name}",
+      description: "Create an account or sign in to see your applications and courses at {name}",
+    },
     notfound: {
       title: "Page not found — {name}",
       description: "This page does not exist.",
@@ -42,6 +54,7 @@ const CONFIG = {
     home: "Home",
     products: "Products",
     institute: "{institute}",
+    account: "Account",
     menu: "Menu",
   },
 
@@ -72,6 +85,13 @@ const CONFIG = {
         { value: "Multiple", label: "Podium finishes" },
         { value: "3", label: "Flagship products" },
       ],
+    },
+    // The three "apply" buttons. The rows themselves come from account.tracks.
+    join: {
+      label: "Join us",
+      title: "Three ways in.",
+      body: "Create one account, apply in a minute, and come back to it whenever you like.",
+      cta: "Apply",
     },
     showcase: {
       label: "Products",
@@ -208,6 +228,76 @@ const CONFIG = {
         phone: "Please enter a valid phone number.",
         program: "Please select a program.",
       },
+    },
+  },
+
+  account: {
+    label: "Account",
+    // key is what gets saved with the application. Do not rename the keys
+    // without also changing them in supabase/schema.sql.
+    tracks: [
+      { key: "training", label: "Training", title: "Apply for training", text: "Learn by building, with mentors from the {institute}." },
+      { key: "internship", label: "Internship", title: "Apply for an internship", text: "Spend a season inside the team, working on real releases." },
+      { key: "projects", label: "Work on a product", title: "Work on our products", text: "Join the people building Elements, Netherite and Phantom." },
+    ],
+    noTrack: "Just an account for now",
+    tabs: { signup: "Create account", signin: "Sign in" },
+    fields: {
+      track: "I am applying for",
+      project: "Product",
+      name: "Full name",
+      email: "Email",
+      password: "Password",
+      newPassword: "New password",
+    },
+    show: "Show",
+    hide: "Hide",
+    submit: { signup: "Create account", signin: "Sign in", forgot: "Send reset link" },
+    forgot: "Forgot password?",
+    back: "Back to sign in",
+    resetSubmit: "Save new password",
+    setup: "Accounts are not switched on yet. Please check back soon, or write to {email}.",
+    heads: {
+      signup: { title: "Create your account.", lede: "One account for everything: apply now, then sign in any time to see your applications and courses." },
+      signin: { title: "Welcome back.", lede: "Sign in to see your applications and your courses." },
+      forgot: { title: "Reset your password.", lede: "Enter your email and we will send you a link to choose a new one." },
+      confirm: { title: "Almost there.", lede: "" },
+      reset: { title: "Choose a new password.", lede: "Pick something you do not use anywhere else." },
+      dash: { title: "Hello, {first}.", lede: "Everything you have applied for and every course you have joined, in one place. Only you can see this page." },
+      setup: { title: "Accounts are coming.", lede: "" },
+    },
+    confirm: {
+      title: "Check your inbox.",
+      text: "We sent a confirmation link to {address}. Open it to finish creating your account.",
+      cta: "I have confirmed, sign me in",
+    },
+    dash: {
+      applications: "Your applications",
+      noApplications: "You have not applied for anything yet.",
+      applyMore: "Apply for",
+      applied: "Application sent. We will be in touch.",
+      courses: "Your courses",
+      noCourses: "Courses you join will appear here.",
+      open: "Open course",
+      details: "Your details",
+      since: "Member since",
+      signout: "Sign out",
+    },
+    statuses: { received: "Received", reviewing: "In review", accepted: "Accepted", declined: "Not this time" },
+    messages: {
+      resetSent: "If that email has an account, a reset link is on its way.",
+      passwordSaved: "Password saved.",
+    },
+    errors: {
+      name: "Please enter your name.",
+      email: "Please enter a valid email.",
+      password: "Use at least 8 characters.",
+      passwordMissing: "Please enter your password.",
+      signin: "That email and password do not match.",
+      exists: "That email already has an account. Please sign in.",
+      unconfirmed: "Please confirm your email first. Check your inbox for the link.",
+      duplicate: "You have already applied for this.",
+      generic: "Something went wrong. Please try again.",
     },
   },
 
@@ -571,6 +661,33 @@ const CONFIG = {
           ])
         )
       );
+    },
+
+    join(el) {
+      const J = C.home.join;
+      el.replaceChildren(
+        ...C.account.tracks.map((t, i) =>
+          h("li", { class: "join__item", "data-reveal": "", style: `--d:${i * 110}ms` }, [
+            h("a", { class: "join__link", href: `account.html?apply=${t.key}` }, [
+              h("span", { class: "join__num", "aria-hidden": "true", text: String(i + 1).padStart(2, "0") }),
+              h("span", { class: "join__title", text: tpl(t.title) }),
+              h("span", { class: "join__text", text: tpl(t.text) }),
+              h("span", { class: "cta" }, [h("span", { class: "cta__text", text: J.cta }), arrow()]),
+            ]),
+          ])
+        )
+      );
+    },
+
+    "track-options"(el) {
+      el.replaceChildren(
+        ...C.account.tracks.map((t) => h("option", { value: t.key, text: tpl(t.label) })),
+        h("option", { value: "", text: C.account.noTrack })
+      );
+    },
+
+    "project-options"(el) {
+      el.replaceChildren(...C.products.items.map((p) => h("option", { value: p.name, text: p.name })));
     },
 
     "program-options"(el) {
@@ -1095,6 +1212,238 @@ const CONFIG = {
     });
   }
 
+  /* ---------- accounts (Supabase) ---------- */
+  function initAccount() {
+    const el = doc.querySelector("[data-account]");
+    if (!el) return;
+    const A = C.account;
+    const B = C.BACKEND || {};
+    const $ = (sel) => el.querySelector(sel);
+    const views = [...el.querySelectorAll("[data-view]")];
+    const titleEl = $("[data-account-title]");
+    const ledeEl = $("[data-account-lede]");
+
+    const show = (name, head, extra) => {
+      views.forEach((v) => (v.hidden = v.dataset.view !== name));
+      if (head) {
+        titleEl.textContent = tpl(head.title, extra);
+        ledeEl.textContent = tpl(head.lede, extra);
+        ledeEl.hidden = !head.lede;
+      }
+    };
+
+    if (!B.SUPABASE_URL || !B.SUPABASE_ANON_KEY || !window.supabase) {
+      show("setup", A.heads.setup);
+      return;
+    }
+
+    const sb = window.supabase.createClient(B.SUPABASE_URL, B.SUPABASE_ANON_KEY);
+    const here = location.origin + location.pathname;
+    const params = new URLSearchParams(location.search);
+    const trackOf = (key) => A.tracks.find((t) => t.key === key);
+    const products = C.products.items.map((p) => p.name);
+    const wanted = trackOf(params.get("apply")) ? params.get("apply") : "";
+    const emailOk = (v) => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim());
+    const fmtDate = (d) => new Date(d).toLocaleDateString(undefined, { year: "numeric", month: "short", day: "numeric" });
+    const setError = (field, msg) => {
+      const wrap = field.closest(".field");
+      field.setAttribute("aria-invalid", String(!!msg));
+      wrap.classList.toggle("is-invalid", !!msg);
+      wrap.querySelector(".field__error").textContent = msg || "";
+      return !msg;
+    };
+    const busy = (form, on) => {
+      form.querySelectorAll("button[type=submit]").forEach((b) => (b.disabled = on));
+      form.classList.toggle("is-busy", on);
+    };
+
+    /* --- sign up / sign in / forgot --- */
+    const form = $("[data-auth]");
+    const status = $("[data-auth-status]");
+    const f = form.elements;
+    const projectField = $("[data-project-field]");
+    let mode = "signup";
+
+    const syncProject = () => (projectField.hidden = f.track.value !== "projects");
+    f.track.value = wanted || A.tracks[0].key;
+    if (products.includes(params.get("project"))) f.project.value = params.get("project");
+    f.track.addEventListener("change", syncProject);
+    syncProject();
+
+    const setMode = (next) => {
+      mode = next;
+      form.querySelectorAll("[data-only]").forEach((n) => (n.hidden = n.dataset.only !== mode));
+      form.querySelectorAll("[data-not]").forEach((n) => (n.hidden = n.dataset.not === mode));
+      el.querySelectorAll(".tabs__tab").forEach((t) => t.setAttribute("aria-selected", String(t.dataset.mode === mode)));
+      $("[data-auth-submit]").textContent = A.submit[mode];
+      f.password.autocomplete = mode === "signup" ? "new-password" : "current-password";
+      [f.name, f.email, f.password].forEach((x) => setError(x, ""));
+      status.textContent = "";
+      if (mode === "signup") syncProject();
+      show("auth", A.heads[mode]);
+    };
+    el.querySelectorAll(".tabs__tab").forEach((t) => t.addEventListener("click", () => setMode(t.dataset.mode)));
+    $("[data-forgot]").addEventListener("click", () => setMode("forgot"));
+    $("[data-back]").addEventListener("click", () => setMode("signin"));
+    $("[data-to-signin]").addEventListener("click", () => setMode("signin"));
+
+    const toggle = $("[data-pw-toggle]");
+    toggle.textContent = A.show;
+    toggle.addEventListener("click", () => {
+      const reveal = f.password.type === "password";
+      f.password.type = reveal ? "text" : "password";
+      toggle.textContent = reveal ? A.hide : A.show;
+      toggle.setAttribute("aria-pressed", String(reveal));
+    });
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      status.textContent = "";
+      const email = f.email.value.trim();
+      const password = f.password.value;
+      const name = f.name.value.trim();
+      const checks = [];
+      if (mode === "signup") checks.push([f.name, name.length >= 2 ? "" : A.errors.name]);
+      checks.push([f.email, emailOk(email) ? "" : A.errors.email]);
+      if (mode === "signup") checks.push([f.password, password.length >= 8 ? "" : A.errors.password]);
+      if (mode === "signin") checks.push([f.password, password ? "" : A.errors.passwordMissing]);
+      const bad = checks.filter(([field, msg]) => !setError(field, msg));
+      if (bad.length) return bad[0][0].focus();
+
+      busy(form, true);
+      try {
+        if (mode === "signup") {
+          const track = f.track.value;
+          const { data, error } = await sb.auth.signUp({
+            email,
+            password,
+            options: {
+              emailRedirectTo: here,
+              // Read by the database trigger, which creates the profile and the first application.
+              data: { full_name: name, apply_track: track, apply_project: track === "projects" ? f.project.value : "" },
+            },
+          });
+          if (error) status.textContent = /registered|exists/i.test(error.message) ? A.errors.exists : error.message || A.errors.generic;
+          else if (data.user && data.user.identities && data.user.identities.length === 0) status.textContent = A.errors.exists;
+          else if (!data.session) {
+            $("[data-confirm-text]").textContent = tpl(A.confirm.text, { address: email });
+            show("confirm", A.heads.confirm);
+          }
+          // With a session, onAuthStateChange opens the dashboard.
+        } else if (mode === "signin") {
+          const { error } = await sb.auth.signInWithPassword({ email, password });
+          if (error) status.textContent = /confirm/i.test(error.message) ? A.errors.unconfirmed : A.errors.signin;
+        } else {
+          const { error } = await sb.auth.resetPasswordForEmail(email, { redirectTo: here });
+          status.textContent = error && error.status === 429 ? error.message : A.messages.resetSent;
+        }
+      } catch (err) {
+        status.textContent = A.errors.generic;
+      }
+      busy(form, false);
+      f.password.value = "";
+    });
+
+    /* --- choose a new password (arriving from the reset email) --- */
+    let recovering = false;
+    const resetForm = $("[data-reset]");
+    resetForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const field = resetForm.elements.password;
+      if (!setError(field, field.value.length >= 8 ? "" : A.errors.password)) return field.focus();
+      busy(resetForm, true);
+      const { data, error } = await sb.auth.updateUser({ password: field.value });
+      busy(resetForm, false);
+      if (error) return void ($("[data-reset-status]").textContent = error.message || A.errors.generic);
+      field.value = "";
+      recovering = false;
+      loadDash(data.user, A.messages.passwordSaved);
+    });
+
+    /* --- dashboard --- */
+    const dashStatus = $("[data-dash-status]");
+    const row = (title, meta, side) =>
+      h("li", { class: "dash__row" }, [
+        h("div", null, [h("p", { class: "dash__title", text: title }), meta ? h("p", { class: "dash__meta", text: meta }) : null]),
+        side || null,
+      ]);
+    const empty = (text) => h("li", { class: "dash__empty", text });
+
+    async function loadDash(user, message) {
+      const meta = user.user_metadata || {};
+      const name = (meta.full_name || "").trim();
+      show("dash", A.heads.dash, { first: name.split(/\s+/)[0] || user.email });
+      dashStatus.textContent = message || "";
+
+      $("[data-details]").replaceChildren(
+        ...[[A.fields.name, name || "—"], [A.fields.email, user.email], [A.dash.since, fmtDate(user.created_at)]].flatMap(([k, v]) => [
+          h("dt", { class: "eyebrow", text: k }),
+          h("dd", { text: v }),
+        ])
+      );
+
+      // Row-level security in the database returns only this person's rows.
+      const [apps, enrolled] = await Promise.all([
+        sb.from("applications").select("id, track, project, status, created_at").order("created_at"),
+        sb.from("enrollments").select("created_at, courses(id, title, description, content_url)").order("created_at"),
+      ]);
+      if (apps.error || enrolled.error) dashStatus.textContent = A.errors.generic;
+      const mine = apps.data || [];
+      const label = (a) => (trackOf(a.track) ? tpl(trackOf(a.track).label) : a.track) + (a.project ? ` · ${a.project}` : "");
+
+      $("[data-apps]").replaceChildren(
+        ...(mine.length
+          ? mine.map((a) => row(label(a), fmtDate(a.created_at), h("span", { class: "dash__status eyebrow", "data-status": a.status, text: A.statuses[a.status] || a.status })))
+          : [empty(A.dash.noApplications)])
+      );
+
+      // Everything not yet applied for; "projects" offers one button per product.
+      const has = (track, project) => mine.some((a) => a.track === track && (a.project || "") === project);
+      const options = A.tracks
+        .flatMap((t) => (t.key === "projects" ? products.map((p) => ({ track: t.key, project: p, text: p })) : [{ track: t.key, project: "", text: tpl(t.label) }]))
+        .filter((o) => !has(o.track, o.project));
+      $("[data-apply-more]").replaceChildren(
+        ...(options.length ? [h("p", { class: "eyebrow dash__more", text: A.dash.applyMore })] : []),
+        ...options.map((o) => {
+          const b = h("button", { class: "chip" + (o.track === wanted ? " is-wanted" : ""), type: "button", text: o.text });
+          b.addEventListener("click", async () => {
+            b.disabled = true;
+            const { error } = await sb.from("applications").insert({ track: o.track, project: o.project });
+            loadDash(user, error ? (error.code === "23505" ? A.errors.duplicate : A.errors.generic) : A.dash.applied);
+          });
+          return b;
+        })
+      );
+
+      const courses = (enrolled.data || []).map((r) => r.courses).filter(Boolean);
+      $("[data-courses]").replaceChildren(
+        ...(courses.length
+          ? courses.map((c) => {
+              const safe = /^https?:\/\//i.test(c.content_url || "");
+              const link = safe
+                ? h("a", { class: "cta", href: c.content_url, target: "_blank", rel: "noopener noreferrer" }, [h("span", { class: "cta__text", text: A.dash.open }), arrow()])
+                : null;
+              return row(c.title, c.description, link);
+            })
+          : [empty(A.dash.noCourses)])
+      );
+    }
+
+    $("[data-signout]").addEventListener("click", () => sb.auth.signOut());
+
+    show("loading");
+    sb.auth.onAuthStateChange((event, session) => {
+      if (event === "PASSWORD_RECOVERY") recovering = true;
+      // Deferred: Supabase must not be called from inside this callback.
+      setTimeout(() => {
+        if (recovering && session) show("reset", A.heads.reset);
+        else if (session) {
+          if (event !== "TOKEN_REFRESHED" && event !== "USER_UPDATED") loadDash(session.user);
+        } else setMode(mode === "forgot" ? "signin" : mode);
+      }, 0);
+    });
+  }
+
   /* ---------- boot ---------- */
   applyMeta();
   bindText();
@@ -1107,5 +1456,6 @@ const CONFIG = {
   initShowcase();
   initHero();
   initForm();
+  initAccount();
   scrollToHash();
 })();

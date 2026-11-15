@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Account — ORIX &amp; Co.</title>
+  <meta name="description" content="Create an account or sign in to see your applications and courses at ORIX &amp; Co.">
+  <meta name="theme-color" content="#FAF8F5">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="ORIX &amp; Co.">
+  <meta property="og:title" content="Account — ORIX &amp; Co.">
+  <meta property="og:description" content="Create an account or sign in to see your applications and courses at ORIX &amp; Co.">
+  <meta property="og:url" content="/account.html">
+  <meta property="og:image" content="og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Account — ORIX &amp; Co.">
+  <meta name="twitter:description" content="Create an account or sign in to see your applications and courses at ORIX &amp; Co.">
+  <meta name="twitter:image" content="og-image.png">
+
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+
+  <link rel="preload" href="assets/fonts/tinos-regular-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css">
+  <script src="assets/vendor/supabase.js" defer></script>
+  <script src="script.js" defer></script>
+</head>
+<body data-page="account">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header" data-header>
+    <div class="container header__inner">
+      <a class="brand" href="index.html" data-brand-label="{name} — Home" aria-label="ORIX &amp; Co. — Home"><svg class="brand__mark" viewBox="0 0 370 530" aria-hidden="true" focusable="false"><path fill="#CC111A" d="M0 4 43 110 184 221 327 110 369 4V144L184 287 0 144Z"/><path fill="#CC111A" d="M0 170 163 293 133 330 52 267Z"/><path fill="#CC111A" d="M369 166 315 266 234 333V485L184 528 134 485V331L184 307Z"/><path fill="#A30C14" d="M134 331 184 307V528L134 485Z"/></svg><span class="wordmark" data-brand>ORIX &amp; Co.</span></a>
+      <nav class="nav" aria-label="Primary">
+        <ul class="nav__list">
+          <li><a class="nav__link link" href="index.html" data-c="nav.home">Home</a></li>
+          <li><a class="nav__link link" href="products.html" data-c="nav.products">Products</a></li>
+          <li><a class="nav__link link" href="account.html" data-c="nav.account" aria-current="page">Account</a></li>
+          <li><a class="nav__inst" href="institute.html" data-aria="{institute}" aria-label="Adore Institute of Technology"><img class="inst-logo" src="assets/institute/adore-logo-640.webp" alt="" width="640" height="163" decoding="async"></a></li>
+        </ul>
+      </nav>
+      <button class="menu-toggle" type="button" data-menu-toggle aria-expanded="false" aria-controls="mobile-menu" aria-label="Open menu">
+        <span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <div class="mobile-menu" id="mobile-menu" aria-hidden="true" inert>
+    <nav aria-label="Mobile">
+      <ul class="mobile-menu__list">
+      <li><a href="index.html"><span class="mobile-menu__num">01</span><span data-c="nav.home">Home</span></a></li>
+      <li><a href="products.html"><span class="mobile-menu__num">02</span><span data-c="nav.products">Products</span></a></li>
+      <li><a href="institute.html" data-aria="{institute}" aria-label="Adore Institute of Technology"><span class="mobile-menu__num">03</span><img class="inst-logo" src="assets/institute/adore-logo-640.webp" alt="" width="640" height="163" decoding="async"></a></li>
+      <li><a href="account.html" aria-current="page"><span class="mobile-menu__num">04</span><span data-c="nav.account">Account</span></a></li>
+      </ul>
+    </nav>
+    <p class="mobile-menu__foot"><a class="link" href="mailto:hello@example.com" data-email>hello@example.com</a><div class="mascot-hi mascot-hi--menu" aria-hidden="true"><svg viewBox="430 330 450 546" focusable="false"><g fill="#DC2528" fill-rule="evenodd"><path d="M447 365 513 430V451L614 515 715 451V430L782 365V473L614 573 447 473Z"/><path d="M447 503 614 601 782 503V665H752V705H692L686 714 614 767 542 714 536 705H478V665H447ZM518 620V665H553V620ZM677 620V665H712V620Z"/><path d="M527 733 614 795 703 733 738 810V870H698V833H678V870H646V833H585V870H553V833H532V870H492V810Z"/></g><g class="mascot-hi__arm" fill="#DC2528"><rect x="724" y="752" width="110" height="32"/><rect x="800" y="606" width="34" height="178"/><rect x="792" y="560" width="50" height="50"/><rect x="792" y="532" width="12" height="32"/><rect x="811" y="524" width="12" height="40"/><rect x="830" y="532" width="12" height="32"/><rect x="774" y="578" width="22" height="16"/></g><g class="mascot-hi__lids" fill="#DC2528"><rect x="518" y="620" width="35" height="45"/><rect x="677" y="620" width="35" height="45"/></g></svg><span class="mascot-hi__bubble">hi</span></div></p>
+  </div>
+
+  <main id="main">
+    <section class="section section--ivory account" aria-labelledby="account-title" data-account>
+      <div class="container grid">
+        <div class="apply__intro account__intro">
+          <p class="eyebrow eyebrow--rule" data-c="account.label">Account</p>
+          <h1 class="display" id="account-title" data-account-title>Your account.</h1>
+          <p class="lede" data-account-lede>Create an account to apply, then sign in any time to see your applications and courses.</p>
+          <div class="mascot-hi mascot-hi--account" aria-hidden="true"><svg viewBox="430 330 450 546" focusable="false"><g fill="#DC2528" fill-rule="evenodd"><path d="M447 365 513 430V451L614 515 715 451V430L782 365V473L614 573 447 473Z"/><path d="M447 503 614 601 782 503V665H752V705H692L686 714 614 767 542 714 536 705H478V665H447ZM518 620V665H553V620ZM677 620V665H712V620Z"/><path d="M527 733 614 795 703 733 738 810V870H698V833H678V870H646V833H585V870H553V833H532V870H492V810Z"/></g><g class="mascot-hi__arm" fill="#DC2528"><rect x="724" y="752" width="110" height="32"/><rect x="800" y="606" width="34" height="178"/><rect x="792" y="560" width="50" height="50"/><rect x="792" y="532" width="12" height="32"/><rect x="811" y="524" width="12" height="40"/><rect x="830" y="532" width="12" height="32"/><rect x="774" y="578" width="22" height="16"/></g><g class="mascot-hi__lids" fill="#DC2528"><rect x="518" y="620" width="35" height="45"/><rect x="677" y="620" width="35" height="45"/></g></svg><span class="mascot-hi__bubble">hi</span></div>
+        </div>
+
+        <div class="apply__form account__panel">
+          <noscript><p class="lede">Accounts need JavaScript. Please enable it, or write to us instead.</p></noscript>
+
+          <p class="account__note" data-view="loading" hidden>Loading&hellip;</p>
+
+          <div class="account__note" data-view="setup" hidden>
+            <p data-c="account.setup">Accounts are not switched on yet. Please check back soon.</p>
+          </div>
+
+          <div data-view="auth" hidden>
+            <div class="tabs" role="tablist" aria-label="Account">
+              <button class="tabs__tab" type="button" role="tab" id="tab-signup" data-mode="signup" aria-selected="true" data-c="account.tabs.signup">Create account</button>
+              <button class="tabs__tab" type="button" role="tab" id="tab-signin" data-mode="signin" aria-selected="false" data-c="account.tabs.signin">Sign in</button>
+            </div>
+            <form class="form" data-auth novalidate>
+              <div class="form__row" data-only="signup">
+                <div class="field">
+                  <label class="eyebrow" for="a-track" data-c="account.fields.track">I am applying for</label>
+                  <select id="a-track" name="track" data-render="track-options"></select>
+                  <span class="field__error"></span>
+                </div>
+                <div class="field" data-project-field hidden>
+                  <label class="eyebrow" for="a-project" data-c="account.fields.project">Product</label>
+                  <select id="a-project" name="project" data-render="project-options"></select>
+                  <span class="field__error"></span>
+                </div>
+              </div>
+              <div class="field" data-only="signup">
+                <label class="eyebrow" for="a-name" data-c="account.fields.name">Full name</label>
+                <input id="a-name" name="name" type="text" autocomplete="name" aria-describedby="a-name-error">
+                <span class="field__error" id="a-name-error" aria-live="polite"></span>
+              </div>
+              <div class="field">
+                <label class="eyebrow" for="a-email" data-c="account.fields.email">Email</label>
+                <input id="a-email" name="email" type="email" autocomplete="email" inputmode="email" aria-describedby="a-email-error">
+                <span class="field__error" id="a-email-error" aria-live="polite"></span>
+              </div>
+              <div class="field" data-not="forgot">
+                <label class="eyebrow" for="a-password" data-c="account.fields.password">Password</label>
+                <div class="field__pw">
+                  <input id="a-password" name="password" type="password" autocomplete="new-password" aria-describedby="a-password-error">
+                  <button class="field__toggle eyebrow" type="button" data-pw-toggle aria-controls="a-password" aria-pressed="false">Show</button>
+                </div>
+                <span class="field__error" id="a-password-error" aria-live="polite"></span>
+              </div>
+              <div class="form__foot">
+                <button class="button" type="submit"><span data-auth-submit>Create account</span><svg class="arrow" viewBox="0 0 32 10" aria-hidden="true" focusable="false"><path d="M0 5h31M26.5 1 31 5l-4.5 4"/></svg></button>
+                <button class="textbtn link" type="button" data-forgot data-only="signin" hidden data-c="account.forgot">Forgot password?</button>
+                <button class="textbtn link" type="button" data-back data-only="forgot" hidden data-c="account.back">Back to sign in</button>
+                <p class="form__status" data-auth-status role="status" aria-live="polite"></p>
+              </div>
+            </form>
+          </div>
+
+          <div data-view="confirm" hidden>
+            <h2 class="statement" data-c="account.confirm.title">Check your inbox.</h2>
+            <p class="lede account__gap" data-confirm-text></p>
+            <p class="account__gap"><button class="textbtn link" type="button" data-to-signin data-c="account.confirm.cta">I have confirmed, sign me in</button></p>
+          </div>
+
+          <div data-view="reset" hidden>
+            <form class="form" data-reset novalidate>
+              <div class="field">
+                <label class="eyebrow" for="r-password" data-c="account.fields.newPassword">New password</label>
+                <input id="r-password" name="password" type="password" autocomplete="new-password" aria-describedby="r-password-error">
+                <span class="field__error" id="r-password-error" aria-live="polite"></span>
+              </div>
+              <div class="form__foot">
+                <button class="button" type="submit"><span data-c="account.resetSubmit">Save new password</span><svg class="arrow" viewBox="0 0 32 10" aria-hidden="true" focusable="false"><path d="M0 5h31M26.5 1 31 5l-4.5 4"/></svg></button>
+                <p class="form__status" data-reset-status role="status" aria-live="polite"></p>
+              </div>
+            </form>
+          </div>
+
+          <div class="dash" data-view="dash" hidden>
+            <section class="dash__block" aria-labelledby="dash-apps">
+              <h2 class="eyebrow eyebrow--rule" id="dash-apps" data-c="account.dash.applications">Your applications</h2>
+              <ul class="dash__list" data-apps></ul>
+              <div class="dash__apply" data-apply-more></div>
+              <p class="form__status" data-dash-status role="status" aria-live="polite"></p>
+            </section>
+            <section class="dash__block" aria-labelledby="dash-courses">
+              <h2 class="eyebrow eyebrow--rule" id="dash-courses" data-c="account.dash.courses">Your courses</h2>
+              <ul class="dash__list" data-courses></ul>
+            </section>
+            <section class="dash__block" aria-labelledby="dash-details">
+              <h2 class="eyebrow eyebrow--rule" id="dash-details" data-c="account.dash.details">Your details</h2>
+              <dl class="dash__details" data-details></dl>
+              <button class="button button--ghost" type="button" data-signout><span data-c="account.dash.signout">Sign out</span></button>
+            </section>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer__top">
+        <a class="footer__mark" href="index.html" data-brand-label="{name} — Home" aria-label="ORIX &amp; Co. — Home"><svg class="brand__mark" viewBox="0 0 370 530" aria-hidden="true" focusable="false"><path fill="#CC111A" d="M0 4 43 110 184 221 327 110 369 4V144L184 287 0 144Z"/><path fill="#CC111A" d="M0 170 163 293 133 330 52 267Z"/><path fill="#CC111A" d="M369 166 315 266 234 333V485L184 528 134 485V331L184 307Z"/><path fill="#A30C14" d="M134 331 184 307V528L134 485Z"/></svg><span data-brand="accent">ORIX <span class="amp">&amp;</span> Co.</span></a>
+        <nav class="footer__nav" aria-label="Footer">
+          <ul class="footer__links">
+            <li><a class="link" href="index.html" data-c="nav.home">Home</a></li>
+            <li><a class="link" href="products.html" data-c="nav.products">Products</a></li>
+            <li><a class="link" href="institute.html" data-c="nav.institute">Adore Institute of Technology</a></li>
+            <li><a class="link" href="account.html" data-c="nav.account">Account</a></li>
+          </ul>
+        </nav>
+        <p class="footer__contact">
+          <span class="eyebrow">Contact</span>
+          <a class="footer__email link" href="mailto:hello@example.com" data-email>hello@example.com</a>
+        </p>
+      </div>
+      <div class="footer__bottom">
+        <div class="mascot-hi mascot-hi--footer" aria-hidden="true"><svg viewBox="430 330 450 546" focusable="false"><g fill="#DC2528" fill-rule="evenodd"><path d="M447 365 513 430V451L614 515 715 451V430L782 365V473L614 573 447 473Z"/><path d="M447 503 614 601 782 503V665H752V705H692L686 714 614 767 542 714 536 705H478V665H447ZM518 620V665H553V620ZM677 620V665H712V620Z"/><path d="M527 733 614 795 703 733 738 810V870H698V833H678V870H646V833H585V870H553V833H532V870H492V810Z"/></g><g class="mascot-hi__arm" fill="#DC2528"><rect x="724" y="752" width="110" height="32"/><rect x="800" y="606" width="34" height="178"/><rect x="792" y="560" width="50" height="50"/><rect x="792" y="532" width="12" height="32"/><rect x="811" y="524" width="12" height="40"/><rect x="830" y="532" width="12" height="32"/><rect x="774" y="578" width="22" height="16"/></g><g class="mascot-hi__lids" fill="#DC2528"><rect x="518" y="620" width="35" height="45"/><rect x="677" y="620" width="35" height="45"/></g></svg><span class="mascot-hi__bubble">hi</span></div>
+        <p class="eyebrow">&copy; <span data-year>2026</span> <span data-brand>ORIX &amp; Co.</span> <span data-c="footer.rights">All rights reserved.</span></p>
+        <p class="eyebrow" data-c="TAGLINE">Built by the team behind SuperOrix</p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

@@ -98,10 +98,17 @@
                   <span class="field__error"></span>
                 </div>
               </div>
-              <div class="field" data-only="signup">
-                <label class="eyebrow" for="a-name" data-c="account.fields.name">Full name</label>
-                <input id="a-name" name="name" type="text" autocomplete="name" aria-describedby="a-name-error">
-                <span class="field__error" id="a-name-error" aria-live="polite"></span>
+              <div class="form__row" data-only="signup">
+                <div class="field">
+                  <label class="eyebrow" for="a-name" data-c="account.fields.name">Full name</label>
+                  <input id="a-name" name="name" type="text" autocomplete="name" aria-describedby="a-name-error">
+                  <span class="field__error" id="a-name-error" aria-live="polite"></span>
+                </div>
+                <div class="field">
+                  <label class="eyebrow" for="a-phone" data-c="account.fields.phone">Phone</label>
+                  <input id="a-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" aria-describedby="a-phone-error">
+                  <span class="field__error" id="a-phone-error" aria-live="polite"></span>
+                </div>
               </div>
               <div class="field">
                 <label class="eyebrow" for="a-email" data-c="account.fields.email">Email</label>

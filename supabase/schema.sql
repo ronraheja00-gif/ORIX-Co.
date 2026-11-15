@@ -13,6 +13,7 @@ create table if not exists public.profiles (
   email      text not null default '',
   created_at timestamptz not null default now()
 );
+alter table public.profiles add column if not exists phone text not null default '';
 
 -- 2. What they applied for ---------------------------------------------------
 -- track:   training | internship | projects
@@ -100,8 +101,13 @@ declare
   v_track   text := new.raw_user_meta_data ->> 'apply_track';
   v_project text := left(coalesce(new.raw_user_meta_data ->> 'apply_project', ''), 80);
 begin
-  insert into public.profiles (id, full_name, email)
-  values (new.id, left(coalesce(new.raw_user_meta_data ->> 'full_name', ''), 200), coalesce(new.email, ''))
+  insert into public.profiles (id, full_name, email, phone)
+  values (
+    new.id,
+    left(coalesce(new.raw_user_meta_data ->> 'full_name', ''), 200),
+    coalesce(new.email, ''),
+    left(coalesce(new.raw_user_meta_data ->> 'phone', ''), 30)
+  )
   on conflict (id) do nothing;
 
   if v_track in ('training', 'internship', 'projects') then
@@ -119,12 +125,13 @@ create trigger on_auth_user_created
   after insert on auth.users
   for each row execute function public.handle_new_user();
 
--- 6. One list for you: every application with the person's name and email ----
+-- 6. One list for you: every application with name, email and phone ----------
 -- Open it in the Table Editor (it appears under "applications_overview").
 -- security_invoker keeps the privacy rules above in force for visitors.
-create or replace view public.applications_overview
+drop view if exists public.applications_overview;
+create view public.applications_overview
 with (security_invoker = true) as
-select a.id, p.full_name, p.email, a.track, a.project, a.status, a.created_at
+select a.id, p.full_name, p.email, p.phone, a.track, a.project, a.status, a.created_at
 from public.applications a
 join public.profiles p on p.id = a.user_id
 order by a.created_at desc;

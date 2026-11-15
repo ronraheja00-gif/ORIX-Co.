@@ -16,6 +16,7 @@ assets/products/    Product screenshots (Elements)
 assets/partners/    Partner logos for the marquee (white on transparent)
 assets/vendor/      supabase.js, the Supabase browser library (v2.119.0, MIT), loaded only by account.html
 supabase/schema.sql Database tables and privacy rules. Run once in Supabase
+supabase/email-confirm-signup.html  Welcome email shown to new sign-ups (paste into Supabase)
 assets/fonts/       Self-hosted Tinos (Times New Roman–compatible fallback, Apache 2.0)
 favicon.svg, apple-touch-icon.png, og-image.png, robots.txt
 screenshots/        Full-page screenshots of each page at 1440 / 768 / 390px
@@ -75,7 +76,7 @@ This is the short form on the Institute page, separate from accounts. The form v
 
 ## Accounts
 
-The home page has three buttons: **Apply for training**, **Apply for an internship** and **Work on our products**. Each opens `account.html`, where a visitor creates an account (name, email, password) and their application is saved with it. They can sign in again at any time to see their applications, their status, and any courses you have given them access to.
+The home page has three buttons: **Apply for training**, **Apply for an internship** and **Work on our products**. Each opens `account.html`, where a visitor creates an account (name, phone, email, password) and their application is saved with it. They can sign in again at any time to see their applications, their status, and any courses you have given them access to.
 
 Until you connect Supabase, the Account page shows "Accounts are coming" and saves nothing.
 
@@ -92,19 +93,20 @@ Until you connect Supabase, the Account page shows "Accounts are coming" and sav
    ```
    The anon key is meant to be public. Never put the `service_role` key in this file.
 4. Open **Authentication → URL Configuration**. Set **Site URL** to your live address and add `https://yourdomain.com/account.html` to **Redirect URLs** (add `http://localhost:8000/account.html` too while testing).
-5. Before launch, set up your own email sender under **Authentication → Emails → SMTP Settings**. The built-in sender only allows a few emails an hour, which is fine for testing but not for real sign-ups.
+5. Open **Authentication → Emails → Templates → Confirm signup**. Paste the contents of `supabase/email-confirm-signup.html` (everything below the comment at the top) into the message body and set the subject to "Welcome to ORIX & Co. Confirm your account". Each new person then gets a welcome email listing the email and phone number they signed up with, plus how to reset a forgotten password.
+6. Before launch, set up your own email sender under **Authentication → Emails → SMTP Settings**. The built-in sender only allows a few emails an hour, which is fine for testing but not for real sign-ups.
 
 ### Where you see people
 
-- **Table Editor → applications_overview**: every application with the person's name, email, what they applied for, status and date.
-- **Table Editor → profiles**: everyone who has an account.
+- **Table Editor → applications_overview**: every application with the person's name, email, phone, what they applied for, status and date.
+- **Table Editor → profiles**: everyone who has an account, with name, email and phone. Use **Export → CSV** at the top of the table to download the list for Excel or Google Sheets.
 - **Authentication → Users**: the same people, with last sign-in time, and buttons to send a password reset or delete a user.
 
 To update someone's application, edit `status` in the `applications` table: `received`, `reviewing`, `accepted` or `declined`. They see the change on their dashboard.
 
 ### Passwords
 
-Passwords are stored hashed by Supabase. Nobody can read them, including you, and that is deliberate: people reuse passwords, so a readable list would put your users and your company at risk. Someone who forgets theirs uses **Forgot password?** on the Account page, or you send a reset from **Authentication → Users**.
+The welcome email does not contain the password, and Supabase gives email templates no way to include it. Passwords are stored hashed by Supabase. Nobody can read them, including you, and that is deliberate: people reuse passwords, so a readable list would put your users and your company at risk. Someone who forgets theirs uses **Forgot password?** on the Account page, or you send a reset from **Authentication → Users**.
 
 ### Giving someone a course
 
@@ -115,6 +117,10 @@ Only enrolled people can see a course or its link in their dashboard; the databa
 
 - Payment is not built yet. Enrolling is a manual step for now. A payment provider (Razorpay, Stripe) can later add the `enrollments` row automatically.
 - The site protects the *link*, not what is behind it. If `content_url` points to a public page or an unlisted video, anyone who is sent the link can open it. For lessons that must stay private, host them somewhere that checks the login as well (for example Supabase Storage with a private bucket).
+
+### Already ran an older `schema.sql`?
+
+Run the current file again in the SQL Editor. It adds the phone column and keeps all existing data.
 
 ### Changing the wording
 

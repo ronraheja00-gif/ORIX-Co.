@@ -246,6 +246,7 @@ const CONFIG = {
       track: "I am applying for",
       project: "Product",
       name: "Full name",
+      phone: "Phone",
       email: "Email",
       password: "Password",
       newPassword: "New password",
@@ -268,7 +269,7 @@ const CONFIG = {
     },
     confirm: {
       title: "Check your inbox.",
-      text: "We sent a confirmation link to {address}. Open it to finish creating your account.",
+      text: "We sent a confirmation link to {address}. Open it to finish creating your account. Keep that email: it also lists the email and phone number you signed up with.",
       cta: "I have confirmed, sign me in",
     },
     dash: {
@@ -290,6 +291,7 @@ const CONFIG = {
     },
     errors: {
       name: "Please enter your name.",
+      phone: "Please enter a valid phone number.",
       email: "Please enter a valid email.",
       password: "Use at least 8 characters.",
       passwordMissing: "Please enter your password.",
@@ -1244,6 +1246,7 @@ const CONFIG = {
     const products = C.products.items.map((p) => p.name);
     const wanted = trackOf(params.get("apply")) ? params.get("apply") : "";
     const emailOk = (v) => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim());
+    const phoneOk = (v) => /^\+?[0-9\s\-()]{7,20}$/.test(v) && v.replace(/\D/g, "").length >= 7;
     const fmtDate = (d) => new Date(d).toLocaleDateString(undefined, { year: "numeric", month: "short", day: "numeric" });
     const setError = (field, msg) => {
       const wrap = field.closest(".field");
@@ -1277,7 +1280,7 @@ const CONFIG = {
       el.querySelectorAll(".tabs__tab").forEach((t) => t.setAttribute("aria-selected", String(t.dataset.mode === mode)));
       $("[data-auth-submit]").textContent = A.submit[mode];
       f.password.autocomplete = mode === "signup" ? "new-password" : "current-password";
-      [f.name, f.email, f.password].forEach((x) => setError(x, ""));
+      [f.name, f.phone, f.email, f.password].forEach((x) => setError(x, ""));
       status.textContent = "";
       if (mode === "signup") syncProject();
       show("auth", A.heads[mode]);
@@ -1302,8 +1305,10 @@ const CONFIG = {
       const email = f.email.value.trim();
       const password = f.password.value;
       const name = f.name.value.trim();
+      const phone = f.phone.value.trim();
       const checks = [];
       if (mode === "signup") checks.push([f.name, name.length >= 2 ? "" : A.errors.name]);
+      if (mode === "signup") checks.push([f.phone, phoneOk(phone) ? "" : A.errors.phone]);
       checks.push([f.email, emailOk(email) ? "" : A.errors.email]);
       if (mode === "signup") checks.push([f.password, password.length >= 8 ? "" : A.errors.password]);
       if (mode === "signin") checks.push([f.password, password ? "" : A.errors.passwordMissing]);
@@ -1320,7 +1325,8 @@ const CONFIG = {
             options: {
               emailRedirectTo: here,
               // Read by the database trigger, which creates the profile and the first application.
-              data: { full_name: name, apply_track: track, apply_project: track === "projects" ? f.project.value : "" },
+              // full_name and phone also appear in the welcome email (supabase/email-confirm-signup.html).
+              data: { full_name: name, phone, apply_track: track, apply_project: track === "projects" ? f.project.value : "" },
             },
           });
           if (error) status.textContent = /registered|exists/i.test(error.message) ? A.errors.exists : error.message || A.errors.generic;
@@ -1376,7 +1382,7 @@ const CONFIG = {
       dashStatus.textContent = message || "";
 
       $("[data-details]").replaceChildren(
-        ...[[A.fields.name, name || "—"], [A.fields.email, user.email], [A.dash.since, fmtDate(user.created_at)]].flatMap(([k, v]) => [
+        ...[[A.fields.name, name || "—"], [A.fields.email, user.email], [A.fields.phone, meta.phone || "—"], [A.dash.since, fmtDate(user.created_at)]].flatMap(([k, v]) => [
           h("dt", { class: "eyebrow", text: k }),
           h("dd", { text: v }),
         ])

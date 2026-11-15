@@ -981,14 +981,116 @@ const CONFIG = {
       title.classList.add("is-split");
     }
 
+    initFlow();
     initLiquid();
   }
 
+  /* ---------- hero: flowing background ----------
+     Soft organic shapes and thin contour lines that drift and change shape all the time,
+     drawn on a canvas behind the title. Each shape is a closed smooth curve whose radius is
+     modulated by a few slow sine waves, so it never repeats exactly and never jumps.
+     addLayer() lets the night layer draw the same shapes in its own colours. */
+  let flow = null;
+  function initFlow() {
+    const hero = doc.querySelector("[data-spot]");
+    if (!hero) return;
+    const SHAPES = [
+      { x: 0.1, y: 0.3, r: 0.2, fill: true, seed: 1.3 },
+      { x: 0.84, y: 0.66, r: 0.25, fill: true, seed: 4.1 },
+      { x: 0.6, y: 0.1, r: 0.11, fill: true, seed: 7.7 },
+      { x: 0.3, y: 0.86, r: 0.13, fill: true, seed: 2.2 },
+      { x: 0.26, y: 0.62, r: 0.33, seed: 5.6 },
+      { x: 0.74, y: 0.3, r: 0.36, seed: 9.4 },
+      { x: 0.5, y: 0.52, r: 0.52, seed: 3.8 },
+    ];
+    const WAVES = [
+      { k: 2, a: 0.2, w: 0.21 },
+      { k: 3, a: 0.13, w: -0.17 },
+      { k: 4, a: 0.07, w: 0.29 },
+      { k: 5, a: 0.04, w: -0.36 },
+    ];
+    const outline = (ctx, cx, cy, r, t, seed) => {
+      const n = 40, p = [];
+      for (let i = 0; i < n; i++) {
+        const th = (i / n) * Math.PI * 2;
+        let f = 1;
+        WAVES.forEach((v) => (f += v.a * Math.sin(v.k * th + t * v.w + seed * v.k)));
+        p.push([cx + Math.cos(th) * r * f, cy + Math.sin(th) * r * f]);
+      }
+      ctx.beginPath();
+      ctx.moveTo(p[0][0], p[0][1]);
+      for (let i = 0; i < n; i++) {
+        const p0 = p[(i - 1 + n) % n], p1 = p[i], p2 = p[(i + 1) % n], p3 = p[(i + 2) % n];
+        ctx.bezierCurveTo(p1[0] + (p2[0] - p0[0]) / 6, p1[1] + (p2[1] - p0[1]) / 6, p2[0] - (p3[0] - p1[0]) / 6, p2[1] - (p3[1] - p1[1]) / 6, p2[0], p2[1]);
+      }
+      ctx.closePath();
+    };
+
+    const layers = [];
+    let W = 0, H = 0, dpr = 1, raf = 0, visible = true;
+    const draw = (now) => {
+      const t = now / 1000;
+      const unit = Math.sqrt(W * H);
+      layers.forEach((L) => {
+        if (L.active && !L.active()) return;
+        const ctx = L.ctx;
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        ctx.clearRect(0, 0, W, H);
+        ctx.lineWidth = 1;
+        SHAPES.forEach((s) => {
+          // each shape also wanders slowly around its home position
+          const cx = (s.x + 0.045 * Math.sin(t * 0.13 + s.seed)) * W;
+          const cy = (s.y + 0.06 * Math.cos(t * 0.11 + s.seed * 1.7)) * H;
+          if (s.fill) {
+            outline(ctx, cx, cy, s.r * unit, t, s.seed);
+            ctx.fillStyle = L.fill;
+            ctx.fill();
+          } else {
+            ctx.strokeStyle = L.line;
+            outline(ctx, cx, cy, s.r * unit, t, s.seed);
+            ctx.stroke();
+            outline(ctx, cx, cy, s.r * unit * 0.8, t * 1.15 + 2, s.seed + 0.6);
+            ctx.stroke();
+          }
+        });
+      });
+      raf = visible && !reduceMotion.matches ? requestAnimationFrame(draw) : 0;
+    };
+    const kick = () => {
+      if (!raf) raf = requestAnimationFrame(draw);
+    };
+    const resize = () => {
+      W = hero.clientWidth;
+      H = hero.clientHeight;
+      dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+      layers.forEach((L) => {
+        L.canvas.width = Math.round(W * dpr);
+        L.canvas.height = Math.round(H * dpr);
+      });
+      kick();
+    };
+    const addLayer = (canvas, fill, line, active) => {
+      layers.push({ canvas, ctx: canvas.getContext("2d"), fill, line, active });
+      resize();
+    };
+
+    const canvas = h("canvas", { class: "hero__flow", "aria-hidden": "true" });
+    (hero.querySelector(".hero__spot") || hero.firstElementChild).after(canvas);
+    addLayer(canvas, "rgba(96, 84, 70, 0.065)", "rgba(10, 10, 10, 0.1)");
+
+    new ResizeObserver(resize).observe(hero);
+    new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting;
+      if (visible) kick();
+    }).observe(hero);
+    flow = { addLayer };
+  }
+
   /* ---------- hero: lens reveal ----------
-     A dark "night" copy of the hero sits on top, clipped to a calm lens that glides after the cursor.
+     A dark "night" copy of the hero sits on top, clipped to an organic lens that glides after the cursor.
      The lens is a short spring chain of circles joined by tangent bridges, so its outline stays
      smooth and in one piece: it draws out into a soft taper when moving and settles when still.
-     Motion is deliberately slow and heavily eased. No bounce, no wobble. */
+     Motion is slow and heavily eased: the shape morphs all the time but never bounces or jitters. */
   function initLiquid() {
     const hero = doc.querySelector("[data-spot]");
     if (!hero || reduceMotion.matches) return;
@@ -1005,6 +1107,9 @@ const CONFIG = {
     });
     ink.querySelectorAll(".hero__trace--torch").forEach((el) => el.classList.remove("hero__trace--torch"));
     hero.append(ink);
+    // the night layer draws the same flowing shapes in its own colours, only while the lens is open
+    const inkFlow = ink.querySelector(".hero__flow");
+    if (flow && inkFlow) flow.addLayer(inkFlow, "rgba(255, 255, 255, 0.045)", "rgba(255, 255, 255, 0.16)", () => size > 0.01);
 
     const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)");
     // A short spring "rope": node 0 chases the cursor, every other node chases the one before it.
@@ -1013,11 +1118,12 @@ const CONFIG = {
     const N = 10;
     const nodes = Array.from({ length: N }, () => ({ x: 0, y: 0 }));
     let cx = 0, cy = 0, inside = false, size = 0, sizeV = 0, placed = false, raf = 0, visible = true;
-    // The head is almost round. Two very slow, very shallow harmonics keep the edge from
-    // looking mechanical without ever reading as a wobble.
+    // The head is an organic shape that changes slowly and continuously, like the background.
+    // Low frequencies and slow speeds only: it morphs, it never jitters.
     const RIPPLE = [
-      { k: 2, a: 0.018, w: 0.42 },
-      { k: 3, a: 0.012, w: -0.55 },
+      { k: 2, a: 0.085, w: 0.55 },
+      { k: 3, a: 0.06, w: -0.42 },
+      { k: 4, a: 0.03, w: 0.7 },
     ];
     // direction and amount of stretch along the line of travel
     let stretch = 0, dir = 0, lastX = 0, lastY = 0;

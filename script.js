@@ -984,10 +984,11 @@ const CONFIG = {
     initLiquid();
   }
 
-  /* ---------- hero: liquid reveal ----------
-     A dark "night" copy of the hero sits on top, clipped to a liquid blob that trails the cursor.
-     The blob is a short spring chain of circles joined by tangent bridges, so its outline stays
-     smooth and tight: it stretches into a teardrop when moving and rounds off when still. */
+  /* ---------- hero: lens reveal ----------
+     A dark "night" copy of the hero sits on top, clipped to a calm lens that glides after the cursor.
+     The lens is a short spring chain of circles joined by tangent bridges, so its outline stays
+     smooth and in one piece: it draws out into a soft taper when moving and settles when still.
+     Motion is deliberately slow and heavily eased. No bounce, no wobble. */
   function initLiquid() {
     const hero = doc.querySelector("[data-spot]");
     if (!hero || reduceMotion.matches) return;
@@ -1012,24 +1013,22 @@ const CONFIG = {
     const N = 10;
     const nodes = Array.from({ length: N }, () => ({ x: 0, y: 0 }));
     let cx = 0, cy = 0, inside = false, size = 0, sizeV = 0, placed = false, raf = 0, visible = true;
-    // the head is a pool of water: a smooth outline whose edge ripples gently and slowly
+    // The head is almost round. Two very slow, very shallow harmonics keep the edge from
+    // looking mechanical without ever reading as a wobble.
     const RIPPLE = [
-      { k: 2, a: 0.075, w: 1.1 },
-      { k: 3, a: 0.06, w: -1.6 },
-      { k: 4, a: 0.035, w: 2.3 },
-      { k: 5, a: 0.02, w: -2.9 },
+      { k: 2, a: 0.018, w: 0.42 },
+      { k: 3, a: 0.012, w: -0.55 },
     ];
-    // flow state: how agitated the water is, plus the direction and amount of stretch
-    let energy = 0, energyV = 0, stretch = 0, dir = 0, lastX = 0, lastY = 0;
+    // direction and amount of stretch along the line of travel
+    let stretch = 0, dir = 0, lastX = 0, lastY = 0;
     const RIPPLE_MAX = RIPPLE.reduce((m, h) => m + h.a, 0);
     const pool = (x, y, r, t) => {
       const n = 48, p = [];
-      const amp = 1 + 1.6 * energy; // ripples swell while moving and slosh after stopping
       for (let i = 0; i < n; i++) {
         const th = (i / n) * Math.PI * 2;
         let f = 1;
-        RIPPLE.forEach((h) => (f += amp * h.a * Math.sin(h.k * th + t * h.w + h.k)));
-        // squash and stretch along the direction of travel
+        RIPPLE.forEach((h) => (f += h.a * Math.sin(h.k * th + t * h.w + h.k)));
+        // lean slightly along the direction of travel
         f *= 1 + stretch * Math.cos(2 * (th - dir));
         p.push([x + Math.cos(th) * r * f, y + Math.sin(th) * r * f]);
       }
@@ -1082,17 +1081,17 @@ const CONFIG = {
     const frame = (now) => {
       const R = baseR();
       const t = now / 1000;
-      // spring for the size, so the pool spreads out with a soft overshoot like a landing drop
-      sizeV += ((inside ? 1 : 0) - size) * (inside ? 0.06 : 0.05);
-      sizeV *= 0.8;
-      size = Math.max(0, size + sizeV);
+      // the lens opens and closes on a plain ease: no overshoot, no bounce
+      const before = size;
+      size += ((inside ? 1 : 0) - size) * (inside ? 0.075 : 0.06);
+      sizeV = size - before;
 
-      // spring the rope
-      nodes[0].x += (cx - nodes[0].x) * 0.32;
-      nodes[0].y += (cy - nodes[0].y) * 0.32;
+      // the head glides after the cursor; each node behind it follows the one in front
+      nodes[0].x += (cx - nodes[0].x) * 0.15;
+      nodes[0].y += (cy - nodes[0].y) * 0.15;
       for (let i = 1; i < N; i++) {
-        nodes[i].x += (nodes[i - 1].x - nodes[i].x) * 0.42;
-        nodes[i].y += (nodes[i - 1].y - nodes[i].y) * 0.42;
+        nodes[i].x += (nodes[i - 1].x - nodes[i].x) * 0.44;
+        nodes[i].y += (nodes[i - 1].y - nodes[i].y) * 0.44;
       }
       // velocity of the head drives the flow
       const vx = nodes[0].x - lastX, vy = nodes[0].y - lastY;
@@ -1100,18 +1099,13 @@ const CONFIG = {
       lastY = nodes[0].y;
       const speed = Math.hypot(vx, vy);
       if (speed > 0.5) dir = Math.atan2(vy, vx);
-      const target = Math.min(1, speed / 28);
-      // springy energy: rises with speed, then overshoots and wobbles back down when you stop
-      energyV += (target - energy) * 0.08;
-      energyV *= 0.86;
-      energy = Math.max(0, energy + energyV);
-      stretch += (Math.min(0.32, speed / 90) - stretch) * 0.12;
+      stretch += (Math.min(0.1, speed / 220) - stretch) * 0.08;
 
       // the tail stays inside the pool's innermost edge, so at rest only the pool's outline shows
       const inner = 1 - RIPPLE_MAX;
       const pts = nodes.map((n, i) => {
         const k = i / (N - 1);
-        return { x: n.x, y: n.y, r: R * size * inner * (1 - 0.82 * Math.pow(k, 1.15)) };
+        return { x: n.x, y: n.y, r: R * size * inner * (1 - 0.62 * Math.pow(k, 1.3)) };
       });
 
       let d = "";
@@ -1129,7 +1123,7 @@ const CONFIG = {
       }
       const tail = nodes[N - 1];
       const moving = Math.abs(cx - tail.x) + Math.abs(cy - tail.y) > 0.3;
-      const busy = visible && (inside || size > 0.004 || Math.abs(sizeV) > 0.001 || moving || energy > 0.01);
+      const busy = visible && (inside || size > 0.004 || Math.abs(sizeV) > 0.0005 || moving);
       raf = busy ? requestAnimationFrame(frame) : 0;
     };
     const kick = () => {

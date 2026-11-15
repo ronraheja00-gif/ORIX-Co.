@@ -467,6 +467,15 @@ svg { display: block; }
 }
 .hero__trace--wide path { stroke: rgba(10, 10, 10, 0.07); }
 
+/* the watermark settles in quietly on load */
+@media (prefers-reduced-motion: no-preference) {
+  .js .hero--home > .hero__trace { animation: trace-in 2.8s var(--ease) 0.2s both; }
+}
+@keyframes trace-in {
+  from { opacity: 0; transform: translateX(-50%) translateY(18px) scale(1.015); }
+  to { opacity: 1; transform: translateX(-50%); }
+}
+
 /* ---------- Hero liquid reveal: the "night" layer shown inside the cursor's liquid trail ---------- */
 .hero--ink {
   position: absolute;

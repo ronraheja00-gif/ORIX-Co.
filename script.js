@@ -98,6 +98,14 @@ const CONFIG = {
       title: "Three products. Meet the mascot.",
       cta: "View all products",
       href: "products.html",
+      intro: "Each one built end to end by the same small team, from the first line of research to the release.",
+    },
+    // The institute panel on the home page. Its statement and programs come from `institute`.
+    institute: {
+      label: "The Institute",
+      body: "{institute} is where our engineers teach. Small cohorts work on real projects with mentors who have shipped them.",
+      apply: "Apply for training",
+      cta: "Explore the institute",
     },
     partners: {
       label: "Participated under",
@@ -310,6 +318,14 @@ const CONFIG = {
   },
 
   footer: {
+    title: "Let’s build what comes *next*.",
+    body: "A product to build, a team to train, or a role you would like to talk about. Write to us and a person will reply.",
+    button: "Start a conversation",
+    about: "High tech, deep tech and real products, and the people who learn to build them.",
+    company: "Company",
+    institute: "Institute",
+    instLinks: { about: "About the institute", programs: "Programs", apply: "Apply for training" },
+    contact: "Contact",
     rights: "All rights reserved.",
   },
 };
@@ -458,6 +474,7 @@ const CONFIG = {
       const val = get(el.dataset.href);
       if (val) el.setAttribute("href", val);
     });
+    doc.querySelectorAll("[data-mailto]").forEach((el) => el.setAttribute("href", "mailto:" + C.EMAIL));
     doc.querySelectorAll("[data-email]").forEach((el) => {
       el.setAttribute("href", "mailto:" + C.EMAIL);
       el.textContent = C.EMAIL;
@@ -631,12 +648,21 @@ const CONFIG = {
               h("span", { class: "showcase__num eyebrow", text: String(i + 1).padStart(2, "0") }),
               h("span", { class: "showcase__name", text: name }),
               h("span", { class: "showcase__meta" }, [
-                h("span", { class: "eyebrow", text: tpl(p.status) }),
+                h("span", { class: "showcase__desc", text: tpl(p.description) }),
+                h("span", { class: "showcase__status eyebrow", text: tpl(p.status) }),
                 h("span", { class: "showcase__go" }, [arrow()]),
               ]),
             ]),
           ]);
         })
+      );
+    },
+
+    "home-programs"(el) {
+      el.replaceChildren(
+        ...C.institute.programs.items.map((p) =>
+          h("li", null, [h("span", { class: "inst-feature__program", text: tpl(p.name) }), h("span", { class: "eyebrow", text: tpl(p.duration) })])
+        )
       );
     },
 
@@ -1550,6 +1576,32 @@ const CONFIG = {
     });
   }
 
+  /* ---------- depth: layered elements drift a little as they pass through the view ---------- */
+  function initDepth() {
+    const els = [...doc.querySelectorAll("[data-depth]")];
+    if (!els.length || reduceMotion.matches) return;
+    let ticking = false;
+    const update = () => {
+      const vh = window.innerHeight;
+      els.forEach((el) => {
+        const r = el.parentElement.getBoundingClientRect();
+        if (r.bottom < -200 || r.top > vh + 200) return;
+        const offset = r.top + r.height / 2 - vh / 2; // 0 when the parent is centred
+        el.style.setProperty("--depth-y", (offset * parseFloat(el.dataset.depth)).toFixed(1) + "px");
+      });
+      ticking = false;
+    };
+    const onScroll = () => {
+      if (!ticking) {
+        ticking = true;
+        requestAnimationFrame(update);
+      }
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+    update();
+  }
+
   /* ---------- boot ---------- */
   applyMeta();
   bindText();
@@ -1563,5 +1615,6 @@ const CONFIG = {
   initHero();
   initForm();
   initAccount();
+  initDepth();
   scrollToHash();
 })();

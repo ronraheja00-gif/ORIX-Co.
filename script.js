@@ -37,7 +37,7 @@ const CONFIG = {
   },
 
   // Phone view: long sections are folded behind this button.
-  FOLD: { more: "More details", less: "Show less" },
+  FOLD: { more: "View details", less: "Show less" },
 
   // The scrolling band between sections.
   ticker: ["Elements", "High tech", "Netherite", "Deep tech", "Phantom", "Real products", "{institute}", "Real skills"],
@@ -381,15 +381,16 @@ const CONFIG = {
             offerNote: "Launch price until {date}",
             blurb: "Everything you need to finish the course and get ready for internships, in one place.",
             perks: [
-              "A week-by-week plan to keep you on track",
-              "Progress tracking and a quiz after every week",
-              "Your Adore certificate when you pass all ten weeks",
-              "Priority for partner internships: your application is reviewed first",
-              "Guidance on which course to take next",
+              "10-week plan, beginner friendly",
+              "Progress tracking",
+              "Quiz after every week",
+              "Adore certificate",
+              "Internship priority",
+              "Guidance on your next course",
             ],
             // Describe only what the payment buys. Lectures must never be locked behind it.
-            note: "One-time payment by UPI, unlocked once we've checked it. All sales are final. Your payment covers Adore's guided track: progress tracking, weekly quizzes, the certificate, internship priority and guidance.",
-            cta: "Unlock · ₹{price}",
+            note: "One-time UPI payment, unlocked once we've checked it. All sales are final. Your payment covers Adore's guided track: tracking, quizzes, certificate, internship priority and guidance.",
+            cta: "Buy now · ₹{price}",
             locked: "Unlock the course to start",
             pending: "Payment received. We're checking it, and the course unlocks soon.",
             active: "Unlocked. Pick a week to start.",
@@ -1250,7 +1251,7 @@ const CONFIG = {
     courses(el) {
       const K = C.institute.courses;
       el.replaceChildren(
-        ...K.items.map((c, idx) => {
+        ...K.items.map((c) => {
           const poster = coursePoster(c);
           const player = h("div", { class: "course__player", "data-player": "" }, [
             poster,
@@ -1275,35 +1276,17 @@ const CONFIG = {
             h("div", { class: "course__media", "data-reveal": "" }, [player, nowPlaying, mascot("mascot-hi--peek course__mascot", "let's code")]),
             h("div", { class: "course__body" }, [
               c.badge ? h("img", { class: "course__badge-img", src: c.badge, alt: "", width: 120, height: 140, "data-reveal": "" }) : null,
-              h("p", { class: "eyebrow eyebrow--rule", "data-reveal": "" }, [
-                h("span", { class: "label-num", "aria-hidden": "true", text: pad(idx + 1) }),
-                h("span", { text: tpl(c.num) }),
-                h("span", { class: "pill course__price", text: tpl(c.price) }),
-              ]),
+              h("p", { class: "eyebrow eyebrow--rule", "data-reveal": "", text: tpl(c.num) }),
               h("h3", { class: "course__title", id: `course-${c.id}-title`, "data-reveal": "", style: "--d:80ms", text: tpl(c.title) }),
-              h("p", { class: "course__based", "data-reveal": "", style: "--d:140ms", text: tpl(c.based) }),
               c.source
-                ? h("a", { class: "course__source", href: c.source.href, ...ext(c.source.href), "data-reveal": "", style: "--d:170ms" }, [
+                ? h("a", { class: "course__source", href: c.source.href, ...ext(c.source.href), "data-reveal": "", style: "--d:140ms" }, [
                     h("span", { class: "eyebrow", text: tpl(c.source.label) }),
                     h("img", { src: c.source.logo, alt: c.source.name, width: c.source.width, height: c.source.height, loading: "lazy", decoding: "async" }),
                   ])
                 : null,
-              h("p", { class: "lede course__lede", "data-reveal": "", style: "--d:200ms", text: tpl(c.lede) }),
-              h(
-                "dl",
-                { class: "course__facts", "data-reveal": "", style: "--d:260ms" },
-                c.facts.flatMap(([k, v]) => [h("div", null, [h("dt", { class: "eyebrow", text: tpl(k) }), h("dd", { text: tpl(v) })])])
-              ),
-              h("div", { class: "course__ctas", "data-reveal": "", style: "--d:320ms" }, [
-                (() => {
-                  const b = h("button", { class: "button", type: "button" }, [h("span", { text: tpl(c.start) }), arrow()]);
-                  b.addEventListener("click", () => player.dispatchEvent(new CustomEvent("learn:play", { detail: -1 })));
-                  return b;
-                })(),
-                h("a", { class: "cta", href: c.materials.href, ...ext(c.materials.href) }, [h("span", { class: "cta__text", text: tpl(c.materials.label) }), arrow()]),
-              ]),
+              c.access ? addonCard(c.access, true) : null,
             ]),
-            h("div", { class: "course__weeks" }, [
+            h("div", { class: "course__weeks course__owned" }, [
               h("p", { class: "eyebrow eyebrow--rule", "data-reveal": "", text: tpl(c.weeksLabel) }),
               h(
                 "ol",
@@ -1321,7 +1304,7 @@ const CONFIG = {
                 )
               ),
             ]),
-            h("div", { class: "learn", "data-learn": "", "data-reveal": "" }, [
+            h("div", { class: "learn course__owned", "data-learn": "", "data-reveal": "" }, [
               h("div", { class: "learn__reward" }, [
                 h("p", { class: "learn__reward-text", text: tpl(c.reward) }),
                 h("p", { class: "learn__small", text: tpl(c.rewardSmall) }),
@@ -1332,13 +1315,21 @@ const CONFIG = {
                 h("p", { class: "learn__msg", "data-learn-msg": "", "aria-live": "polite", text: tpl(C.institute.learn.offline) }),
                 h("div", { class: "learn__cert", "data-learn-cert": "" }),
               ]),
-              c.access ? addonCard(c.access) : null,
             ]),
             h("p", { class: "course__credit", text: tpl(c.credit) }),
           ]);
-          // Phone: show the video, the name and the source logo; the rest opens with "More details".
-          const more = foldButton(article.querySelectorAll(".course__badge-img, .course__body > .eyebrow, .course__based, .course__lede, .course__facts, .course__ctas, .course__weeks, .learn, .course__credit"));
-          if (more) (article.querySelector(".course__source") || article.querySelector(".course__title")).after(more);
+          // Phone: video, name, Harvard logo, price and Buy; the feature list opens with "View details".
+          const sale = article.querySelector(".addon--sale");
+          if (sale) {
+            const more = foldButton(sale.querySelectorAll(".addon__perks, .addon__note"));
+            if (more) sale.querySelector(".addon__buy").after(more);
+          }
+          // Bought: the ten weeks and the progress panel fold away on phones too.
+          const owned = foldButton(article.querySelectorAll(".course__weeks, .learn"));
+          if (owned) {
+            owned.classList.add("course__owned");
+            article.querySelector(".course__weeks").before(owned);
+          }
           return article;
         })
       );
@@ -2277,12 +2268,12 @@ const CONFIG = {
 
   // The optional paid add-on on a course. A struck-out price only shows for a real launch
   // offer: regularPrice above price and an offerEnds date that has not passed yet.
-  function addonCard(a) {
+  function addonCard(a, compact) {
     const inr = (n) => Number(n).toLocaleString("en-IN");
     const ends = a.offerEnds ? new Date(`${a.offerEnds}T23:59:59`) : null;
     const offer = a.regularPrice > a.price && ends && !isNaN(ends) && ends > new Date();
-    return h("div", { class: "addon", "data-addon": a.id }, [
-      h("div", { class: "addon__head" }, [
+    return h("div", { class: compact ? "addon addon--sale" : "addon", "data-addon": a.id, "data-reveal": compact ? "" : null, style: compact ? "--d:200ms" : null }, [
+      compact ? null : h("div", { class: "addon__head" }, [
         h("p", { class: "eyebrow addon__label", text: tpl(a.label) }),
         h("h4", { class: "addon__name", text: tpl(a.name) }),
         h("p", { class: "addon__blurb", text: tpl(a.blurb) }),
@@ -2397,6 +2388,7 @@ const CONFIG = {
       }
 
       function render() {
+        el.classList.toggle("is-owned", access === "open");
         let done = 0;
         weekEls.forEach((li) => {
           const w = Number(li.dataset.week);

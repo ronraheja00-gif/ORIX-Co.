@@ -3755,3 +3755,27 @@ body[data-page="institute"] { --band: #0F1E2D; }
 .fcourse--playlist .course__poster { background: radial-gradient(120% 90% at 85% 10%, #2b2160 0%, #0F1E2D 60%); }
 .fcourse .course__source { display: inline-flex; margin-top: 16px; }
 .fcourse__weeks { display: flex; }
+
+/* Institute course: a short sales card until the student has bought the track. */
+.course:not(.is-owned) .course__owned { display: none; }
+.course:not(.is-owned) .course__play { display: none; }
+.addon--sale { grid-template-columns: 1fr; margin-top: 26px; padding-top: 22px; border-top: 1px solid var(--hair); }
+.addon--sale .addon__perks { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 20px; }
+.addon--sale .addon__perks li { color: var(--ink); font-size: 16px; }
+.addon--sale .addon__perks li::before { border-color: #9C7E54; }
+.addon--sale .addon__now { color: var(--ink); }
+.addon--sale .addon__was { color: var(--ink-mute); }
+.addon--sale .addon__offer, .addon--sale .addon__state { color: #9C7E54; }
+.addon--sale .addon__note { color: var(--ink-mute); }
+@media (max-width: 640px) { .addon--sale .addon__perks { grid-template-columns: 1fr; } }
+/* Harvard logo, bigger on the course card. */
+.course .course__source { margin-top: 18px; gap: 16px; }
+.course .course__source img { height: clamp(52px, 5vw, 68px); width: auto; }
+@media (max-width: 640px) { .addon--sale .addon__buy { order: -1; } }
+.addon--sale > .fold-btn { justify-self: start; }
+.course.is-owned .addon--sale > .fold-btn { display: none; }
+@media (max-width: 640px) {
+  .course .course__badge-img { display: none; }
+  .course .course__source { flex-wrap: wrap; gap: 8px; padding-right: 0; }
+  .course .course__source .eyebrow { flex-basis: 100%; }
+}

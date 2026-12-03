@@ -330,6 +330,8 @@ const CONFIG = {
           based: "Built on Harvard's CS50P",
           // One credit for where the lectures come from. Keep it to this single mark:
           // repeating Harvard's logo across the course would imply Harvard runs or endorses it.
+          // Course thumbnail: the Python logo, plus where the lecture video comes from.
+          poster: { logo: "assets/institute/python-logo.svg", sourceLabel: "Lecture video" },
           source: { label: "Lectures from", name: "Harvard University", logo: "assets/sources/harvard.png", width: 442, height: 124, href: "https://cs50.harvard.edu/python/" },
           lede: "Learn to read and write real Python, from your first line of code to tests, files, regular expressions and classes. Ten lectures by David J. Malan, with a problem set after each one.",
           price: "Free",
@@ -1182,10 +1184,23 @@ const CONFIG = {
       const K = C.institute.courses;
       el.replaceChildren(
         ...K.items.map((c, idx) => {
-          const thumb = `https://i.ytimg.com/vi/${c.video.id}/hqdefault.jpg`;
+          // The poster: the subject's logo and the course name, with the lecture video's source in the corner.
+          const poster = h("div", { class: "course__poster", "aria-hidden": "true" }, [
+            c.poster && c.poster.logo ? h("img", { class: "course__poster-mark", src: c.poster.logo, alt: "", width: 128, height: 128 }) : null,
+            c.poster && c.poster.logo ? h("img", { class: "course__poster-logo", src: c.poster.logo, alt: "", width: 128, height: 128 }) : null,
+            h("div", { class: "course__poster-text" }, [
+              h("span", { class: "course__poster-eyebrow", text: tpl(c.num) }),
+              h("span", { class: "course__poster-title", text: tpl(c.title) }),
+            ]),
+            c.source
+              ? h("span", { class: "course__poster-source" }, [
+                  h("span", { class: "course__poster-label", text: tpl((c.poster && c.poster.sourceLabel) || c.source.label) }),
+                  h("span", { class: "course__poster-chip" }, [h("img", { src: c.source.logo, alt: "", width: c.source.width, height: c.source.height })]),
+                ])
+              : null,
+          ]);
           const player = h("div", { class: "course__player", "data-player": "" }, [
-            thumbImg(thumb),
-            h("span", { class: "course__shade", "aria-hidden": "true" }),
+            poster,
             h("button", { class: "course__play", type: "button", "aria-label": `${tpl(c.play)}: ${tpl(c.title)}` }, [
               h("span", { class: "course__play-dot", "aria-hidden": "true" }),
               h("span", { class: "course__play-text", text: tpl(c.start) }),
@@ -1563,13 +1578,6 @@ const CONFIG = {
       },
       { passive: true }
     );
-  }
-
-  // Video thumbnail that hides itself if it fails to load (no broken-image icon).
-  function thumbImg(src) {
-    const img = h("img", { class: "course__thumb", src, alt: "", loading: "lazy", decoding: "async", width: 480, height: 360 });
-    img.addEventListener("error", () => { img.hidden = true; }, { once: true });
-    return img;
   }
 
   /* ---------- partners marquee (one or more rows) ---------- */

@@ -3673,3 +3673,33 @@ body[data-page="institute"] { --band: #0F1E2D; }
   .pass .fold-btn { margin: 14px 0 0; }
   .flagship__get-head .fold-btn { margin-top: 20px; }
 }
+
+/* ---------- course thumbnail (poster) ---------- */
+.course__player { container-type: inline-size; }
+.course__poster {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background:
+    linear-gradient(rgba(255, 255, 255, 0.045) 1px, transparent 1px) 0 0 / 6cqw 6cqw,
+    linear-gradient(90deg, rgba(255, 255, 255, 0.045) 1px, transparent 1px) 0 0 / 6cqw 6cqw,
+    radial-gradient(120% 90% at 85% 15%, #234567 0%, #0F1E2D 55%, #09131d 100%);
+}
+.course__poster-mark { position: absolute; right: -9cqw; top: -6cqw; width: 52cqw; height: auto; opacity: 0.09; transform: rotate(-12deg); transition: transform 1.4s var(--ease); }
+.course__player:hover .course__poster-mark { transform: rotate(-4deg) scale(1.04); }
+.course__poster-logo { position: absolute; left: 5cqw; top: 5.5cqw; width: 12cqw; height: auto; filter: drop-shadow(0 1.2cqw 2cqw rgba(0, 0, 0, 0.45)); }
+.course__poster-text { position: absolute; left: 20cqw; top: 6cqw; right: 6cqw; display: grid; gap: 0.8cqw; }
+.course__poster-eyebrow { font-size: max(9px, 1.6cqw); letter-spacing: 0.3em; text-transform: uppercase; color: #C9A96E; }
+.course__poster-title { font-size: 5.4cqw; line-height: 1.04; color: #fff; }
+.course__poster-source { position: absolute; left: 5cqw; bottom: 4.5cqw; display: flex; align-items: center; gap: 1.6cqw; }
+.course__poster-label { font-size: max(9px, 1.5cqw); letter-spacing: 0.24em; text-transform: uppercase; color: rgba(255, 255, 255, 0.7); }
+.course__poster-chip { display: inline-flex; padding: 0.9cqw 1.6cqw; border-radius: 1.2cqw; background: #fff; }
+.course__poster-chip img { height: 5.4cqw; width: auto; display: block; }
+.course__player .course__play { top: 58%; }
+.course__badge { background: rgba(255, 255, 255, 0.12); border: 1px solid rgba(255, 255, 255, 0.2); }
+@media (max-width: 640px) {
+  .course__player .course__play { top: 56%; padding: 8px 16px 8px 8px; gap: 10px; font-size: 10px; letter-spacing: 0.2em; }
+  .course__player .course__play-dot { width: 28px; height: 28px; }
+  .course__player .course__play-dot::before { left: 11px; top: 8px; border-left-width: 9px; border-top-width: 6px; border-bottom-width: 6px; }
+  .course__badge { font-size: 11px; right: 10px; bottom: 10px; padding: 3px 8px; }
+}

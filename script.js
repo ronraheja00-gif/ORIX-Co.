@@ -2599,6 +2599,20 @@ const CONFIG = {
       /* --- the quiz window --- */
       let dlg = null;
       function openQuiz(w) {
+        if (!dlg && el.classList.contains("course--page")) {
+          // On the course page the quiz opens in the page, under the weeks.
+          dlg = h("section", { class: "quiz quiz--inline", "aria-labelledby": `quiz-title-${id}`, hidden: "" });
+          dlg.showModal = () => {
+            dlg.hidden = false;
+            dlg.scrollIntoView({ behavior: reduceMotion.matches ? "auto" : "smooth", block: "start" });
+          };
+          dlg.close = () => {
+            dlg.hidden = true;
+            const wk = el.querySelector(".course__weeks");
+            if (wk) wk.scrollIntoView({ behavior: reduceMotion.matches ? "auto" : "smooth", block: "start" });
+          };
+          (el.querySelector(".course__weeks") || el).after(dlg);
+        }
         if (!dlg) {
           dlg = h("dialog", { class: "quiz", "aria-labelledby": `quiz-title-${id}` });
           dlg.addEventListener("click", (e) => {
@@ -2710,7 +2724,10 @@ const CONFIG = {
 
       // Buy now on the course page: the payment window opens right here (QR, then the UPI
       // reference). Signed out: sign in first, then come back to this page and pay.
-      const openPay = c.access ? payWindow(sb, { done: C.coursePage.paid, onClose: () => load() }) : null;
+      const checkout = doc.querySelector("section[data-pay]");
+      const sale = el.querySelector(".addon--sale");
+      if (checkout && sale) sale.after(checkout);
+      const openPay = c.access ? payWindow(sb, { done: C.coursePage.paid, onClose: () => load(), onPaid: () => load() }) : null;
       const buy = () => {
         if (!sb) return void (location.href = buyUrl);
         if (!user) return void (location.href = `account.html?next=${encodeURIComponent(`${c.page || location.pathname.split("/").pop()}#buy`)}`);
@@ -2814,8 +2831,32 @@ const CONFIG = {
         .map(([k, v]) => `${k}=${encodeURIComponent(v).replace(/%40/g, "@")}`)
         .join("&");
 
+    // On a course page the checkout is part of the page (a <section>), not a pop-up.
+    const inline = dlg.tagName !== "DIALOG";
+    const host = inline ? dlg.closest(".course") : null;
+    const show = () => {
+      if (!inline) return dlg.showModal();
+      dlg.hidden = false;
+      if (host) host.classList.add("is-checkout");
+      dlg.scrollIntoView({ behavior: reduceMotion.matches ? "auto" : "smooth", block: "start" });
+    };
+    const closed = () => {
+      qrBox.replaceChildren();
+      const user = paying && paying.user;
+      paying = null;
+      if (opts.onClose) opts.onClose(user);
+    };
+    if (inline)
+      dlg.querySelectorAll("[data-pay-close]").forEach((b) =>
+        b.addEventListener("click", () => {
+          dlg.hidden = true;
+          if (host) host.classList.remove("is-checkout");
+          closed();
+        })
+      );
+
     function openPay(item, user) {
-      if (!P$.UPI_ID || typeof dlg.showModal !== "function") return void (opts.onError && opts.onError());
+      if (!P$.UPI_ID || (!inline && typeof dlg.showModal !== "function")) return void (opts.onError && opts.onError());
       paying = { item, user, ref: newRef() };
       const name = tpl(item.name);
       dlg.querySelector("[data-pay-title]").textContent = tpl(S.payTitle, { product: name });
@@ -2827,7 +2868,7 @@ const CONFIG = {
       payStatus.textContent = "";
       qrBox.replaceChildren();
       step("terms");
-      dlg.showModal();
+      show();
     }
 
     agree.addEventListener("change", () => (nextBtn.disabled = !agree.checked));
@@ -2866,14 +2907,13 @@ const CONFIG = {
       qrBox.replaceChildren();
       dlg.querySelector("[data-pay-done]").textContent = tpl(opts.done || S.done, { product: tpl(paying.item.name) });
       step("done");
+      if (inline) {
+        dlg.scrollIntoView({ behavior: reduceMotion.matches ? "auto" : "smooth", block: "start" });
+        if (opts.onPaid) opts.onPaid();
+      }
     });
 
-    dlg.addEventListener("close", () => {
-      qrBox.replaceChildren();
-      const user = paying && paying.user;
-      paying = null;
-      if (opts.onClose) opts.onClose(user);
-    });
+    if (!inline) dlg.addEventListener("close", closed);
 
     return openPay;
   }

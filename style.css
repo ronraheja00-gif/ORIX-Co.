@@ -3961,3 +3961,38 @@ body[data-page] .quiz .quiz__actions .button:hover, body[data-page] .quiz .quiz_
 .course--page .course__media { top: calc(var(--header-h) + 84px); }
 @media (max-width: 900px) { .fcourse__media { position: relative; top: auto; } }
 .course--page .course__media { position: relative; top: auto; }
+
+/* ---------- course page: checkout and quiz open in the page, not as pop-ups ---------- */
+.pay--inline {
+  position: relative;
+  width: auto;
+  max-height: none;
+  margin-top: 28px;
+  border: 1px solid var(--hair);
+  box-shadow: none;
+  overflow: visible;
+  scroll-margin-top: calc(var(--header-h, 80px) + 24px);
+  animation: pay-in 0.5s var(--ease) both;
+}
+.pay--inline[hidden] { display: none; }
+.course.is-checkout .addon--sale .addon__action { display: none; }
+.quiz--inline {
+  grid-column: 1 / -1;
+  position: static;
+  width: auto;
+  max-width: none;
+  max-height: none;
+  margin: clamp(24px, 3vw, 40px) 0 0;
+  border: 1px solid var(--hair);
+  box-shadow: none;
+  overflow: visible;
+  scroll-margin-top: calc(var(--header-h, 80px) + 24px);
+  animation: pay-in 0.5s var(--ease) both;
+}
+.quiz--inline[hidden] { display: none; }
+.quiz--inline .quiz__form { max-width: 760px; }
+@media (prefers-reduced-motion: reduce) { .pay--inline, .quiz--inline { animation: none; } }
+@media (hover: none) { .button--ghost:hover:not(:focus-visible) { background: transparent; color: var(--ink); } }
+/* the "Open UPI app" ghost button stays light on the course page */
+:is(body[data-page="institute"], body[data-page="course"]) .button--ghost { background: transparent; color: var(--band); }
+:is(body[data-page="institute"], body[data-page="course"]) .button--ghost:focus-visible { background: var(--band); color: var(--white); }

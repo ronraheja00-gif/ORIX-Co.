@@ -77,8 +77,8 @@
       </div>
     </section>
 
-    <dialog class="pay" data-pay aria-labelledby="pay-title">
-      <form method="dialog" class="pay__x"><button class="pay__close" type="submit" aria-label="Close">&times;</button></form>
+    <section class="pay pay--inline" id="checkout" data-pay aria-labelledby="pay-title" hidden>
+      <div class="pay__x"><button class="pay__close" type="button" data-pay-close aria-label="Cancel">&times;</button></div>
       <h2 class="pay__title" id="pay-title" data-pay-title>Buy</h2>
 
       <div class="pay__step" data-step="terms">
@@ -112,9 +112,9 @@
         <div class="mascot-hi mascot-hi--pay" data-mascot-slot data-mascot-say="thank you"></div>
         <p class="statement" data-c="account.shop.doneTitle">Thank you.</p>
         <p class="lede" data-pay-done></p>
-        <form method="dialog"><button class="button" type="submit"><span data-c="account.shop.close">Close</span></button></form>
+        <button class="button" type="button" data-pay-close><span data-c="account.shop.close">Close</span></button>
       </div>
-    </dialog>
+    </section>
   </main>
 
   <footer class="site-footer">

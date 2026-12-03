@@ -158,11 +158,22 @@ Run the current file again in the SQL Editor. It adds the phone column and keeps
 
 All Account page text is in `account` in `CONFIG`; the home section is `home.join`. If you rename a track `key` (`training`, `internship`, `projects`), change it in `supabase/schema.sql` too.
 
-## Free courses, quizzes and certificates
+## Free courses, the guided track, quizzes and certificates
 
-The institute page plays each week of **Programming with Python** (built on
-Harvard's CS50P lectures, CC BY-NC-SA 4.0) from the full-course YouTube video.
-Signed-in students:
+**Free courses page (`free-courses.html`).** Every lecture plays here, free, with
+no account: pick a week and it plays from the full-course YouTube video
+(youtube-nocookie). Links like `free-courses.html#python-w3` open on week 3. The
+page is built from `CONFIG.institute.courses`; its headings are in
+`CONFIG.freeCourses`. It is the only page allowed to frame video.
+
+**Guided track (institute page, ₹1,499).** The course card sells Adore's own
+service: the week-by-week plan, progress tracking, quizzes, the certificate,
+internship priority and guidance (`CONFIG.institute.courses.items[].access`, product
+`python-track` in the database). Students pay by UPI on the account page; once you
+approve the order, tracking unlocks. **Watch** always works for everyone: it opens
+the week on the Free courses page in a new tab.
+
+Students with the track:
 
 1. press **Watch** on a week (the database notes the time);
 2. after at least half that lecture's length, press **Mark as watched**;
@@ -170,9 +181,10 @@ Signed-in students:
 4. once all 10 weeks are passed, enter their name and get a certificate at
    `certificate.html?id=…`, which anyone can open to check it is real.
 
-All of this is decided in the database (`supabase/schema.sql`, section 9). Quiz
-answers never reach the browser. To change a question, edit the
-`learn_questions` row in the Table Editor (`answer` is the 0-based option).
+All of this is decided in the database (`supabase/schema.sql`, section 9): without
+an approved `python-track` order the RPCs answer `no_access`. Quiz answers never
+reach the browser. To change a question, edit the `learn_questions` row in the
+Table Editor (`answer` is the 0-based option).
 
 **Who finished (for internships):** in the SQL Editor run
 
@@ -180,8 +192,9 @@ answers never reach the browser. To change a question, edit the
 select * from certificates_overview;
 ```
 
-Rules to keep: the course must stay free (the CS50 licence is non-commercial),
-keep the credit line, and the certificate is Adore's own, never a Harvard or CS50
+Rules to keep: the lectures must stay free on the Free courses page (the CS50
+licence is non-commercial), the payment covers only Adore's guided track, keep the
+credit line, and the certificate is Adore's own, never a Harvard or CS50
 certificate.
 
 **"Find courses from" bar:** edit `CONFIG.institute.sources`. Logos go in
@@ -200,8 +213,9 @@ a safety net, not legal advice.
 
 | Rule | Why |
 | --- | --- |
-| The CS50-based Python course, its quizzes, progress tracking and certificate stay **free**, and are never behind a payment. | CS50 is licensed CC BY-NC-SA 4.0 (non-commercial). Charging ends the licence. YouTube's terms also forbid charging for access to embedded videos. |
-| Paid add-ons sell only your own services (e.g. internship priority), never access to the lectures. | Same licence. |
+| The lectures play only on `free-courses.html`, free and with no account; Watch on the institute page opens that page for everyone. Only that page's CSP may frame video, and it has no price, sign-in or payment. | CS50 is licensed CC BY-NC-SA 4.0 (non-commercial). Charging ends the licence. YouTube's terms also forbid charging for access to embedded videos. |
+| The ₹1,499 guided track sells only your own services (plan, tracking, quizzes, certificate, internship priority, guidance), never access to the lectures; its note says so. | Same licence. |
+| The Free courses link stays in every page's menu. | Keeps the free route to the lectures easy to find. |
 | No "100%", "guaranteed" or "assured" placement/internship/job claims. | Consumer Protection Act 2019 and the CCPA guidelines on coaching advertisements (2024). |
 | No struck-out "was" price unless it is real: set `regularPrice` and `offerEnds`, and actually charge the regular price after that date. | False reference prices are misleading ads and a dark pattern (CCPA Dark Patterns Guidelines 2023). |
 | Harvard, Stanford and Anthropic logos only in the "Find courses from" bar and the one course source credit, with the small print under the bar. Never on our badge or certificate. | Trademarks: their logos may identify the source, not suggest a partnership. |

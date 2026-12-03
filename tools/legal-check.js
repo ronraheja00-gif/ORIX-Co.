@@ -25,20 +25,31 @@ const claimRe = /\b100\s*%\s*[a-z]|guarantee[ds]?\b|assured (job|placement|inter
 const badClaims = [...strings(code), ...visibleHtml.map(([, t]) => t.replace(/<[^>]+>/g, " "))].filter((s) => claimRe.test(s));
 rule("No '100%' or guaranteed-outcome claims", !badClaims.length, badClaims.map((s) => `"${s.trim().slice(0, 80)}"`).join("; "));
 
-// 2. CS50-based course stays free (CC BY-NC-SA: non-commercial).
+// 2. CS50 lectures are never sold (CC BY-NC-SA non-commercial; YouTube terms forbid charging
+//    for embedded videos). They play only on free-courses.html, free and with no account;
+//    the paid guided track sells our own service and never gates the video.
 const course = js.slice(js.indexOf("courses: {"), js.indexOf("programs: {"));
-const priceLine = (course.match(/\bprice:\s*"([^"]*)"/) || [])[1];
-rule("CS50-based course is free", /cs50/i.test(course) ? priceLine === "Free" : true, `course price is "${priceLine}"`);
+const paid = /\baccess:\s*{/.test(course);
+const fStart = code.indexOf('"free-courses"(el)');
+const fEnd = code.indexOf("\n    },\n", fStart);
+const freeBlock = fStart < 0 ? "" : code.slice(fStart, fEnd);
+const embedRe = /youtube(-nocookie)?\.com\/embed|player\.vimeo\.com/;
+rule("Video embeds live only in the Free courses renderer", !embedRe.test(code.replace(freeBlock, "")), "an embed URL is outside the free-courses renderer");
+rule("Free courses page has no price, sign-in or payment", freeBlock && !/₹|price|backend\(|sb\.|rpc\(|has_course_access/.test(freeBlock) && !/<script[^>]*supabase/i.test(read("free-courses.html")), "free-courses must stay free and account-free");
+rule("Only free-courses.html may frame video (CSP)", pages.every((f) => (f === "free-courses.html" ? /frame-src https:\/\/www\.youtube-nocookie\.com;/.test(read(f)) : /frame-src 'none'/.test(read(f)))), "frame-src must be 'none' everywhere else, and only youtube-nocookie on free-courses.html");
+rule("Free courses page is linked from every page's menu", pages.filter((f) => f !== "free-courses.html" && f !== "404.html").every((f) => /href="free-courses\.html"/.test(read(f))), "add the Free courses link to the nav");
+rule("Watch on the paid course opens the free player, never gated", /window\.open\(`free-courses\.html#/.test(code), "Watch must open free-courses.html for everyone");
+const accessNote = (course.match(/access:\s*{[\s\S]*?\bnote:\s*"([^"]*)"/) || [])[1] || "";
+rule("Paid track is sold as our service, not the lectures", !paid || (/covers Adore's guided track/i.test(accessNote) && !/(lecture|video|course) access/i.test(accessNote)), "access.note must say the payment covers the guided track");
 rule("CS50 credit and licence line present", /CC BY-NC-SA 4\.0/.test(course) && /not affiliated/i.test(course), "credit line must name CC BY-NC-SA 4.0 and say not affiliated");
 rule("Certificate says it is not a Harvard/CS50 credential", /not issued by[^"]*Harvard/i.test(js), "certificate small print missing");
-rule("Quiz/certificate functions are not tied to payment", !/orders/i.test(sql.slice(sql.indexOf("-- 9. Free courses"), sql.indexOf("certificates_overview"))), "section 9 of schema.sql must not check orders");
 
 // 3. No fake reference prices (CP Act s.2(28); Dark Patterns Guidelines 2023).
 for (const m of js.matchAll(/regularPrice:\s*(\d+),\s*offerEnds:\s*"([^"]*)"/g)) {
   const [, reg, ends] = m;
   if (Number(reg) > 0) {
     const d = new Date(`${ends}T23:59:59`);
-    rule(`Struck-out price ₹${reg} has a real end date`, ends && !isNaN(d), "set offerEnds to the date the price really goes up");
+    rule(`Struck-out price ₹${reg} has a real end date`, ends && !isNaN(d), "not shown until you set offerEnds to the date the price really goes up", true);
     if (ends && !isNaN(d)) rule(`Launch offer ending ${ends} is still running`, d > new Date(), "offer has ended: charge the regular price everywhere or remove regularPrice", true);
   }
 }
@@ -61,7 +72,7 @@ rule("Placement claim is not an outcome promise", !claimRe.test(placement), plac
 // 6. Payments: prices on the site match the database; no-refund terms shown before paying.
 const dbPrice = (id) => Number((sql.match(new RegExp(`\\('${id}',\\s*'[^']*',\\s*(\\d+)`)) || [])[1]);
 for (const m of js.matchAll(/buy:\s*{\s*id:\s*"([^"]+)",\s*price:\s*(\d+)/g)) rule(`Price of ${m[1]} matches database`, dbPrice(m[1]) === Number(m[2]), `site ₹${m[2]}, database ₹${dbPrice(m[1])}`);
-for (const m of js.matchAll(/addon:\s*{\s*id:\s*"([^"]+)",[\s\S]*?price:\s*(\d+)/g)) rule(`Price of ${m[1]} matches database`, dbPrice(m[1]) === Number(m[2]), `site ₹${m[2]}, database ₹${dbPrice(m[1])}`);
+for (const m of js.matchAll(/access:\s*{\s*id:\s*"([^"]+)",[\s\S]*?price:\s*(\d+)/g)) rule(`Price of ${m[1]} matches database`, dbPrice(m[1]) === Number(m[2]), `site ₹${m[2]}, database ₹${dbPrice(m[1])}`);
 rule("No-refund terms are agreed before payment", /agree:\s*"I understand that all sales are final/.test(js), "terms checkbox text missing");
 
 // 7. Secrets never ship in the site.

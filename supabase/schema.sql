@@ -185,8 +185,9 @@ grant select on public.products to anon, authenticated;
 
 insert into public.products (id, name, price_inr, file_path, file_name, on_sale)
 values ('elements', 'Elements', 799, 'elements/elements.zip', 'Elements.zip', true),
-       -- A service, not a file: an approved order puts the student on the priority internship track.
-       ('python-priority', 'Priority internship track', 1499, '', '', true)
+       -- A service, not a file: an approved order unlocks the Python guided track
+       -- (progress, quizzes, certificate, internship priority). Lectures play on YouTube.
+       ('python-track', 'Python guided track', 1499, '', '', true)
 on conflict (id) do update set name = excluded.name, price_inr = excluded.price_inr,
   file_path = excluded.file_path, file_name = excluded.file_name, on_sale = excluded.on_sale;
 
@@ -309,6 +310,7 @@ create policy "buyers download their products" on storage.objects
 
 
 -- 9. Free courses: progress, quizzes and certificates -----------------------
+-- Paid: an approved 'python-track' order unlocks the course (has_course_access).
 -- Students sign in, watch each week's lecture, then pass a short quiz. Everything
 -- that decides a pass happens here in the database, so it cannot be faked from
 -- the browser:
@@ -324,9 +326,11 @@ create table if not exists public.learn_courses (
   based_on  text not null default '',
   pass_mark int  not null default 4
 );
-insert into public.learn_courses (id, title, based_on)
-values ('python', 'Programming with Python', 'Built on Harvard''s CS50P lectures (CC BY-NC-SA 4.0)')
-on conflict (id) do update set title = excluded.title, based_on = excluded.based_on;
+-- product: the order that unlocks this course (empty = free for every signed-in student).
+alter table public.learn_courses add column if not exists product text not null default '';
+insert into public.learn_courses (id, title, based_on, product)
+values ('python', 'Programming with Python', 'Guided track on Harvard''s CS50P lectures (CC BY-NC-SA 4.0)', 'python-track')
+on conflict (id) do update set title = excluded.title, based_on = excluded.based_on, product = excluded.product;
 
 create table if not exists public.learn_lessons (
   course      text not null references public.learn_courses (id) on delete cascade,
@@ -460,12 +464,25 @@ revoke insert, update, delete on public.certificates  from anon, authenticated;
 revoke insert, update, delete on public.learn_courses from anon, authenticated;
 revoke insert, update, delete on public.learn_lessons from anon, authenticated;
 
+-- Paid courses: only students with an approved order (or you) can use them.
+create or replace function public.has_course_access(p_course text)
+returns boolean language sql stable security definer set search_path = public as $$
+  select exists (select 1 from learn_courses k where k.id = p_course and (
+    k.product = ''
+    or (select public.is_admin())
+    or exists (select 1 from orders o where o.user_id = auth.uid() and o.product = k.product and o.status = 'approved')
+  ));
+$$;
+revoke all on function public.has_course_access(text) from public;
+grant execute on function public.has_course_access(text) to authenticated;
+
 -- Press play: remembers when the student first started this week.
 create or replace function public.start_lesson(p_course text, p_week int)
 returns timestamptz language plpgsql security definer set search_path = public as $$
 declare uid uuid := auth.uid(); t timestamptz;
 begin
   if uid is null then raise exception 'not_signed_in'; end if;
+  if not public.has_course_access(p_course) then raise exception 'no_access'; end if;
   if not exists (select 1 from learn_lessons where course = p_course and week = p_week) then
     raise exception 'no_such_lesson';
   end if;
@@ -483,6 +500,7 @@ returns timestamptz language plpgsql security definer set search_path = public a
 declare uid uuid := auth.uid(); r learn_progress; need int; t timestamptz;
 begin
   if uid is null then raise exception 'not_signed_in'; end if;
+  if not public.has_course_access(p_course) then raise exception 'no_access'; end if;
   select * into r from learn_progress where user_id = uid and course = p_course and week = p_week;
   if r.started_at is null then raise exception 'not_started'; end if;
   if r.watched_at is not null then return r.watched_at; end if;
@@ -501,6 +519,7 @@ returns table (q_position int, prompt text, options jsonb)
 language plpgsql stable security definer set search_path = public as $$
 begin
   if auth.uid() is null then raise exception 'not_signed_in'; end if;
+  if not public.has_course_access(p_course) then raise exception 'no_access'; end if;
   if not exists (select 1 from learn_progress where user_id = auth.uid() and course = p_course
                  and week = p_week and watched_at is not null) then
     raise exception 'not_watched';
@@ -516,6 +535,7 @@ language plpgsql security definer set search_path = public as $$
 declare uid uuid := auth.uid(); r learn_progress; s int; n int; mark int;
 begin
   if uid is null then raise exception 'not_signed_in'; end if;
+  if not public.has_course_access(p_course) then raise exception 'no_access'; end if;
   select * into r from learn_progress where user_id = uid and course = p_course and week = p_week for update;
   if r.watched_at is null then raise exception 'not_watched'; end if;
   if r.passed_at is not null then
@@ -544,6 +564,7 @@ returns uuid language plpgsql security definer set search_path = public as $$
 declare uid uuid := auth.uid(); cid uuid; missing int;
 begin
   if uid is null then raise exception 'not_signed_in'; end if;
+  if not public.has_course_access(p_course) then raise exception 'no_access'; end if;
   select id into cid from certificates where user_id = uid and course = p_course;
   if cid is not null then return cid; end if;
   select count(*) into missing from learn_lessons l

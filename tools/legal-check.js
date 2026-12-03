@@ -32,9 +32,11 @@ const course = js.slice(js.indexOf("courses: {"), js.indexOf("programs: {"));
 const paid = /\baccess:\s*{/.test(course);
 const fStart = code.indexOf('"free-courses"(el)');
 const fEnd = code.indexOf("\n    },\n", fStart);
-const freeBlock = fStart < 0 ? "" : code.slice(fStart, fEnd);
+const aStart = code.indexOf("function aiSection(");
+const aiBlock = aStart < 0 ? "" : code.slice(aStart, code.indexOf("\n  }\n", aStart));
+const freeBlock = (fStart < 0 ? "" : code.slice(fStart, fEnd)) + "\n" + aiBlock;
 const embedRe = /youtube(-nocookie)?\.com\/embed|player\.vimeo\.com/;
-rule("Video embeds live only in the Resources renderer", !embedRe.test(code.replace(freeBlock, "")), "an embed URL is outside the free-courses renderer");
+rule("Video embeds live only in the Resources renderer", !embedRe.test(code.replace(code.slice(fStart, fEnd), "").replace(aiBlock, "")), "an embed URL is outside the free-courses renderer");
 rule("Resources page has no price, sign-in or payment", freeBlock && !/₹|price|backend\(|sb\.|rpc\(|has_course_access/.test(freeBlock) && !/<script[^>]*supabase/i.test(read("resources.html")), "resources.html must stay free and account-free");
 rule("Only resources.html may frame video (CSP)", pages.every((f) => (f === "resources.html" ? /frame-src https:\/\/www\.youtube-nocookie\.com;/.test(read(f)) : /frame-src 'none'/.test(read(f)))), "frame-src must be 'none' everywhere else, and only youtube-nocookie on resources.html");
 rule("Resources page (free lectures) is linked from every page's menu", pages.filter((f) => f !== "resources.html" && f !== "404.html").every((f) => /href="resources\.html"/.test(read(f))), "add the Resources link to the nav");
@@ -47,7 +49,7 @@ const metaFree = code.indexOf('    free: {\n      title: "Resources');
 const sharedCopy = (code.slice(0, fc) + code.slice(code.indexOf("\n  },\n", fc))).replace(metaFree < 0 ? "" : code.slice(metaFree, code.indexOf("},", metaFree)), "");
 const freeTalk = /\bfree\b[^".]{0,40}\b(course|lecture|video)s?|\b(course|lecture|video)s?\b[^".]{0,40}\bfree\b/i;
 const freeHits = [
-  ...strings(sharedCopy.replace(freeBlock, "")).filter((t) => freeTalk.test(t)),
+  ...strings(sharedCopy.replace(code.slice(fStart, fEnd), "").replace(aiBlock, "")).filter((t) => freeTalk.test(t)),
   ...visibleHtml.filter(([f, t]) => f !== "resources.html" && freeTalk.test(t.replace(/<[^>]+>/g, " "))).map(([f]) => f),
 ];
 rule("'Free' courses are mentioned only on the Resources page", !freeHits.length, freeHits.join("; ").slice(0, 200));

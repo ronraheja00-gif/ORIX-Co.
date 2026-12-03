@@ -93,22 +93,27 @@ const CONFIG = {
     playing: "Now playing: week {week} · {title}",
     more: "Want progress tracking, weekly quizzes, a certificate and internship priority?",
     moreCta: "See the course",
-    // Extra free courses: a whole YouTube playlist, played on this page. Add more objects
-    // to this list. `list` is the playlist id (the part after list= in the link).
-    playlistHint: "Use the playlist menu at the top right of the player to pick any video.",
-    openYouTube: "Open the playlist on YouTube ↗",
-    playlists: [
-      {
-        id: "ai",
-        num: "Free course · Playlist",
-        title: "Artificial Intelligence",
-        by: "Video playlist on YouTube",
-        list: "PLu0W_9lII9aiS4rUVp2jXwIvCruo27sG6",
-        logo: "assets/free/ai-logo.svg",
-        play: "Play the playlist",
-        credit: "Videos play from YouTube and belong to their creator. Shown with YouTube's player; Adore is not affiliated with the creator.",
-      },
-    ],
+    // Generative AI: each video of CodeWithHarry's "Generative AI Series" playlist is its own
+    // course card. To add one, copy an item: `video` is the part after v= in the link.
+    ai: {
+      label: "Generative AI",
+      title: "Build with *AI.*",
+      lede: "Six project courses, one project each. Pick one and press play.",
+      by: "Video by CodeWithHarry on YouTube",
+      playlist: "PLu0W_9lII9aiS4rUVp2jXwIvCruo27sG6",
+      openYouTube: "The full playlist on YouTube ↗",
+      play: "Play",
+      logo: "assets/free/ai-logo.svg",
+      items: [
+        { id: "ai-discord-bot", title: "Build an AI Discord Bot", topic: "OpenAI API · Discord", video: "BP-w99ZINTc", length: "1h 01m" },
+        { id: "ai-image-generator", title: "Build an AI Image Generator", topic: "DALL·E · Flask · Replit", video: "dGdA9z6gBkM", length: "51m" },
+        { id: "langchain-basics", title: "LangChain for Beginners", topic: "LangChain · OpenAI", video: "cQUUkZnyoD0", length: "1h 05m" },
+        { id: "ai-article-generator", title: "Build an AI Article Generator", topic: "LangChain · OpenAI", video: "eEeqw8-hNZk", length: "54m" },
+        { id: "ai-voice-assistant", title: "Build an AI Voice Assistant", topic: "ChatGPT API", video: "pXvfcoag-VE", length: "1h 19m" },
+        { id: "whisper-audio-to-text", title: "Audio to Text with Whisper", topic: "OpenAI Whisper", video: "KRhvlB1mOts", length: "45m" },
+      ],
+      credit: "Videos by CodeWithHarry, played with YouTube's player. They belong to their creator; Adore is not affiliated with CodeWithHarry or OpenAI.",
+    },
   },
 
   nav: {
@@ -1354,42 +1359,7 @@ const CONFIG = {
           if (hash && hash[1] === c.id) requestAnimationFrame(() => art.scrollIntoView({ block: "start" }));
           return art;
         }),
-        ...(F.playlists || []).map((pl) => {
-          const player = h("div", { class: "course__player" }, [
-            coursePoster({ num: pl.num, title: pl.title, poster: { logo: pl.logo } }),
-          ]);
-          const playBtn = h("button", { class: "course__play", type: "button" }, [h("span", { class: "course__play-dot", "aria-hidden": "true" }), h("span", { class: "course__play-text", text: tpl(pl.play) })]);
-          player.append(playBtn);
-          playBtn.addEventListener("click", () => {
-            const q = new URLSearchParams({ list: pl.list, autoplay: "1", rel: "0", modestbranding: "1" });
-            player.replaceChildren(
-              h("iframe", {
-                class: "course__frame",
-                src: `https://www.youtube-nocookie.com/embed/videoseries?${q}`,
-                title: tpl(pl.title),
-                allow: "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture",
-                allowfullscreen: "",
-                referrerpolicy: "strict-origin-when-cross-origin",
-              })
-            );
-            player.classList.add("is-playing");
-            history.replaceState(null, "", `#${pl.id}`);
-          });
-          const yt = `https://www.youtube.com/playlist?list=${encodeURIComponent(pl.list)}`;
-          const plArt = h("article", { class: "fcourse fcourse--playlist", id: pl.id, "aria-labelledby": `${pl.id}-free-title` }, [
-            h("div", { class: "fcourse__media" }, [player, peeker("peeker--right")]),
-            h("div", { class: "fcourse__body" }, [
-              h("h2", { class: "fcourse__title", id: `${pl.id}-free-title`, text: tpl(pl.title) }),
-              h("p", { class: "fcourse__by", text: tpl(pl.by) }),
-              h("p", { class: "fcourse__hint", text: tpl(F.playlistHint) }),
-              h("a", { class: "cta", href: yt, ...ext(yt) }, [h("span", { class: "cta__text", text: tpl(F.openYouTube) })]),
-            ]),
-            h("p", { class: "course__credit", text: tpl(pl.credit) }),
-          ]);
-          const plFold = foldButton(plArt.querySelectorAll(".fcourse__hint, .course__credit"));
-          if (plFold) plArt.querySelector(".fcourse__by").after(plFold);
-          return plArt;
-        })
+        ...(F.ai ? [aiSection(F.ai)] : [])
       );
     },
     // Two crossing bands of words, with a mascot running along the red one.
@@ -2217,6 +2187,66 @@ const CONFIG = {
     const m = Math.round((wk.end - wk.start) / 60);
     return m >= 60 ? `${Math.floor(m / 60)}h ${pad(m % 60)}m` : `${m}m`;
   };
+
+  // Resources: a grid of short AI courses, one video each, playing in place.
+  function aiSection(A) {
+    const cards = A.items.map((it, i) => {
+      const player = h("div", { class: "course__player aicard__player" }, [
+        h("div", { class: "course__poster aicard__poster", "aria-hidden": "true" }, [
+          h("img", { class: "course__poster-mark", src: A.logo, alt: "", width: 128, height: 128 }),
+          h("img", { class: "aicard__logo", src: A.logo, alt: "", width: 128, height: 128 }),
+          h("span", { class: "aicard__num", text: `Course ${pad(i + 1)}` }),
+        ]),
+        h("span", { class: "course__badge", text: it.length }),
+      ]);
+      const btn = h("button", { class: "course__play aicard__play", type: "button", "aria-label": `${tpl(A.play)}: ${tpl(it.title)}` }, [
+        h("span", { class: "course__play-dot", "aria-hidden": "true" }),
+        h("span", { class: "course__play-text", text: tpl(A.play) }),
+      ]);
+      player.append(btn);
+      const play = () => {
+        const q = new URLSearchParams({ autoplay: "1", rel: "0", modestbranding: "1" });
+        player.replaceChildren(
+          h("iframe", {
+            class: "course__frame",
+            src: `https://www.youtube-nocookie.com/embed/${encodeURIComponent(it.video)}?${q}`,
+            title: tpl(it.title),
+            allow: "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture",
+            allowfullscreen: "",
+            referrerpolicy: "strict-origin-when-cross-origin",
+          })
+        );
+        player.classList.add("is-playing");
+        history.replaceState(null, "", `#${it.id}`);
+      };
+      btn.addEventListener("click", play);
+      const card = h("article", { class: "aicard", id: it.id, "aria-labelledby": `${it.id}-title`, "data-reveal": "", style: `--d:${(i % 3) * 90}ms` }, [
+        player,
+        h("p", { class: "aicard__topic eyebrow", text: tpl(it.topic) }),
+        h("h3", { class: "aicard__title", id: `${it.id}-title`, text: tpl(it.title) }),
+        h("p", { class: "aicard__by", text: tpl(A.by) }),
+      ]);
+      if (location.hash === `#${it.id}`) requestAnimationFrame(() => card.scrollIntoView({ block: "center" }));
+      return card;
+    });
+    const grid = h("div", { class: "aigrid" }, cards);
+    const yt = `https://www.youtube.com/playlist?list=${encodeURIComponent(A.playlist)}`;
+    const credit = h("p", { class: "course__credit", text: tpl(A.credit) });
+    const sec = h("section", { class: "aisec", id: "ai", "aria-labelledby": "ai-title" }, [
+      h("div", { class: "aisec__head" }, [
+        h("p", { class: "eyebrow eyebrow--rule", text: tpl(A.label) }),
+        rich("h2", { class: "aisec__title", id: "ai-title" }, A.title),
+        h("p", { class: "aisec__lede", text: tpl(A.lede) }),
+      ]),
+      h("div", { class: "aisec__wrap" }, [grid, peeker("peeker--right")]),
+      h("a", { class: "cta aisec__all", href: yt, ...ext(yt) }, [h("span", { class: "cta__text", text: tpl(A.openYouTube) })]),
+      credit,
+    ]);
+    // Phone: the first two courses show; the rest and the credit open with "View details".
+    const more = foldButton([...cards.slice(2), credit]);
+    if (more) grid.after(more);
+    return sec;
+  }
 
   // One course, as a short card (institute page) or as its own page.
   function courseArticle(c, mode) {

@@ -168,6 +168,11 @@ are in `CONFIG.freeCourses`. It is the only page allowed to frame video, and the
 only page that talks about anything being free. Old `free-courses.html` links
 redirect here.
 
+**Generative AI courses (Resources page).** Each video of CodeWithHarry's
+"Generative AI Series" playlist is its own course card that plays in place
+(`CONFIG.freeCourses.ai.items`; `video` is the part after `v=`). Links like
+`resources.html#langchain-basics` scroll to one.
+
 **Course page (`python-course.html`, short link `/python`).** Each course has its
 own page to share and promote: poster, Harvard logo, features, ₹1,499 and **Buy
 now** (which opens the UPI payment on the account page), a syllabus, and a share

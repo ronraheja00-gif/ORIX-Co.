@@ -287,16 +287,16 @@ const CONFIG = {
 
   institute: {
     // Scrolling "Find courses from" bar under the institute hero.
-    // Each item links straight to the course. Drop the organisation's logo file at
-    // the `logo` path and it shows automatically; until then the name is shown.
+    // Each item links straight to the course. Logos live in assets/sources/;
+    // if a file is missing the name is shown. `size` evens out how big each logo looks.
     // Logos belong to their owners; keep `note` below the bar (it is the small print).
     sources: {
       label: "Find courses from",
       layers: 1,
       items: [
-        { name: "Harvard University", note: "CS50P", logo: "assets/sources/harvard.png", width: 480, height: 160, href: "#course-python" },
-        { name: "Stanford University", note: "Code in Place", logo: "assets/sources/stanford.png", width: 480, height: 160, href: "https://codeinplace.stanford.edu/" },
-        { name: "Anthropic", note: "Anthropic Academy", logo: "assets/sources/anthropic.png", width: 480, height: 160, href: "https://www.anthropic.com/learn" },
+        { name: "Harvard University", note: "CS50P", logo: "assets/sources/harvard.png", width: 442, height: 124, size: 1.15, href: "#course-python" },
+        { name: "Stanford University", note: "Code in Place", logo: "assets/sources/stanford.png", width: 336, height: 160, size: 1.35, href: "https://codeinplace.stanford.edu/" },
+        { name: "Anthropic", note: "Claude Academy", logo: "assets/sources/anthropic.png", width: 420, height: 55, size: 0.5, href: "https://www.anthropic.com/learn" },
       ],
       speed: 40,
       note:
@@ -325,6 +325,9 @@ const CONFIG = {
           badge: "assets/institute/python-course-badge.svg",
           title: "Programming with Python",
           based: "Built on Harvard's CS50P",
+          // One credit for where the lectures come from. Keep it to this single mark:
+          // repeating Harvard's logo across the course would imply Harvard runs or endorses it.
+          source: { label: "Lectures from", name: "Harvard University", logo: "assets/sources/harvard.png", width: 442, height: 124, href: "https://cs50.harvard.edu/python/" },
           lede: "Learn to read and write real Python, from your first line of code to tests, files, regular expressions and classes. Ten lectures by David J. Malan, with a problem set after each one.",
           price: "Free",
           facts: [
@@ -638,6 +641,7 @@ const CONFIG = {
     const el = doc.createElement(tag);
     if (attrs) {
       for (const k in attrs) {
+        if (attrs[k] == null) continue;
         if (k === "class") el.className = attrs[k];
         else if (k === "text") el.textContent = attrs[k];
         // Event-handler attributes are never set from data, and links may only use safe schemes.
@@ -1190,6 +1194,12 @@ const CONFIG = {
               ]),
               h("h3", { class: "course__title", id: `course-${c.id}-title`, "data-reveal": "", style: "--d:80ms", text: tpl(c.title) }),
               h("p", { class: "course__based", "data-reveal": "", style: "--d:140ms", text: tpl(c.based) }),
+              c.source
+                ? h("a", { class: "course__source", href: c.source.href, ...ext(c.source.href), "data-reveal": "", style: "--d:170ms" }, [
+                    h("span", { class: "eyebrow", text: tpl(c.source.label) }),
+                    h("img", { src: c.source.logo, alt: c.source.name, width: c.source.width, height: c.source.height, loading: "lazy", decoding: "async" }),
+                  ])
+                : null,
               h("p", { class: "lede course__lede", "data-reveal": "", style: "--d:200ms", text: tpl(c.lede) }),
               h(
                 "dl",
@@ -1546,7 +1556,7 @@ const CONFIG = {
           const nameEl = () => h("span", { class: "marquee__name" }, [it.name, it.note ? h("span", { class: "marquee__note", text: it.note }) : null]);
           let content = nameEl();
           if (it.logo && !it.logoMissing) {
-            const img = h("img", { class: "marquee__logo", src: it.logo, alt: quiet ? "" : it.name, width: it.width || 300, height: it.height || 100, decoding: "async" });
+            const img = h("img", { class: "marquee__logo", src: it.logo, alt: quiet ? "" : it.name, width: it.width || 300, height: it.height || 100, decoding: "async", style: it.size ? `--logo-size:${Number(it.size)}` : null });
             // No logo file yet: show the name instead, everywhere it appears.
             img.addEventListener("error", () => {
               it.logoMissing = true;

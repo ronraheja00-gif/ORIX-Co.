@@ -3581,3 +3581,9 @@ body[data-page] .learn .button:hover, body[data-page] .learn .button:focus-visib
 body[data-page] .quiz .quiz__actions .button { background: #0F1E2D; border-color: #0F1E2D; color: #fff; }
 body[data-page] .quiz .quiz__actions .button:hover, body[data-page] .quiz .quiz__actions .button:focus-visible { background: transparent; color: #0F1E2D; }
 .quiz .quiz__actions .button:disabled { opacity: 0.5; cursor: default; }
+.band--sources .marquee__logo { height: calc(clamp(34px, 3.4vw, 50px) * var(--logo-size, 1)); mix-blend-mode: multiply; }
+.band--sources .marquee__logo-wrap { min-height: clamp(70px, 7vw, 100px); align-content: center; }
+.course__source { display: inline-flex; align-items: center; gap: 14px; margin-top: 14px; padding: 8px 14px 8px 0; color: var(--ink-mute); text-decoration: none; }
+.course__source img { height: 34px; width: auto; mix-blend-mode: multiply; }
+.course__source:hover img { transform: translateY(-1px); }
+.course__source:focus-visible { outline: 2px solid var(--red); outline-offset: 4px; }

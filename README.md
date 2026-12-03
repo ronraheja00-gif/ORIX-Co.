@@ -185,8 +185,8 @@ keep the credit line, and the certificate is Adore's own, never a Harvard or CS5
 certificate.
 
 **"Find courses from" bar:** edit `CONFIG.institute.sources`. Logos go in
-`assets/sources/` (`harvard.png`, `stanford.png`, `anthropic.png`, transparent
-background, about 160 px tall); until a file is there, the name is shown. The
+`assets/sources/` (`harvard.png`, `stanford.png`, `anthropic.png`, cropped on a
+white background, up to 160 px tall); if a file is missing, the name is shown. The
 small print under the bar (`sources.note`) must stay.
 
 ## Run locally

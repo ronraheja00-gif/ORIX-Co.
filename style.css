@@ -3587,3 +3587,89 @@ body[data-page] .quiz .quiz__actions .button:hover, body[data-page] .quiz .quiz_
 .course__source img { height: 34px; width: auto; mix-blend-mode: multiply; }
 .course__source:hover img { transform: translateY(-1px); }
 .course__source:focus-visible { outline: 2px solid var(--red); outline-offset: 4px; }
+
+/* ---------- institute: navy for buttons outside <main> too (footer) ---------- */
+body[data-page="institute"] { --band: #0F1E2D; }
+
+/* ---------- phone polish ---------- */
+@media (max-width: 640px) {
+  /* Comfortable tap targets (about 44px) */
+  .brand { padding-block: 8px; }
+  .cta { min-height: 44px; }
+  .footer__links, .footer__col .footer__links { gap: 0; }
+  .footer__links a, .footer__col .footer__links a { display: inline-flex; align-items: center; min-height: 44px; }
+  .week__btn { min-height: 44px; padding: 10px 16px; font-size: 13px; }
+  .quiz__opt { min-height: 48px; padding: 12px; align-items: center; }
+  .quiz__opt input { margin-top: 0; width: 20px; height: 20px; flex: none; }
+
+  /* Small labels a little larger */
+  .pill, .works__tag, .stat__label, .pass__admit, .pass__no, .course__price { font-size: 11px; }
+  .band__note, .cert__small, .cert__verify { font-size: 12px; }
+  .course__play-text { white-space: nowrap; }
+
+  /* Week cards: one per row, buttons on the right */
+  .weeks { grid-template-columns: 1fr; gap: 8px; }
+  .week { grid-template-columns: minmax(0, 1fr) auto; gap: 4px 14px; padding: 14px 16px; }
+  .week__num, .week__name, .week__meta { grid-column: 1; }
+  .week__meta { justify-content: flex-start; gap: 14px; }
+  .week__actions { grid-column: 2; grid-row: 1 / span 3; flex-direction: column; align-items: stretch; align-self: center; margin-top: 0; }
+
+  /* Progress panel and quiz */
+  .learn { padding: 22px 18px; border-radius: 12px; }
+  .learn__row .button { width: 100%; justify-content: space-between; }
+  .quiz { padding: 24px 18px; border-radius: 14px; }
+  .quiz__actions .button { width: 100%; justify-content: space-between; }
+  .quiz__actions { justify-content: center; }
+
+  /* Logos readable on the scrolling bars */
+  .marquee__logo { height: 42px; }
+  .band--sources .marquee__logo { height: calc(40px * var(--logo-size, 1)); }
+
+  /* Footer contact on its own row so the email does not break */
+  .footer__grid .footer__contact { grid-column: 1 / -1; }
+  .footer__grid .footer__email { display: inline-block; padding-block: 12px; font-size: 16px; overflow-wrap: normal; word-break: normal; }
+  .inst-feature__programs .eyebrow { font-size: 11px; }
+
+  /* Shorter scroll-pinned About section */
+  .manifesto.is-live { height: 200vh; }
+}
+@media (max-width: 360px) {
+  .week { grid-template-columns: 1fr; }
+  .week__actions { grid-column: 1; grid-row: auto; flex-direction: row; flex-wrap: wrap; }
+}
+
+/* ---------- phone: "More details" folds ---------- */
+.fold-btn { display: none; }
+@media (max-width: 640px) {
+  .fold-m.is-folded-m { display: none !important; }
+  .fold-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    min-height: 44px;
+    margin: 16px 0 4px;
+    padding: 10px 20px;
+    border: 1px solid currentColor;
+    border-radius: 999px;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    font-size: 12px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    cursor: pointer;
+    opacity: 0.85;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .fold-btn:active { opacity: 0.6; }
+  .fold-btn:focus-visible { outline: 2px solid var(--red); outline-offset: 3px; }
+  .fold-btn__icon { width: 8px; height: 8px; border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; transform: translateY(-2px) rotate(45deg); transition: transform 0.4s var(--ease); }
+  .fold-btn[aria-expanded="true"] .fold-btn__icon { transform: translateY(2px) rotate(225deg); }
+  /* opened items appear without waiting for scroll reveals */
+  .fold-m[data-reveal], .fold-m [data-reveal] { opacity: 1; transform: none; }
+  .pillars + .fold-btn { display: flex; width: 100%; }
+  .course .fold-btn, .flagship .fold-btn, .pass .fold-btn { display: flex; width: 100%; }
+  .pass .fold-btn { margin: 14px 0 0; }
+  .flagship__get-head .fold-btn { margin-top: 20px; }
+}

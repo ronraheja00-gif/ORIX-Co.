@@ -36,6 +36,9 @@ const CONFIG = {
     UPI_NAME: "Ron Raheja",
   },
 
+  // Phone view: long sections are folded behind this button.
+  FOLD: { more: "More details", less: "Show less" },
+
   // The scrolling band between sections.
   ticker: ["Elements", "High tech", "Netherite", "Deep tech", "Phantom", "Real products", "{institute}", "Real skills"],
 
@@ -904,6 +907,29 @@ const CONFIG = {
   // external links open in a new tab
   const ext = (href) => (/^https?:/.test(href || "") ? { target: "_blank", rel: "noopener noreferrer" } : {});
   const slug = (p) => p.name.toLowerCase().replace(/[^a-z0-9]+/g, "-");
+  // Phone-only fold: on narrow screens `items` stay hidden until the button is pressed.
+  // Desktop is unchanged (the button and the hiding only apply under 640px wide).
+  function foldButton(items) {
+    const list = [...items].filter(Boolean);
+    if (!list.length) return null;
+    const F = C.FOLD || { more: "More details", less: "Show less" };
+    list.forEach((i) => i.classList.add("fold-m", "is-folded-m"));
+    const text = h("span", { class: "fold-btn__text", text: tpl(F.more) });
+    const btn = h("button", { class: "fold-btn", type: "button", "aria-expanded": "false" }, [text, h("span", { class: "fold-btn__icon", "aria-hidden": "true" })]);
+    btn.addEventListener("click", () => {
+      const open = btn.getAttribute("aria-expanded") !== "true";
+      list.forEach((i) => {
+        i.classList.toggle("is-folded-m", !open);
+        // Items hidden while the page loaded never got their scroll reveal: show them now.
+        if (open) [i, ...i.querySelectorAll("[data-reveal]")].forEach((x) => x.hasAttribute("data-reveal") && x.classList.add("is-in"));
+      });
+      btn.setAttribute("aria-expanded", String(open));
+      text.textContent = tpl(open ? F.less : F.more);
+      if (!open) btn.scrollIntoView({ block: "nearest", behavior: reduceMotion.matches ? "auto" : "smooth" });
+    });
+    return btn;
+  }
+
   const rich = (tag, attrs, str) => {
     const el = h(tag, attrs);
     setRich(el, tpl(str));
@@ -1036,8 +1062,15 @@ const CONFIG = {
         ])
       : null;
 
+    // Phone: name, headline, buy button and screenshot; the details open with "More details".
+    const more = foldButton([head.querySelector(".lede"), facts, how, works]);
+    if (get) {
+      const osEl = get.lastElementChild;
+      const getMore = foldButton([osEl]);
+      if (getMore) get.firstElementChild.append(getMore);
+    }
     return h("article", { class: "flagship", id, "aria-labelledby": `${id}-title` }, [
-      h("div", { class: "flagship__dark" }, [h("div", { class: "container" }, [head, stage, facts, how, works])]),
+      h("div", { class: "flagship__dark" }, [h("div", { class: "container" }, [head, stage, more, facts, how, works])]),
       get,
     ]);
   }
@@ -1116,6 +1149,10 @@ const CONFIG = {
           ])
         )
       );
+      // Phone: first two cards, the rest behind "More details".
+      if (el.nextElementSibling && el.nextElementSibling.classList.contains("fold-btn")) el.nextElementSibling.remove();
+      const more = foldButton([...el.children].slice(2));
+      if (more) el.after(more);
     },
 
     stats(el) {
@@ -1183,7 +1220,7 @@ const CONFIG = {
             return m >= 60 ? `${Math.floor(m / 60)}h ${pad(m % 60)}m` : `${m}m`;
           };
 
-          return h("article", { class: "course", id: `course-${c.id}`, "aria-labelledby": `course-${c.id}-title`, "data-course": c.id }, [
+          const article = h("article", { class: "course", id: `course-${c.id}`, "aria-labelledby": `course-${c.id}-title`, "data-course": c.id }, [
             h("div", { class: "course__media", "data-reveal": "" }, [player, nowPlaying, mascot("mascot-hi--peek course__mascot", "let's code")]),
             h("div", { class: "course__body" }, [
               c.badge ? h("img", { class: "course__badge-img", src: c.badge, alt: "", width: 120, height: 140, "data-reveal": "" }) : null,
@@ -1247,6 +1284,10 @@ const CONFIG = {
             ]),
             h("p", { class: "course__credit", text: tpl(c.credit) }),
           ]);
+          // Phone: show the video, the name and the source logo; the rest opens with "More details".
+          const more = foldButton(article.querySelectorAll(".course__badge-img, .course__body > .eyebrow, .course__based, .course__lede, .course__facts, .course__ctas, .course__weeks, .learn, .course__credit"));
+          if (more) (article.querySelector(".course__source") || article.querySelector(".course__title")).after(more);
+          return article;
         })
       );
     },
@@ -1381,6 +1422,8 @@ const CONFIG = {
             h("a", { class: "button pass__apply", href: `account.html?apply=${t.key}` }, [h("span", { text: tpl(P.apply) }), arrow()]),
           ]),
         ]);
+        const passMore = foldButton([pass.querySelector(".pass__fields"), pass.querySelector(".pass__routebox")]);
+        if (passMore) pass.querySelector(".pass__title").after(passMore);
         if (i) pass.hidden = true;
         stage.append(pass);
       });

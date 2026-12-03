@@ -2340,7 +2340,13 @@ const CONFIG = {
 
   // A mascot that peeps out from behind the top edge of a card, blinks, and ducks back in.
   function peeker(cls) {
-    return h("div", { class: "peeker" + (cls ? " " + cls : ""), "aria-hidden": "true" }, [mascot("peeker__mascot")]);
+    const hand = (side) => {
+      const el = h("span", { class: `peeker__hand peeker__hand--${side}` });
+      // Three blocky fingers curled over the edge, in the mascot's red.
+      el.innerHTML = '<svg viewBox="0 0 30 22" focusable="false"><g fill="#DC2528"><rect x="0" y="0" width="30" height="8" rx="2"/><rect x="1" y="4" width="8" height="16" rx="3"/><rect x="11" y="4" width="8" height="18" rx="3"/><rect x="21" y="4" width="8" height="16" rx="3"/></g><g fill="#A8191C"><rect x="9" y="8" width="2" height="9"/><rect x="19" y="8" width="2" height="9"/></g></svg>';
+      return el;
+    };
+    return h("div", { class: "peeker" + (cls ? " " + cls : ""), "aria-hidden": "true" }, [h("div", { class: "peeker__clip" }, [mascot("peeker__mascot")]), hand("l"), hand("r")]);
   }
 
   // The optional paid add-on on a course. A struck-out price only shows for a real launch

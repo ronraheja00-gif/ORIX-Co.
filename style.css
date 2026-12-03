@@ -3824,9 +3824,33 @@ body[data-page] .quiz .quiz__actions .button:hover, body[data-page] .quiz .quiz_
   bottom: 100%;
   width: var(--m, 60px);
   height: calc(var(--m, 60px) * 0.86);
-  overflow: hidden;
   pointer-events: none;
-  z-index: 1;
+  z-index: 2;
+}
+.peeker__clip { position: absolute; inset: 0; overflow: hidden; }
+/* Hands gripping the top edge of the card, like a wall. */
+.peeker__hand {
+  position: absolute;
+  top: 100%;
+  width: calc(var(--m, 60px) * 0.3);
+  margin-top: -3px;
+  line-height: 0;
+  transform-origin: 50% 0;
+  transform: scaleY(0);
+  animation: peek-grab 9s cubic-bezier(0.45, 0, 0.2, 1) infinite;
+  animation-delay: var(--peek-delay, 1.2s);
+  filter: drop-shadow(0 2px 2px rgba(0, 0, 0, 0.35));
+}
+.peeker__hand svg { display: block; width: 100%; height: auto; }
+.peeker__hand--l { left: 4%; }
+.peeker__hand--r { right: 4%; animation-delay: calc(var(--peek-delay, 1.2s) + 0.12s); }
+@keyframes peek-grab {
+  0%, 8% { transform: scaleY(0); }
+  12% { transform: scaleY(1.08); }
+  14%, 68% { transform: scaleY(1); }
+  71% { transform: scaleY(0.8); }   /* push off for the hop */
+  74%, 79% { transform: scaleY(1); }
+  85%, 100% { transform: scaleY(0); }
 }
 .peeker .mascot-hi { width: 100%; transform: translateY(80%); animation: peek-out 9s cubic-bezier(0.45, 0, 0.2, 1) infinite; animation-delay: var(--peek-delay, 1.2s); }
 .peeker .mascot-hi svg { animation: peek-look 9s ease-in-out infinite; animation-delay: var(--peek-delay, 1.2s); transform-origin: 50% 90%; }
@@ -3856,7 +3880,8 @@ body[data-page] .quiz .quiz__actions .button:hover, body[data-page] .quiz .quiz_
   52.5%, 100% { transform: scaleY(0); }
 }
 @media (prefers-reduced-motion: reduce) {
-  .peeker .mascot-hi, .peeker .mascot-hi svg, .peeker .mascot-hi__lids rect { animation: none; }
+  .peeker .mascot-hi, .peeker .mascot-hi svg, .peeker .mascot-hi__lids rect, .peeker__hand { animation: none; }
+  .peeker__hand { transform: none; }
   .peeker .mascot-hi { transform: translateY(3%); }
 }
 .peeker--right { left: auto; right: clamp(20px, 3vw, 36px); }

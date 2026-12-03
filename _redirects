@@ -1,0 +1,5 @@
+# Keep working files off the live site (Netlify and Cloudflare Pages).
+/supabase/*     /404.html   404
+/screenshots/*  /404.html   404
+/README.md      /404.html   404
+/vercel.json    /404.html   404

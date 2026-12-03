@@ -3,6 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://*.supabase.co; font-src 'self'; connect-src 'self' https://*.supabase.co wss://*.supabase.co; object-src 'none'; base-uri 'self'; form-action 'self'; frame-src 'none'; worker-src 'self'; manifest-src 'self'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
   <title>ORIX &amp; Co. — Quiet, considered technology</title>
   <meta name="description" content="ORIX &amp; Co. builds considered software products and trains engineers through the Adore Institute of Technology.">
   <meta name="theme-color" content="#FAF8F5">
@@ -109,7 +111,7 @@
       </div>
     </section>
 
-    <section class="section about" aria-labelledby="about-more-title">
+    <section class="section about" aria-labelledby="about-more-title" data-wm="grid mark">
       <div class="container">
         <div class="grid split">
           <p class="split__label eyebrow eyebrow--rule" data-reveal><span data-c="home.about.pillarsLabel">What we focus on</span></p>
@@ -132,7 +134,7 @@
       </div>
     </section>
 
-    <section class="showcase" aria-labelledby="showcase-title">
+    <section class="showcase" aria-labelledby="showcase-title" data-wm="mark">
       <div class="container">
         <div class="showcase__head">
           <h2 class="eyebrow eyebrow--rule" id="showcase-title" data-reveal><span class="label-num" aria-hidden="true">02</span><span data-c="home.showcase.label">Products</span></h2>
@@ -149,6 +151,8 @@
         </ol>
       </div>
     </section>
+    <div class="ticker" data-render="ticker" aria-hidden="true"></div>
+
     <section class="inst-feature" aria-labelledby="inst-feature-title">
       <div class="container">
         <div class="inst-feature__panel" data-reveal>
@@ -175,7 +179,7 @@
       </div>
     </section>
 
-    <section class="section section--dark join" id="join" aria-labelledby="join-title">
+    <section class="section section--dark join" id="join" aria-labelledby="join-title" data-wm="mascots">
       <div class="container">
         <div class="join__head">
           <p class="eyebrow eyebrow--rule" data-reveal><span class="label-num" aria-hidden="true">04</span><span data-c="home.join.label">Join us</span></p>

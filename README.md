@@ -190,6 +190,36 @@ npx vercel
 
 Once you know the domain, make `og:image` / `twitter:image` absolute URLs (for example `https://yourdomain.com/og-image.png`) and add `og:url` in each page's `<head>`. Most social crawlers require absolute image URLs.
 
+## Security
+
+Already in the site:
+
+- **Content Security Policy** on every page: scripts, styles, fonts and images load only from this
+  site (plus Supabase for accounts), so injected code cannot run or send data elsewhere.
+- **No inline scripts or event handlers.** Everything shown from data is set as text; links built
+  from data may only use `http(s)`, `mailto`, `tel` or `upi`. External links open with
+  `noopener noreferrer`.
+- **Database rules** (`supabase/schema.sql`): row-level security on every table. People only see
+  their own data; prices come from the database; only admins can approve payments; product files sit
+  in a private bucket and are handed out through 2-minute links to approved buyers only.
+- **Server headers** in `_headers` (Netlify, Cloudflare Pages) and `vercel.json` (Vercel):
+  CSP with `frame-ancestors 'none'` (no clickjacking), HSTS, `nosniff`, a strict referrer policy and
+  a locked-down Permissions-Policy. `_redirects` keeps `supabase/`, `screenshots/` and this README off
+  the live site. On another host, copy the same headers into its config.
+- `/.well-known/security.txt` tells researchers where to report problems.
+
+To do in the Supabase dashboard when you set it up:
+
+1. Authentication → Sign In / Providers → Email: keep **Confirm email** on.
+2. Authentication → URL Configuration: set **Site URL** to your real domain and list only your own
+   domain under **Redirect URLs**.
+3. Authentication → Policies (or Password security): minimum length 8 or more, and turn on
+   **leaked password protection** if your plan offers it.
+4. Authentication → Rate Limits: keep the defaults (they slow down password guessing and sign-up spam).
+   If bots start signing up, turn on **CAPTCHA** (Cloudflare Turnstile) and add its domain to the CSP.
+5. Never put the `service_role` key, database password or an access token in `script.js`.
+6. Delete personal access tokens you no longer need (Account → Access Tokens).
+
 ## Accessibility and motion
 
 - Semantic landmarks, a skip link, visible red focus outlines, labelled form fields with live error messages, and `aria-current` on the current nav link.

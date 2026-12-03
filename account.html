@@ -4,6 +4,8 @@
   <meta charset="utf-8">
   <meta name="robots" content="noindex">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://*.supabase.co; font-src 'self'; connect-src 'self' https://*.supabase.co wss://*.supabase.co; object-src 'none'; base-uri 'self'; form-action 'self'; frame-src 'none'; worker-src 'self'; manifest-src 'self'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
   <title>Account — ORIX &amp; Co.</title>
   <meta name="description" content="Create an account or sign in to see your applications and courses at ORIX &amp; Co.">
   <meta name="theme-color" content="#FAF8F5">
@@ -63,7 +65,7 @@
   </div>
 
   <main id="main">
-    <section class="section section--ivory account" aria-labelledby="account-title" data-account>
+    <section class="section section--ivory account" aria-labelledby="account-title" data-account data-wm="mascots">
       <div class="container grid">
         <div class="apply__intro account__intro">
           <p class="eyebrow eyebrow--rule" data-c="account.label">Account</p>

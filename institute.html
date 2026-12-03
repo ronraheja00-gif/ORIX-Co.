@@ -3,6 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://*.supabase.co; font-src 'self'; connect-src 'self' https://*.supabase.co wss://*.supabase.co; object-src 'none'; base-uri 'self'; form-action 'self'; frame-src 'none'; worker-src 'self'; manifest-src 'self'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
   <title>Adore Institute of Technology — ORIX &amp; Co.</title>
   <meta name="description" content="Training, mentorship and careers at the Adore Institute of Technology, by ORIX &amp; Co.">
   <meta name="theme-color" content="#FAF8F5">
@@ -68,7 +70,7 @@
       </div>
     </section>
 
-    <section class="section" aria-labelledby="intro-title">
+    <section class="section" aria-labelledby="intro-title" data-wm="mark">
       <div class="container grid split">
         <p class="split__label eyebrow eyebrow--rule" data-c="institute.intro.label" data-reveal>The Institute</p>
         <div class="split__main">
@@ -88,7 +90,7 @@
       </div>
     </section>
 
-    <section class="section" aria-labelledby="steps-title">
+    <section class="section" aria-labelledby="steps-title" data-wm="grid">
       <div class="container">
         <div class="section-head">
           <h2 class="eyebrow eyebrow--rule" id="steps-title" data-c="institute.steps.label" data-reveal>How it works</h2>
@@ -97,7 +99,9 @@
       </div>
     </section>
 
-    <section class="section section--dark placement" aria-labelledby="placement-title">
+    <div class="ticker" data-render="ticker" aria-hidden="true"></div>
+
+    <section class="section section--dark placement" aria-labelledby="placement-title" data-wm="mascots">
       <div class="container">
         <p class="eyebrow" data-c="institute.placement.label" data-reveal>Careers</p>
         <h2 class="statement" id="placement-title" data-c="institute.placement.claim" data-reveal style="--d:100ms">Dedicated placement support</h2>
@@ -105,7 +109,7 @@
       </div>
     </section>
 
-    <section class="section section--ivory" id="apply" aria-labelledby="apply-title">
+    <section class="section section--ivory" id="apply" aria-labelledby="apply-title" data-wm="grid">
       <div class="container grid">
         <div class="apply__intro">
           <p class="eyebrow eyebrow--rule" data-c="institute.apply.label" data-reveal>Apply / Enquire</p>

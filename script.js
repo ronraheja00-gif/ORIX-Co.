@@ -36,6 +36,9 @@ const CONFIG = {
     UPI_NAME: "Ron Raheja",
   },
 
+  // The scrolling band between sections.
+  ticker: ["Elements", "High tech", "Netherite", "Deep tech", "Phantom", "Real products", "{institute}", "Real skills"],
+
   meta: {
     home: {
       title: "{name} — Quiet, considered technology",
@@ -511,12 +514,22 @@ const CONFIG = {
       .replace(/\{year\}/g, String(new Date().getFullYear()))
       .replace(/\{(\w+)\}/g, (m, k) => (extra && k in extra ? extra[k] : m));
 
+  // Allows relative links, #anchors, http(s), mailto, tel and upi; blocks javascript:, data: and the like.
+  const safeUrl = (u) => {
+    const v = String(u == null ? "" : u).trim();
+    if (!/^[a-z][a-z0-9+.-]*:/i.test(v)) return true;
+    return /^(https?|mailto|tel|upi):/i.test(v);
+  };
+
   function h(tag, attrs, children) {
     const el = doc.createElement(tag);
     if (attrs) {
       for (const k in attrs) {
         if (k === "class") el.className = attrs[k];
         else if (k === "text") el.textContent = attrs[k];
+        // Event-handler attributes are never set from data, and links may only use safe schemes.
+        else if (/^on/i.test(k)) continue;
+        else if ((k === "href" || k === "src") && !safeUrl(attrs[k])) el.setAttribute(k, "#");
         else el.setAttribute(k, attrs[k]);
       }
     }
@@ -772,7 +785,7 @@ const CONFIG = {
   }
 
   // external links open in a new tab
-  const ext = (href) => (/^https?:/.test(href || "") ? { target: "_blank", rel: "noopener" } : {});
+  const ext = (href) => (/^https?:/.test(href || "") ? { target: "_blank", rel: "noopener noreferrer" } : {});
   const slug = (p) => p.name.toLowerCase().replace(/[^a-z0-9]+/g, "-");
   const rich = (tag, attrs, str) => {
     const el = h(tag, attrs);
@@ -1003,7 +1016,21 @@ const CONFIG = {
       const items = C.products.items;
       const flag = items.find((p) => p.flagship) || items[0];
       const rest = items.filter((p) => p !== flag);
-      el.replaceChildren(flagship(flag, items.indexOf(flag)), ...(rest.length ? [moreProducts(rest, 1)] : []));
+      const band = h("div", { class: "ticker", "aria-hidden": "true" });
+      renderers.ticker(band);
+      el.replaceChildren(flagship(flag, items.indexOf(flag)), band, ...(rest.length ? [moreProducts(rest, 1)] : []));
+      el.querySelectorAll(".flagship__dark").forEach((n) => n.setAttribute("data-wm", "grid"));
+      el.querySelectorAll(".more").forEach((n) => n.setAttribute("data-wm", "mark"));
+    },
+
+    // Two crossing bands of words, with a mascot running along the red one.
+    ticker(el) {
+      const words = (C.ticker || []).map((w) => tpl(w));
+      const strip = (cls, list) => {
+        const run = () => h("span", { class: "ticker__run" }, list.flatMap((w) => [h("span", { class: "ticker__word", text: w }), h("span", { class: "ticker__star", text: "✦" })]));
+        return h("div", { class: `ticker__band ${cls}` }, [h("div", { class: "ticker__track" }, [run(), run()])]);
+      };
+      el.replaceChildren(strip("ticker__band--ink", words.slice().reverse()), strip("ticker__band--red", words), mascot("mascot-hi--runner"));
     },
 
     "product-jump"(el) {
@@ -2272,6 +2299,183 @@ const CONFIG = {
     update();
   }
 
+  /* ---------- watermarks: faint marks, grids and mascots behind sections ---------- */
+  const MARK_OUTLINE =
+    '<svg viewBox="0 0 370 530" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.2" vector-effect="non-scaling-stroke"><path d="M0 4 43 110 184 221 327 110 369 4V144L184 287 0 144Z"/><path d="M0 170 163 293 133 330 52 267Z"/><path d="M369 166 315 266 234 333V485L184 528 134 485V331L184 307Z"/></g></svg>';
+  function initWatermarks() {
+    doc.querySelectorAll("[data-wm]").forEach((sec) => {
+      if (sec.querySelector(":scope > .wm")) return;
+      const kinds = sec.getAttribute("data-wm").split(/\s+/);
+      const wm = h("div", { class: "wm", "aria-hidden": "true" });
+      if (kinds.includes("grid")) wm.append(h("div", { class: "wm__grid" }));
+      if (kinds.includes("mark")) {
+        const m = h("div", { class: "wm__mark", "data-parallax": "-0.06" });
+        m.innerHTML = MARK_OUTLINE; // static, trusted markup
+        wm.append(m);
+      }
+      if (kinds.includes("mascots")) {
+        // one tile holds two tiny mascot bodies; an SVG pattern repeats it
+        const body = (MASCOT_SVG.match(/<g fill="#DC2528" fill-rule="evenodd">[\s\S]*?<\/g>/) || [""])[0].replace('fill="#DC2528"', 'fill="currentColor"');
+        const id = "wm-m-" + Math.random().toString(36).slice(2, 8);
+        const pat = svgEl("svg", { class: "wm__tile", "aria-hidden": "true", focusable: "false" });
+        pat.innerHTML = // static, trusted markup
+          `<defs><pattern id="${id}" width="150" height="150" patternUnits="userSpaceOnUse" patternTransform="rotate(-12)">` +
+          `<g transform="translate(14 10) scale(0.09) translate(-430 -330)">${body}</g>` +
+          `<g transform="translate(92 86) scale(0.06) translate(-430 -330)" opacity="0.6">${body}</g>` +
+          `</pattern></defs><rect width="100%" height="100%" fill="url(#${id})"/>`;
+        wm.append(pat);
+      }
+      sec.classList.add("has-wm");
+      sec.prepend(wm);
+    });
+  }
+
+  /* ---------- details: grain, scroll progress, cursor spotlights, decoding labels ---------- */
+  function initDetails() {
+    // reading progress
+    const bar = h("div", { class: "progress", "aria-hidden": "true" }, [h("span")]);
+    doc.body.append(bar, h("div", { class: "grain", "aria-hidden": "true" }));
+    let tick = false;
+    const onScroll = () => {
+      if (tick) return;
+      tick = true;
+      requestAnimationFrame(() => {
+        tick = false;
+        const max = doc.documentElement.scrollHeight - innerHeight;
+        bar.firstChild.style.transform = `scaleX(${max > 0 ? Math.min(1, scrollY / max).toFixed(4) : 0})`;
+      });
+    };
+    addEventListener("scroll", onScroll, { passive: true });
+    onScroll();
+
+    // spotlight + corner ticks on cards
+    const fine = matchMedia("(hover: hover) and (pointer: fine)").matches;
+    const SPOT = ".pillar, .fact, .pcard__inner, .os-card, .passes__tab, .dash__block, .program, .step, .stat, .works li";
+    doc.querySelectorAll(SPOT).forEach((el) => {
+      el.classList.add("spot");
+      el.append(h("span", { class: "spot__glow", "aria-hidden": "true" }), h("span", { class: "spot__ticks", "aria-hidden": "true" }));
+    });
+    if (fine) {
+      doc.addEventListener(
+        "pointermove",
+        (e) => {
+          const el = e.target.closest && e.target.closest(".spot");
+          if (!el) return;
+          const r = el.getBoundingClientRect();
+          el.style.setProperty("--mx", `${(e.clientX - r.left).toFixed(0)}px`);
+          el.style.setProperty("--my", `${(e.clientY - r.top).toFixed(0)}px`);
+        },
+        { passive: true }
+      );
+    }
+
+    // labels "decode" into place the first time they are seen
+    if (reduceMotion.matches || !("IntersectionObserver" in window)) return;
+    const GLYPHS = "<>/\\\\#*01ORX%&";
+    const targets = [...doc.querySelectorAll(".eyebrow")]
+      .flatMap((e) => (e.children.length ? [...e.querySelectorAll(":scope > span")] : [e]))
+      .filter((e) => !e.children.length && e.textContent.trim().length > 2 && e.textContent.length < 48 && !e.closest(".pay, .pass"));
+    const scramble = (el) => {
+      const final = el.textContent;
+      const start = performance.now();
+      const dur = 700;
+      const frame = (now) => {
+        const t = Math.min(1, (now - start) / dur);
+        const fixed = Math.floor(t * final.length);
+        el.textContent = [...final]
+          .map((ch, i) => (i < fixed || ch === " " ? ch : GLYPHS[(Math.random() * GLYPHS.length) | 0]))
+          .join("");
+        if (t < 1) requestAnimationFrame(frame);
+        else el.textContent = final;
+      };
+      requestAnimationFrame(frame);
+    };
+    const io = new IntersectionObserver(
+      (entries) =>
+        entries.forEach((en) => {
+          if (!en.isIntersecting) return;
+          io.unobserve(en.target);
+          scramble(en.target);
+        }),
+      { threshold: 0.6 }
+    );
+    targets.forEach((t) => io.observe(t));
+  }
+
+  /* ---------- the mascot comes alive: leans to the cursor, hops, jumps, naps ---------- */
+  function initMascotLife() {
+    if (reduceMotion.matches) return;
+    const all = () => [...doc.querySelectorAll(".mascot-hi")];
+    const seen = new Set();
+    const io = new IntersectionObserver((es) => es.forEach((e) => (e.isIntersecting ? seen.add(e.target) : seen.delete(e.target))));
+    all().forEach((m) => io.observe(m));
+    // mascots added later (dialogs, dashboards) are picked up on the next pointer move
+    let known = all().length;
+
+    const fine = matchMedia("(hover: hover) and (pointer: fine)").matches;
+    let px = -1;
+    let py = -1;
+    let raf = 0;
+    const lean = () => {
+      raf = 0;
+      seen.forEach((m) => {
+        const r = m.getBoundingClientRect();
+        const dx = px - (r.left + r.width / 2);
+        const dy = py - (r.top + r.height / 2);
+        const d = Math.hypot(dx, dy);
+        const near = Math.max(0, 1 - d / 700);
+        const ang = Math.max(-14, Math.min(14, (dx / 40) * near));
+        m.style.setProperty("--lean", `${ang.toFixed(1)}deg`);
+        m.style.setProperty("--peek", `${(Math.max(-1, Math.min(1, dy / 300)) * near * -4).toFixed(1)}%`);
+      });
+    };
+    if (fine)
+      addEventListener(
+        "pointermove",
+        (e) => {
+          px = e.clientX;
+          py = e.clientY;
+          if (all().length !== known) {
+            known = all().length;
+            all().forEach((m) => io.observe(m));
+          }
+          if (!raf) raf = requestAnimationFrame(lean);
+        },
+        { passive: true }
+      );
+
+    // click: jump, spin and throw a few sparks
+    doc.addEventListener("click", (e) => {
+      const m = e.target.closest && e.target.closest(".mascot-hi");
+      if (!m) return;
+      m.classList.remove("is-jump");
+      void m.offsetWidth;
+      m.classList.add("is-jump");
+      for (let i = 0; i < 8; i++) {
+        const s = h("i", { class: "spark", style: `--a:${i * 45 + Math.random() * 20}deg;--r:${28 + Math.random() * 26}px` });
+        m.append(s);
+        setTimeout(() => s.remove(), 900);
+      }
+    });
+    doc.addEventListener("animationend", (e) => {
+      if (e.animationName === "mascot-jump") e.target.closest(".mascot-hi")?.classList.remove("is-jump");
+    });
+
+    // nap after a while with nothing happening; wake with a start
+    let idleTimer = 0;
+    const wake = () => {
+      if (doc.body.classList.contains("is-idle")) {
+        doc.body.classList.remove("is-idle");
+        doc.body.classList.add("is-waking");
+        setTimeout(() => doc.body.classList.remove("is-waking"), 700);
+      }
+      clearTimeout(idleTimer);
+      idleTimer = setTimeout(() => doc.body.classList.add("is-idle"), 25000);
+    };
+    ["pointermove", "keydown", "scroll", "touchstart"].forEach((ev) => addEventListener(ev, wake, { passive: true }));
+    wake();
+  }
+
   /* ---------- any element marked data-mascot-slot gets the mascot ---------- */
   function initMascotSlots() {
     doc.querySelectorAll("[data-mascot-slot]").forEach((el) => {
@@ -2395,6 +2599,7 @@ const CONFIG = {
   applyMeta();
   bindText();
   renderLists();
+  initWatermarks();
   initHeader();
   initMenu();
   initReveal();
@@ -2410,5 +2615,7 @@ const CONFIG = {
   initPasses();
   initTilt();
   initUnfold();
+  initDetails();
+  initMascotLife();
   scrollToHash();
 })();

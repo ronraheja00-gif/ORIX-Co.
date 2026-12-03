@@ -313,5 +313,8 @@ To do in the Supabase dashboard when you set it up:
 
 Any element with `data-peek` gets the mascot peeping over its top edge: it rises,
 looks around, blinks and ducks back in (`data-peek="right"` puts it on the right).
-Course cards, product cards, the Resources players, the enquiry and account forms
-and the certificate already have one. With reduced motion it simply sits there.
+The list `PEEK_SPOTS` in script.js adds them to cards on every page (pillars,
+product rows, facts, steps, the syllabus, the contact block in every footer, and
+more); course, product and Resources cards, the forms and the certificate have
+their own. Each one keeps its own rhythm, they pause while off screen, and with
+reduced motion they simply sit there.

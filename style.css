@@ -3950,3 +3950,13 @@ body[data-page] .quiz .quiz__actions .button:hover, body[data-page] .quiz .quiz_
 }
 .aicard__num { right: auto; left: 23cqw; top: 9.6cqw; font-size: max(10px, 2.6cqw); letter-spacing: 0.3em; text-transform: uppercase; color: #C9A96E; }
 .aicard .course__poster-mark { opacity: 0.12; }
+.peeker.is-resting .mascot-hi, .peeker.is-resting .mascot-hi svg, .peeker.is-resting .mascot-hi__lids rect, .peeker.is-resting .peeker__hand { animation-play-state: paused; }
+.peeker--sm { --m: 44px; }
+.pillars .peeker, .steps .peeker, .facts .peeker { --m: 56px; }
+.showcase__row .peeker { --m: 48px; left: 4em; }
+.footer__cta-side .peeker { --m: 46px; }
+.weeks .peeker { --m: 52px; }
+/* Sticky players leave room above for the mascot. */
+.fcourse__media { top: calc(var(--header-h) + 76px); }
+.course--page .course__media { top: calc(var(--header-h) + 84px); }
+@media (max-width: 900px) { .fcourse__media { position: relative; top: auto; } }

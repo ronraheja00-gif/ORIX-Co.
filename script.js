@@ -3581,9 +3581,32 @@ const CONFIG = {
   initMascotLife();
   initLearning();
   initCertificate();
-  // Any element with data-peek gets a mascot peeping over its top edge ("right" or "sm" to vary).
+  // Mascots peeping over the top edge of cards all over the site. Any element with
+  // data-peek gets one ("right" or "sm" to vary); PEEK_SPOTS adds them to rendered cards.
+  const PEEK_SPOTS = [
+    [".pillars", "right"],
+    [".showcase__row", ""],
+    [".inst-feature__plate", "right"],
+    [".facts", "right"],
+    [".steps", ""],
+    [".weeks", "right"],
+    [".fcourse__more", "right sm"],
+    [".notfound .hero__content", "right"],
+    [".footer__cta-side", "right sm"],
+  ];
+  PEEK_SPOTS.forEach(([sel, mods]) => {
+    const el = doc.querySelector(sel);
+    if (el && !el.hasAttribute("data-peek")) el.setAttribute("data-peek", mods);
+  });
   doc.querySelectorAll("[data-peek]").forEach((el) => {
     if (!el.querySelector(":scope > .peeker")) el.append(peeker(el.dataset.peek.split(" ").filter(Boolean).map((v) => `peeker--${v}`).join(" ")));
   });
+  // Each mascot keeps its own rhythm, and they rest while off screen.
+  const peekers = [...doc.querySelectorAll(".peeker")];
+  peekers.forEach((p, i) => p.style.setProperty("--peek-delay", `${(0.8 + ((i * 2.3) % 7)).toFixed(1)}s`));
+  if ("IntersectionObserver" in window) {
+    const io = new IntersectionObserver((es) => es.forEach((e) => e.target.classList.toggle("is-resting", !e.isIntersecting)), { rootMargin: "120px 0px" });
+    peekers.forEach((p) => io.observe(p));
+  }
   scrollToHash();
 })();

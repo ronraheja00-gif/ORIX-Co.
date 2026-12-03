@@ -170,6 +170,9 @@ const CONFIG = {
     moreLabel: "Also from {name}",
     moreTitle: "Two more, built to the same *standard*.",
     downloadFor: "Download for",
+    getShort: "Get it",
+    soonLabel: "Planned",
+    sourceLabel: "View on GitHub",
     viewLabel: "View",
     statusLabel: "Status",
     focusLabel: "Focus",
@@ -182,29 +185,41 @@ const CONFIG = {
       { id: "linux", label: "Linux", note: "AppImage · x86_64", file: "{product}.AppImage" },
       { id: "mac", label: "macOS", note: "Apple silicon & Intel", file: "{product}.dmg" },
     ],
-    // visual: "chevron" | "layers" | "stem", or `image: { src, srcSmall, alt, width, height }`
+    // visual: "chevron" | "layers" | "stem" | "netherite" | "phantom", or `image: { src, srcSmall, alt, width, height }`
     // status: "Open Source" | "Commercial" | "Both"
     items: [
       {
         name: "Elements",
+        blurb: "Search your documents without exposing them.", // short line for the home page list
         flagship: true,
-        description: "Verifiable searchable encryption. Search your documents without exposing them.",
+        description: "Verifiable searchable encryption. Search your documents without ever showing them to the server that stores and searches them.",
         headline: "Search everything. *Expose nothing.*",
-        // TODO: confirm the wording below with the Elements team before launch.
+        // Facts and steps below are taken from the Elements README.
         facts: [
-          { title: "Your keys stay home", text: "Keys are created on your computer and never leave it. Not even we can read your files." },
-          { title: "Modern, standard crypto", text: "AES-256-GCM for your files, HMAC-SHA256 and HKDF-SHA256 underneath. No home-made cryptography." },
-          { title: "Only you get in", text: "The vault opens only for the Google account that set it up." },
+          { title: "Your keys stay home", text: "The portal on your computer is the only place that holds keys. The server and your cloud storage only ever see ciphertext." },
+          { title: "Modern, standard crypto", text: "AES-256-GCM for every file, HMAC-SHA256 search labels and HKDF-derived keys. No home-made cryptography." },
+          { title: "Results you can verify", text: "Every index entry carries a MAC the server cannot forge, so dropped, swapped or injected results are caught." },
         ],
         how: [
-          { title: "Encrypt here", text: "Files are encrypted on your machine before anything is uploaded." },
-          { title: "Store anywhere", text: "Only ciphertext and a blind index reach your cloud. The provider sees noise." },
-          { title: "Search privately", text: "Ask for a word; matching files come back and decrypt only on your computer." },
+          { title: "Encrypt here", text: "Each document is encrypted on your machine, and its keywords become encrypted index entries. Scans and images are read with on-device OCR." },
+          { title: "Search blind", text: "Your query becomes one search token per keyword. The server returns the exact matching document IDs without learning the words." },
+          { title: "Decrypt on demand", text: "Open a result and it decrypts on your computer, with your search terms highlighted." },
         ],
-        worksWith: ["Amazon Web Services", "Microsoft Azure", "Google Cloud Platform", "IBM Cloud", "Oracle Cloud Infrastructure", "Google Drive"],
+        worksLabel: "Where your encrypted files live",
+        // { name, soon: true } marks a destination that is planned but not live yet.
+        worksWith: [
+          "Google Drive",
+          "Local folder",
+          { name: "Amazon S3", soon: true },
+          { name: "Microsoft Azure", soon: true },
+          { name: "OneDrive", soon: true },
+          { name: "Google Cloud", soon: true },
+          { name: "IBM Cloud", soon: true },
+          { name: "Oracle Cloud", soon: true },
+        ],
         tags: ["Searchable encryption", "AES-256-GCM", "Local keys"],
-        status: "Open Source", // TODO: confirm
-        href: "#", // TODO: product URL
+        status: "Open Source",
+        href: "https://github.com/kunall-17/elements",
         image: {
           src: "assets/products/elements-1600.webp",
           srcSmall: "assets/products/elements-800.webp",
@@ -212,25 +227,46 @@ const CONFIG = {
           width: 1600,
           height: 900,
         },
-        downloads: { windows: "#", linux: "#", mac: "#" }, // TODO: real download links
+        // Elements runs from source with Python 3.11+: run.bat on Windows, run.sh elsewhere.
+        getBody: "Free and open source. Get the code from GitHub and start it with Python 3.11 or newer. Your keys are created on your computer and stay there.",
+        downloads: {
+          windows: "https://github.com/kunall-17/elements",
+          linux: "https://github.com/kunall-17/elements",
+          mac: "https://github.com/kunall-17/elements",
+        },
+        platforms: [
+          { id: "windows", label: "Windows", note: "Python 3.11+ · run.bat", cmds: ["git clone …/elements", "cd elements", "run.bat"] },
+          { id: "linux", label: "Linux", note: "Python 3.11+ · run.sh", cmds: ["git clone …/elements", "cd elements", "./run.sh"] },
+          { id: "mac", label: "macOS", note: "Python 3.11+ · run.sh", cmds: ["git clone …/elements", "cd elements", "./run.sh"] },
+        ],
       },
       {
         name: "Netherite",
-        description: "Hardened infrastructure for teams that cannot afford to stop.",
-        tags: ["Infrastructure", "Security", "Scale"],
+        blurb: "A security scanner that never leaves your machine.", // short line for the home page list
+        description: "A security scanner that runs on your own machine. It reads your project, flags vulnerabilities and writes a fixed copy of every file, using a local AI model, so your code never leaves your computer.",
+        tags: ["Security", "Local AI", "Command line"],
         status: "Commercial",
-        href: "#",
-        visual: "layers",
-        downloads: { windows: "#", linux: "#", mac: "#" },
+        href: "",
+        visual: "netherite",
+        // Product photo of the Netherite mascot. Drop the file in and it replaces the drawn logo.
+        photo: { src: "assets/products/netherite-photo.jpg", alt: "The Netherite mascot, a small purple block figure, on a desk" },
+        // Files served from this site. Both run on Windows, macOS and Linux.
+        get: [
+          { label: "netherite.py", note: "Interactive CLI", href: "downloads/netherite/netherite.py", download: true },
+          { label: "security_scanner.py", note: "One-shot scan", href: "downloads/netherite/security_scanner.py", download: true },
+        ],
+        needs: "Needs Python 3, Ollama running locally, and pip install requests.",
       },
       {
         name: "Phantom",
-        description: "Private tooling that works quietly, out of sight.",
-        tags: ["Privacy", "Automation", "Tooling"],
+        blurb: "Hides personal data from AI browser agents.", // short line for the home page list
+        description: "An on-device privacy filter for AI browser agents. It finds and hides personal data, passwords and faces on the page before anything is sent to a cloud model.",
+        tags: ["Privacy", "Browser extension", "On-device AI"],
         status: "Both",
-        href: "#",
-        visual: "stem",
-        downloads: { windows: "#", linux: "#", mac: "#" },
+        href: "", // the "Get it" link below already points at GitHub
+        visual: "phantom",
+        get: [{ label: "Source on GitHub", href: "https://github.com/saraswani/projectphantom" }],
+        needs: "A browser extension for Chrome and other Chromium browsers.",
       },
     ],
   },
@@ -479,6 +515,14 @@ const CONFIG = {
       );
       return svg;
     },
+    // the Netherite mascot logo, drawn from the product's character
+    netherite() {
+      const img = h("img", { class: "visual__logo", src: "assets/products/netherite-logo.svg", alt: "", width: 200, height: 170, loading: "lazy", decoding: "async" });
+      return img;
+    },
+    phantom() {
+      return h("img", { class: "visual__logo", src: "assets/products/phantom-logo.svg", alt: "", width: 214, height: 287, loading: "lazy", decoding: "async" });
+    },
     // stacked infrastructure layers (Netherite)
     layers() {
       const svg = svgEl("svg", { viewBox: "0 0 400 300", preserveAspectRatio: "xMidYMid meet", "aria-hidden": "true", focusable: "false" });
@@ -567,8 +611,27 @@ const CONFIG = {
 
   /* ---------- list renderers ---------- */
   /* Download cards: one rounded panel per platform with a small window mock. */
-  function windowMock(os, name, file) {
+  function windowMock(os, name, file, cmds) {
     const bar = (title, controls) => h("div", { class: `win__bar win__bar--${os}` }, [...controls, h("span", { class: "win__title", text: title })]);
+    // run-from-source products: a terminal showing the real commands
+    if (cmds && cmds.length) {
+      const prompt = os === "windows" ? "> " : "$ ";
+      const head =
+        os === "windows"
+          ? h("div", { class: "win__bar win__bar--windows" }, [
+              h("span", { class: "win__title", text: "Terminal" }),
+              h("span", { class: "win__ctrls" }, [h("i", { class: "c-min" }), h("i", { class: "c-max" }), h("i", { class: "c-close" })]),
+            ])
+          : bar(os === "mac" ? "Terminal" : "bash", [h("span", { class: "win__dots" + (os === "linux" ? " win__dots--mono" : "") }, [h("i"), h("i"), h("i")])]);
+      return h("div", { class: "win win--dark" }, [
+        head,
+        h("div", { class: "win__body win__body--term" }, [
+          ...cmds.map((c) => h("span", { class: "term__line" }, [h("b", { text: prompt }), c])),
+          h("span", { class: "term__line term__line--mute", text: `Starting ${name}…` }),
+          h("span", { class: "term__line" }, [h("b", { text: prompt }), h("span", { class: "term__cursor" })]),
+        ]),
+      ]);
+    }
     if (os === "windows") {
       return h("div", { class: "win win--light" }, [
         h("div", { class: "win__bar win__bar--windows" }, [
@@ -611,11 +674,11 @@ const CONFIG = {
       h(
         "ul",
         { class: "os-grid", "aria-label": `${P.downloadLabel} ${name}` },
-        P.platforms.map((os, i) => {
-          const file = tpl(os.file).replace(/\{product\}/g, name.replace(/\s+/g, ""));
+        (p.platforms || P.platforms).map((os, i) => {
+          const file = tpl(os.file || "").replace(/\{product\}/g, name.replace(/\s+/g, ""));
           return h("li", { "data-reveal": "", style: `--d:${i * 120}ms` }, [
-            h("a", { class: `os-card os-card--${os.id}`, href: (p.downloads && p.downloads[os.id]) || "#", "aria-label": `${P.downloadLabel} ${name} for ${os.label}` }, [
-              h("span", { class: "os-card__panel", "aria-hidden": "true" }, [windowMock(os.id, name, file)]),
+            h("a", { class: `os-card os-card--${os.id}`, href: (p.downloads && p.downloads[os.id]) || "#", ...ext((p.downloads || {})[os.id]), "aria-label": `${P.downloadLabel} ${name} for ${os.label}` }, [
+              h("span", { class: "os-card__panel", "aria-hidden": "true" }, [windowMock(os.id, name, file, os.cmds)]),
               h("span", { class: "os-card__label", text: os.label }),
               h("span", { class: "os-card__note", text: tpl(os.note) }),
               h("span", { class: "cta os-card__cta" }, [h("span", { class: "cta__text", text: P.downloadLabel }), arrow()]),
@@ -655,6 +718,8 @@ const CONFIG = {
     return svg;
   }
 
+  // external links open in a new tab
+  const ext = (href) => (/^https?:/.test(href || "") ? { target: "_blank", rel: "noopener" } : {});
   const slug = (p) => p.name.toLowerCase().replace(/[^a-z0-9]+/g, "-");
   const rich = (tag, attrs, str) => {
     const el = h(tag, attrs);
@@ -665,6 +730,17 @@ const CONFIG = {
 
   function productVisual(p, cls) {
     const kind = p.visual || "chevron";
+    // a real photo, if one is set; falls back to the drawn visual if the file is missing
+    if (p.photo) {
+      const box = h("div", { class: `visual visual--photo ${cls || ""}` });
+      const img = h("img", { src: p.photo.src, alt: tpl(p.photo.alt || ""), loading: "lazy", decoding: "async" });
+      img.addEventListener("error", () => {
+        box.className = `visual visual--${kind} ${cls || ""}`;
+        box.replaceChildren(...(VISUALS[kind] ? [VISUALS[kind]()] : []));
+      });
+      box.append(img);
+      return box;
+    }
     return h("div", { class: `visual visual--${kind} ${cls || ""}`, "aria-hidden": "true" }, VISUALS[kind] ? [VISUALS[kind]()] : []);
   }
 
@@ -695,10 +771,10 @@ const CONFIG = {
       ]),
       h("h2", { class: "flagship__name", id: `${id}-title`, "data-reveal": "", style: "--d:80ms", text: name }),
       rich("p", { class: "flagship__headline", "data-reveal": "", style: "--d:160ms" }, p.headline || p.description),
-      h("p", { class: "lede", "data-reveal": "", style: "--d:220ms", text: tpl(p.description) }),
+      h("p", { class: "lede", "data-reveal": "", style: "--d:220ms", text: tpl(p.blurb || p.description) }),
       h("div", { class: "flagship__ctas", "data-reveal": "", style: "--d:300ms" }, [
         h("a", { class: "button button--light", href: `#${id}-get` }, [h("span", { text: P.downloadLabel }), arrow()]),
-        h("a", { class: "cta", href: p.href || "#", "aria-label": `${P.viewLabel} ${name}` }, [h("span", { class: "cta__text", text: P.viewLabel }), arrow()]),
+        p.href ? h("a", { class: "cta", href: p.href, ...ext(p.href), "aria-label": `${P.sourceLabel} ${name}` }, [h("span", { class: "cta__text", text: P.sourceLabel }), arrow()]) : null,
       ]),
     ]);
 
@@ -751,8 +827,16 @@ const CONFIG = {
 
     const works = (p.worksWith || []).length
       ? h("div", { class: "flagship__block flagship__works" }, [
-          h("p", { class: "eyebrow eyebrow--rule", "data-reveal": "", text: P.worksLabel }),
-          h("ul", { class: "works", "data-reveal": "" }, p.worksWith.map((w) => h("li", { text: tpl(w) }))),
+          h("p", { class: "eyebrow eyebrow--rule", "data-reveal": "", text: tpl(p.worksLabel || P.worksLabel) }),
+          h(
+            "ul",
+            { class: "works", "data-reveal": "" },
+            p.worksWith.map((w) =>
+              typeof w === "string"
+                ? h("li", { class: "works__live" }, [h("span", { class: "dot", "aria-hidden": "true" }), h("span", { text: tpl(w) })])
+                : h("li", { class: "works__soon" }, [h("span", { text: tpl(w.name) }), h("span", { class: "works__tag", text: P.soonLabel })])
+            )
+          ),
         ])
       : null;
 
@@ -760,7 +844,7 @@ const CONFIG = {
       ? h("div", { class: "flagship__get", id: `${id}-get` }, [
           h("div", { class: "container flagship__get-head" }, [
             h("h3", { class: "display", "data-reveal": "", text: tpl(P.getLabel, { product: name }) }),
-            h("p", { class: "lede", "data-reveal": "", style: "--d:100ms", text: tpl(P.getBody) }),
+            h("p", { class: "lede", "data-reveal": "", style: "--d:100ms", text: tpl(p.getBody || P.getBody) }),
           ]),
           osCards(p),
         ])
@@ -787,18 +871,23 @@ const CONFIG = {
           items.map((p, j) => {
             const id = slug(p);
             const name = tpl(p.name);
-            const dl = p.downloads
+            const dl = (p.get || []).length
               ? h("div", { class: "pcard__dl" }, [
-                  h("span", { class: "eyebrow", text: P.downloadFor }),
+                  h("span", { class: "eyebrow", text: P.getShort }),
                   h(
                     "ul",
                     null,
-                    P.platforms.map((os) =>
+                    p.get.map((g) =>
                       h("li", null, [
-                        h("a", { class: "chip", href: p.downloads[os.id] || "#", "aria-label": `${P.downloadLabel} ${name} for ${os.label}`, text: os.label }),
+                        h("a", { class: "pcard__file", href: g.href, ...(g.download ? { download: "" } : ext(g.href)) }, [
+                          h("span", { class: "pcard__file-name", text: tpl(g.label) }),
+                          g.note ? h("span", { class: "pcard__file-note", text: tpl(g.note) }) : null,
+                          h("span", { class: "pcard__file-icon", "aria-hidden": "true", text: g.download ? "↓" : "↗" }),
+                        ]),
                       ])
                     )
                   ),
+                  p.needs ? h("p", { class: "pcard__needs", text: tpl(p.needs) }) : null,
                 ])
               : null;
             return h("article", { class: "pcard", id, "aria-labelledby": `${id}-title`, "data-reveal": "", style: `--d:${j * 140}ms` }, [
@@ -811,7 +900,7 @@ const CONFIG = {
                   h("p", { class: "pcard__desc", text: tpl(p.description) }),
                   h("ul", { class: "tags" }, (p.tags || []).map((t) => h("li", { text: tpl(t) }))),
                   dl,
-                  h("a", { class: "cta", href: p.href || "#", "aria-label": `${P.viewLabel} ${name}` }, [h("span", { class: "cta__text", text: P.viewLabel }), arrow()]),
+                  p.href ? h("a", { class: "cta", href: p.href, ...ext(p.href), "aria-label": `${P.sourceLabel} ${name}` }, [h("span", { class: "cta__text", text: P.sourceLabel }), arrow()]) : null,
                 ]),
               ]),
             ]);
@@ -890,7 +979,7 @@ const CONFIG = {
               h("span", { class: "showcase__num eyebrow", text: String(i + 1).padStart(2, "0") }),
               h("span", { class: "showcase__name", text: name }),
               h("span", { class: "showcase__meta" }, [
-                h("span", { class: "showcase__desc", text: tpl(p.description) }),
+                h("span", { class: "showcase__desc", text: tpl(p.blurb || p.description) }),
                 h("span", { class: "showcase__status eyebrow", text: tpl(p.status) }),
                 h("span", { class: "showcase__go" }, [arrow()]),
               ]),

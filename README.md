@@ -74,6 +74,15 @@ This is the short form on the Institute page, separate from accounts. The form v
 - **Netlify Forms:** add `name="enquiry" data-netlify="true"` to the `<form>` and post the data with `fetch`.
 - **Formspree** or your own API: `fetch(endpoint, { method: "POST", body: ... })`.
 
+## Product downloads
+
+- **Elements** links to its GitHub repository (`kunall-17/elements`) and runs from source with Python 3.11+.
+- **Phantom** links to its GitHub repository (`saraswani/projectphantom`).
+- **Netherite** is served from this site: `downloads/netherite/netherite.py` (interactive CLI) and
+  `downloads/netherite/security_scanner.py` (one-shot scan). Replace those files to ship a new version.
+
+Links, file names and notes live under `products.items` in `script.js` (`downloads`, `platforms`, `get`, `needs`).
+
 ## Accounts
 
 The home page has three buttons: **Apply for training**, **Apply for an internship** and **Work on our products**. Each opens `account.html`, where a visitor creates an account (name, phone, email, password) and their application is saved with it. They can sign in again at any time to see their applications, their status, and any courses you have given them access to.

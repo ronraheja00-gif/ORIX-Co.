@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 170" role="img" aria-label="Netherite">
+  <g class="nl-ears" fill="#7C33DA">
+    <rect x="6" y="52" width="24" height="38" rx="2"/>
+    <rect x="170" y="52" width="24" height="38" rx="2"/>
+    <rect x="183" y="61" width="4" height="20" fill="#D9B8FF"/>
+  </g>
+  <g class="nl-legs" fill="#7C33DA">
+    <rect x="42" y="120" width="18" height="40" rx="1.5"/>
+    <rect x="70" y="120" width="18" height="40" rx="1.5"/>
+    <rect x="112" y="120" width="18" height="40" rx="1.5"/>
+    <rect x="140" y="120" width="18" height="40" rx="1.5"/>
+  </g>
+  <rect class="nl-body" x="28" y="18" width="144" height="108" rx="4" fill="#8E45EE"/>
+  <path d="M134 18h16l22 22v16Z" fill="#6620C2"/>
+  <g class="nl-eyes" fill="none" stroke="#121016" stroke-width="7" stroke-linecap="square" stroke-linejoin="miter">
+    <path d="M58 52 78 63 58 74"/>
+    <path d="M142 52 122 63 142 74"/>
+  </g>
+  <g stroke="#6620C2" stroke-width="3.5" stroke-linecap="round">
+    <path d="M54 98 60 90M62 98 68 90"/>
+    <path d="M132 98 138 90M140 98 146 90"/>
+  </g>
+</svg>

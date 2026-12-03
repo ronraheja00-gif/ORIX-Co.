@@ -97,12 +97,24 @@
       <div class="marquees" data-marquees></div>
     </section>
 
-    <section class="section about" aria-labelledby="about-title">
+    <section class="manifesto" data-manifesto aria-labelledby="about-title">
+      <div class="manifesto__pin">
+        <div class="manifesto__glow" aria-hidden="true"></div>
+        <div class="container manifesto__inner">
+          <p class="eyebrow eyebrow--rule manifesto__label"><span class="label-num" aria-hidden="true">01</span><span data-c="home.about.label">About</span></p>
+          <h2 class="manifesto__text" id="about-title" data-manifesto-text>Most companies choose: build products, or teach people. We do both. Our engineers design and ship real software in encryption, infrastructure and privacy, then show others exactly how it was made. So the people we train learn on real work, and every product we build gets sharper each time we explain it.</h2>
+          <div class="manifesto__reader" aria-hidden="true"></div>
+          <div class="manifesto__bar" aria-hidden="true"><span></span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section about" aria-labelledby="about-more-title">
       <div class="container">
         <div class="grid split">
-          <p class="split__label eyebrow eyebrow--rule" data-reveal><span class="label-num" aria-hidden="true">01</span><span data-c="home.about.label">About</span></p>
+          <p class="split__label eyebrow eyebrow--rule" data-reveal><span data-c="home.about.pillarsLabel">What we focus on</span></p>
           <div class="split__main">
-            <h2 class="statement" id="about-title" data-c="home.about.statement" data-rich data-reveal style="--d:100ms">We build <span class="accent">deep</span> tech as real products, and teach the skills behind them.</h2>
+            <h2 class="statement" id="about-more-title" data-c="home.about.statement" data-rich data-reveal style="--d:100ms">We build <span class="accent">deep</span> tech as real products, and teach the skills behind them.</h2>
             <p class="lede" data-c="home.about.body" data-reveal style="--d:200ms">ORIX &amp; Co. is a technology company working at the hard end of the field: high tech, deep tech and products we design, ship and support ourselves. Through Adore Institute of Technology, we pass that craft on, so people learn real-world skills by doing real work.</p>
             <ul class="stats" data-render="stats" aria-label="Highlights">
               <li class="stat"><span class="stat__value">3&times;</span><span class="stat__label eyebrow">Hackathon winners</span></li>
@@ -170,11 +182,9 @@
           <h2 class="display" id="join-title" data-c="home.join.title" data-reveal style="--d:100ms">Three ways in.</h2>
           <p class="lede" data-c="home.join.body" data-reveal style="--d:200ms">Create one account, apply in a minute, and come back to it whenever you like.</p>
         </div>
-        <ol class="join__list" data-render="join">
-          <li class="join__item"><a class="join__link" href="account.html?apply=training"><span class="join__num">01</span><span class="join__title">Apply for training</span><span class="cta"><span class="cta__text">Apply</span><svg class="arrow" viewBox="0 0 32 10" aria-hidden="true" focusable="false"><path d="M0 5h31M26.5 1 31 5l-4.5 4"/></svg></span></a></li>
-          <li class="join__item"><a class="join__link" href="account.html?apply=internship"><span class="join__num">02</span><span class="join__title">Apply for an internship</span><span class="cta"><span class="cta__text">Apply</span><svg class="arrow" viewBox="0 0 32 10" aria-hidden="true" focusable="false"><path d="M0 5h31M26.5 1 31 5l-4.5 4"/></svg></span></a></li>
-          <li class="join__item"><a class="join__link" href="account.html?apply=projects"><span class="join__num">03</span><span class="join__title">Work on our products</span><span class="cta"><span class="cta__text">Apply</span><svg class="arrow" viewBox="0 0 32 10" aria-hidden="true" focusable="false"><path d="M0 5h31M26.5 1 31 5l-4.5 4"/></svg></span></a></li>
-        </ol>
+        <div class="passes" data-render="join">
+          <p><a class="button button--light" href="account.html">Apply now</a></p>
+        </div>
       </div>
     </section>
     <div class="mascot-cursor" data-mascot aria-hidden="true">

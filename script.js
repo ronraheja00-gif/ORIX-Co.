@@ -70,14 +70,19 @@ const CONFIG = {
     },
     about: {
       label: "About",
+      // The scroll-lit manifesto. Wrap words in *asterisks* to make them the red accent.
+      manifesto:
+        "Most companies choose: build products, or teach people. We do *both.* Our engineers design and ship real software in encryption, infrastructure and privacy, then show others exactly how it was made. So the people we train learn on *real work,* and every product we build gets sharper each time we explain it.",
+      // kept for search engines and screen readers that skip the animation
       statement: "We build *deep* tech as real products, and teach the skills behind them.",
       body: "{name} is a technology company working at the hard end of the field: high tech, deep tech and products we design, ship and support ourselves. Through {institute}, we pass that craft on, so people learn real-world skills by doing real work.",
+      pillarsLabel: "What we focus on",
       // What we focus on. Shown as a four-column index under the statement.
       pillars: [
-        { title: "High tech", text: "Modern software and systems, engineered for performance and built to last." },
-        { title: "Deep tech", text: "Research-led work on hard problems, taken from first principles to a working system." },
-        { title: "Product-first", text: "We build our own products end to end. Things people actually use, not slideware." },
-        { title: "Real-world skills", text: "Hands-on learning drawn from live projects, so people leave able to do the work." },
+        { icon: "chip", title: "High tech", text: "Modern software and systems, engineered for performance and built to last." },
+        { icon: "atom", title: "Deep tech", text: "Research-led work on hard problems, taken from first principles to a working system." },
+        { icon: "cube", title: "Product-first", text: "We build our own products end to end. Things people actually use, not slideware." },
+        { icon: "steps", title: "Real-world skills", text: "Hands-on learning drawn from live projects, so people leave able to do the work." },
       ],
       // Placeholders — replace with verified figures.
       stats: [
@@ -89,9 +94,27 @@ const CONFIG = {
     // The three "apply" buttons. The rows themselves come from account.tracks.
     join: {
       label: "Join us",
-      title: "Three ways in.",
-      body: "Create one account, apply in a minute, and come back to it whenever you like.",
+      title: "Three ways in. Pick your pass.",
+      body: "One account, three doors. Choose a path, apply in a minute, and come back to it whenever you like.",
       cta: "Apply",
+      // Labels printed on the boarding passes.
+      pass: {
+        brand: "{name}",
+        admit: "Admit one",
+        no: "Pass No.",
+        from: "YOU",
+        fromLabel: "Where you are",
+        to: "ORX",
+        toLabel: "Where you could be",
+        who: "For",
+        what: "You will",
+        format: "Format",
+        route: "How it works",
+        steps: ["Create your account", "A short conversation", "You start"],
+        gate: "Gate",
+        gateValue: "Account",
+        apply: "Apply now",
+      },
     },
     showcase: {
       label: "Products",
@@ -136,7 +159,17 @@ const CONFIG = {
     intro: {
       label: "Products",
       title: "Three products. One standard.",
+      body: "A flagship for private search, and two more built the same way: small, careful, and made to last.",
     },
+    flagshipLabel: "Flagship",
+    howLabel: "How it works",
+    worksLabel: "Works with your storage",
+    factsLabel: "Why it is different",
+    getLabel: "Get {product}",
+    getBody: "Free to download. Your keys are created on your computer and stay there.",
+    moreLabel: "Also from {name}",
+    moreTitle: "Two more, built to the same *standard*.",
+    downloadFor: "Download for",
     viewLabel: "View",
     statusLabel: "Status",
     focusLabel: "Focus",
@@ -149,12 +182,26 @@ const CONFIG = {
       { id: "linux", label: "Linux", note: "AppImage · x86_64", file: "{product}.AppImage" },
       { id: "mac", label: "macOS", note: "Apple silicon & Intel", file: "{product}.dmg" },
     ],
-    // visual: "chevron" | "line" | "stem", or `image: { src, srcSmall, alt, width, height }`
+    // visual: "chevron" | "layers" | "stem", or `image: { src, srcSmall, alt, width, height }`
     // status: "Open Source" | "Commercial" | "Both"
     items: [
       {
         name: "Elements",
+        flagship: true,
         description: "Verifiable searchable encryption. Search your documents without exposing them.",
+        headline: "Search everything. *Expose nothing.*",
+        // TODO: confirm the wording below with the Elements team before launch.
+        facts: [
+          { title: "Your keys stay home", text: "Keys are created on your computer and never leave it. Not even we can read your files." },
+          { title: "Modern, standard crypto", text: "AES-256-GCM for your files, HMAC-SHA256 and HKDF-SHA256 underneath. No home-made cryptography." },
+          { title: "Only you get in", text: "The vault opens only for the Google account that set it up." },
+        ],
+        how: [
+          { title: "Encrypt here", text: "Files are encrypted on your machine before anything is uploaded." },
+          { title: "Store anywhere", text: "Only ciphertext and a blind index reach your cloud. The provider sees noise." },
+          { title: "Search privately", text: "Ask for a word; matching files come back and decrypt only on your computer." },
+        ],
+        worksWith: ["Amazon Web Services", "Microsoft Azure", "Google Cloud Platform", "IBM Cloud", "Oracle Cloud Infrastructure", "Google Drive"],
         tags: ["Searchable encryption", "AES-256-GCM", "Local keys"],
         status: "Open Source", // TODO: confirm
         href: "#", // TODO: product URL
@@ -173,7 +220,7 @@ const CONFIG = {
         tags: ["Infrastructure", "Security", "Scale"],
         status: "Commercial",
         href: "#",
-        visual: "line",
+        visual: "layers",
         downloads: { windows: "#", linux: "#", mac: "#" },
       },
       {
@@ -244,9 +291,27 @@ const CONFIG = {
     // key is what gets saved with the application. Do not rename the keys
     // without also changing them in supabase/schema.sql.
     tracks: [
-      { key: "training", label: "Training", title: "Apply for training", text: "Learn by building, with mentors from the {institute}." },
-      { key: "internship", label: "Internship", title: "Apply for an internship", text: "Spend a season inside the team, working on real releases." },
-      { key: "projects", label: "Work on a product", title: "Work on our products", text: "Join the people building Elements, Netherite and Phantom." },
+      {
+        key: "training", code: "TRN", label: "Training", title: "Apply for training", short: "Learn it properly",
+        text: "Learn by building, with mentors from the {institute}.",
+        who: "Students and early-career engineers",
+        what: "Learn by building real software, guided by mentors who ship it",
+        format: "Cohorts · Projects · Mentorship",
+      },
+      {
+        key: "internship", code: "INT", label: "Internship", title: "Apply for an internship", short: "Join the team for a season",
+        text: "Spend a season inside the team, working on real releases.",
+        who: "Students ready for a real team",
+        what: "Work inside the team on releases that actually go out",
+        format: "Season-long · On live products",
+      },
+      {
+        key: "projects", code: "PRD", label: "Work on a product", title: "Work on our products", short: "Build with us",
+        text: "Join the people building Elements, Netherite and Phantom.",
+        who: "Engineers, designers and researchers",
+        what: "Build Elements, Netherite or Phantom alongside the people who started them",
+        format: "Pick a product · Long-term",
+      },
     ],
     noTrack: "Just an account for now",
     tabs: { signup: "Create account", signin: "Sign in" },
@@ -414,6 +479,19 @@ const CONFIG = {
       );
       return svg;
     },
+    // stacked infrastructure layers (Netherite)
+    layers() {
+      const svg = svgEl("svg", { viewBox: "0 0 400 300", preserveAspectRatio: "xMidYMid meet", "aria-hidden": "true", focusable: "false" });
+      [[0, "v-hair"], [44, "v-hair"], [88, "v-red"]].forEach(([dy, cls], i) => {
+        const y = 70 + dy;
+        svg.append(
+          svgEl("path", { class: "v-face", d: `M120 ${y} 200 ${y + 40} 200 ${y + 58} 120 ${y + 18}Z` }),
+          svgEl("path", { class: cls, d: `M200 ${y - 40} 280 ${y} 200 ${y + 40} 120 ${y}Z M120 ${y}V${y + 18}L200 ${y + 58} 280 ${y + 18}V${y} M200 ${y + 40}V${y + 58}` }),
+          svgEl("circle", { class: "v-dot", cx: 246 - i * 0, cy: y + 4, r: 2.6, style: `--i:${i}` })
+        );
+      });
+      return svg;
+    },
   };
 
   const arrow = () => {
@@ -548,12 +626,210 @@ const CONFIG = {
     ]);
   }
 
+  /* ---------- the mascot, built in script so it can appear anywhere ---------- */
+  const MASCOT_SVG =
+    '<svg viewBox="430 330 450 546" focusable="false"><g fill="#DC2528" fill-rule="evenodd"><path d="M447 365 513 430V451L614 515 715 451V430L782 365V473L614 573 447 473Z"/><path d="M447 503 614 601 782 503V665H752V705H692L686 714 614 767 542 714 536 705H478V665H447ZM518 620V665H553V620ZM677 620V665H712V620Z"/><path d="M527 733 614 795 703 733 738 810V870H698V833H678V870H646V833H585V870H553V833H532V870H492V810Z"/></g><g class="mascot-hi__arm" fill="#DC2528"><rect x="724" y="752" width="110" height="32"/><rect x="800" y="606" width="34" height="178"/><rect x="792" y="560" width="50" height="50"/><rect x="792" y="532" width="12" height="32"/><rect x="811" y="524" width="12" height="40"/><rect x="830" y="532" width="12" height="32"/><rect x="774" y="578" width="22" height="16"/></g><g class="mascot-hi__lids" fill="#DC2528"><rect x="518" y="620" width="35" height="45"/><rect x="677" y="620" width="35" height="45"/></g></svg>';
+  function mascot(cls, bubble) {
+    const el = doc.createElement("div");
+    el.className = "mascot-hi" + (cls ? " " + cls : "");
+    el.setAttribute("aria-hidden", "true");
+    el.innerHTML = MASCOT_SVG; // static, trusted markup
+    if (bubble) el.append(h("span", { class: "mascot-hi__bubble", text: bubble }));
+    return el;
+  }
+
+  /* ---------- line icons, drawn on when they scroll into view ---------- */
+  const ICONS = {
+    chip: '<rect x="13" y="13" width="22" height="22" rx="2"/><rect x="19.5" y="19.5" width="9" height="9"/><path d="M19 6v7M24 6v7M29 6v7M19 35v7M24 35v7M29 35v7M6 19h7M6 24h7M6 29h7M35 19h7M35 24h7M35 29h7"/>',
+    atom: '<circle cx="24" cy="24" r="2.6"/><ellipse cx="24" cy="24" rx="19" ry="7.5"/><ellipse cx="24" cy="24" rx="19" ry="7.5" transform="rotate(60 24 24)"/><ellipse cx="24" cy="24" rx="19" ry="7.5" transform="rotate(120 24 24)"/>',
+    cube: '<path d="M24 5 41 14.5V33.5L24 43 7 33.5V14.5Z"/><path d="M7 14.5 24 24 41 14.5M24 24V43"/>',
+    steps: '<path d="M5 41H15V32H24V23H33V14H43"/><path d="M37 8 43 14 37 20"/>',
+    key: '<circle cx="15" cy="24" r="8"/><path d="M23 24H43M36 24V31M41 24V29"/>',
+    lock: '<rect x="10" y="21" width="28" height="21" rx="2"/><path d="M16 21V15a8 8 0 0 1 16 0v6M24 29v6"/>',
+    shield: '<path d="M24 5 40 11V23C40 33 33 40 24 43 15 40 8 33 8 23V11Z"/><path d="M17 24 22 29 31 19"/>',
+  };
+  function icon(name, cls) {
+    const svg = svgEl("svg", { viewBox: "0 0 48 48", class: "icon" + (cls ? " " + cls : ""), "aria-hidden": "true", focusable: "false" });
+    svg.innerHTML = ICONS[name] || "";
+    svg.querySelectorAll("*").forEach((n) => n.setAttribute("pathLength", "1"));
+    return svg;
+  }
+
+  const slug = (p) => p.name.toLowerCase().replace(/[^a-z0-9]+/g, "-");
+  const rich = (tag, attrs, str) => {
+    const el = h(tag, attrs);
+    setRich(el, tpl(str));
+    return el;
+  };
+  const pad = (n, w = 2) => String(n).padStart(w, "0");
+
+  function productVisual(p, cls) {
+    const kind = p.visual || "chevron";
+    return h("div", { class: `visual visual--${kind} ${cls || ""}`, "aria-hidden": "true" }, VISUALS[kind] ? [VISUALS[kind]()] : []);
+  }
+
+  /* Products page: Elements gets a flagship section of its own. */
+  function flagship(p, index) {
+    const P = C.products;
+    const id = slug(p);
+    const name = tpl(p.name);
+    const im = p.image;
+    const shot = im
+      ? h("img", {
+          src: im.src,
+          srcset: im.srcSmall ? `${im.srcSmall} 800w, ${im.src} ${im.width}w` : im.src,
+          sizes: "(max-width: 860px) 92vw, 1100px",
+          alt: tpl(im.alt || name),
+          width: im.width,
+          height: im.height,
+          loading: "lazy",
+          decoding: "async",
+        })
+      : productVisual(p);
+
+    const head = h("div", { class: "flagship__head" }, [
+      h("p", { class: "eyebrow eyebrow--rule", "data-reveal": "" }, [
+        h("span", { class: "label-num", "aria-hidden": "true", text: pad(index + 1) }),
+        h("span", { text: P.flagshipLabel }),
+        h("span", { class: "pill", text: tpl(p.status) }),
+      ]),
+      h("h2", { class: "flagship__name", id: `${id}-title`, "data-reveal": "", style: "--d:80ms", text: name }),
+      rich("p", { class: "flagship__headline", "data-reveal": "", style: "--d:160ms" }, p.headline || p.description),
+      h("p", { class: "lede", "data-reveal": "", style: "--d:220ms", text: tpl(p.description) }),
+      h("div", { class: "flagship__ctas", "data-reveal": "", style: "--d:300ms" }, [
+        h("a", { class: "button button--light", href: `#${id}-get` }, [h("span", { text: P.downloadLabel }), arrow()]),
+        h("a", { class: "cta", href: p.href || "#", "aria-label": `${P.viewLabel} ${name}` }, [h("span", { class: "cta__text", text: P.viewLabel }), arrow()]),
+      ]),
+    ]);
+
+    const stage = h("div", { class: "flagship__stage", "data-unfold": "" }, [
+      h("div", { class: "flagship__glow", "aria-hidden": "true" }),
+      h("figure", { class: "flagship__window" }, [
+        h("div", { class: "flagship__bar", "aria-hidden": "true" }, [
+          h("span", { class: "flagship__dots" }, [h("i"), h("i"), h("i")]),
+          h("span", { class: "flagship__url", text: `${name.toLowerCase()} · vault` }),
+          icon("lock", "flagship__lock"),
+        ]),
+        shot,
+      ]),
+      mascot("mascot-hi--peek flagship__mascot", "shh, it's private"),
+    ]);
+
+    const facts = (p.facts || []).length
+      ? h("div", { class: "flagship__block" }, [
+          h("p", { class: "eyebrow eyebrow--rule", "data-reveal": "", text: P.factsLabel }),
+          h(
+            "ul",
+            { class: "facts" },
+            p.facts.map((f, i) =>
+              h("li", { class: "fact", "data-reveal": "", style: `--d:${i * 110}ms` }, [
+                icon(["key", "lock", "shield"][i % 3], "fact__icon"),
+                h("h3", { class: "fact__title", text: tpl(f.title) }),
+                h("p", { class: "fact__text", text: tpl(f.text) }),
+              ])
+            )
+          ),
+        ])
+      : null;
+
+    const how = (p.how || []).length
+      ? h("div", { class: "flagship__block" }, [
+          h("p", { class: "eyebrow eyebrow--rule", "data-reveal": "", text: P.howLabel }),
+          h(
+            "ol",
+            { class: "how", "data-reveal": "" },
+            p.how.map((st, i) =>
+              h("li", { class: "how__step", style: `--d:${i * 160}ms` }, [
+                h("span", { class: "how__num", text: pad(i + 1) }),
+                h("h3", { class: "how__title", text: tpl(st.title) }),
+                h("p", { class: "how__text", text: tpl(st.text) }),
+              ])
+            )
+          ),
+        ])
+      : null;
+
+    const works = (p.worksWith || []).length
+      ? h("div", { class: "flagship__block flagship__works" }, [
+          h("p", { class: "eyebrow eyebrow--rule", "data-reveal": "", text: P.worksLabel }),
+          h("ul", { class: "works", "data-reveal": "" }, p.worksWith.map((w) => h("li", { text: tpl(w) }))),
+        ])
+      : null;
+
+    const get = p.downloads
+      ? h("div", { class: "flagship__get", id: `${id}-get` }, [
+          h("div", { class: "container flagship__get-head" }, [
+            h("h3", { class: "display", "data-reveal": "", text: tpl(P.getLabel, { product: name }) }),
+            h("p", { class: "lede", "data-reveal": "", style: "--d:100ms", text: tpl(P.getBody) }),
+          ]),
+          osCards(p),
+        ])
+      : null;
+
+    return h("article", { class: "flagship", id, "aria-labelledby": `${id}-title` }, [
+      h("div", { class: "flagship__dark" }, [h("div", { class: "container" }, [head, stage, facts, how, works])]),
+      get,
+    ]);
+  }
+
+  /* Products page: the other products as deep, tilting cards. */
+  function moreProducts(items, offset) {
+    const P = C.products;
+    return h("section", { class: "more", "aria-labelledby": "more-title" }, [
+      h("div", { class: "container" }, [
+        h("div", { class: "more__head" }, [
+          h("p", { class: "eyebrow eyebrow--rule", "data-reveal": "", text: tpl(P.moreLabel) }),
+          rich("h2", { class: "display", id: "more-title", "data-reveal": "", style: "--d:100ms" }, P.moreTitle),
+        ]),
+        h(
+          "div",
+          { class: "more__grid" },
+          items.map((p, j) => {
+            const id = slug(p);
+            const name = tpl(p.name);
+            const dl = p.downloads
+              ? h("div", { class: "pcard__dl" }, [
+                  h("span", { class: "eyebrow", text: P.downloadFor }),
+                  h(
+                    "ul",
+                    null,
+                    P.platforms.map((os) =>
+                      h("li", null, [
+                        h("a", { class: "chip", href: p.downloads[os.id] || "#", "aria-label": `${P.downloadLabel} ${name} for ${os.label}`, text: os.label }),
+                      ])
+                    )
+                  ),
+                ])
+              : null;
+            return h("article", { class: "pcard", id, "aria-labelledby": `${id}-title`, "data-reveal": "", style: `--d:${j * 140}ms` }, [
+              mascot("mascot-hi--peek pcard__mascot", j % 2 ? "psst" : "hello"),
+              h("div", { class: "pcard__inner", "data-tilt": "" }, [
+                h("div", { class: "pcard__visual" }, [productVisual(p), h("span", { class: "pcard__ghost", "aria-hidden": "true", text: name })]),
+                h("div", { class: "pcard__body" }, [
+                  h("div", { class: "pcard__top" }, [h("span", { class: "pcard__num", text: pad(offset + j + 1) }), h("span", { class: "pill", text: tpl(p.status) })]),
+                  h("h3", { class: "pcard__name", id: `${id}-title`, text: name }),
+                  h("p", { class: "pcard__desc", text: tpl(p.description) }),
+                  h("ul", { class: "tags" }, (p.tags || []).map((t) => h("li", { text: tpl(t) }))),
+                  dl,
+                  h("a", { class: "cta", href: p.href || "#", "aria-label": `${P.viewLabel} ${name}` }, [h("span", { class: "cta__text", text: P.viewLabel }), arrow()]),
+                ]),
+              ]),
+            ]);
+          })
+        ),
+      ]),
+    ]);
+  }
+
   const renderers = {
     pillars(el) {
       el.replaceChildren(
         ...C.home.about.pillars.map((p, i) =>
           h("li", { class: "pillar", "data-reveal": "", style: `--d:${i * 110}ms` }, [
-            h("span", { class: "pillar__num", "aria-hidden": "true", text: String(i + 1).padStart(2, "0") }),
+            h("div", { class: "pillar__top" }, [
+              h("span", { class: "pillar__num", "aria-hidden": "true", text: String(i + 1).padStart(2, "0") }),
+              p.icon ? icon(p.icon, "pillar__icon") : null,
+            ]),
             h("h3", { class: "pillar__title", text: tpl(p.title) }),
             h("p", { class: "pillar__text", text: tpl(p.text) }),
           ])
@@ -573,57 +849,23 @@ const CONFIG = {
     },
 
     products(el) {
-      const P = C.products;
+      const items = C.products.items;
+      const flag = items.find((p) => p.flagship) || items[0];
+      const rest = items.filter((p) => p !== flag);
+      el.replaceChildren(flagship(flag, items.indexOf(flag)), ...(rest.length ? [moreProducts(rest, 1)] : []));
+    },
+
+    "product-jump"(el) {
       el.replaceChildren(
-        ...P.items.map((p, i) => {
-          const num = String(i + 1).padStart(2, "0");
-          const id = p.name.toLowerCase().replace(/[^a-z0-9]+/g, "-");
-          const kind = p.image ? "image" : p.visual || "chevron";
-          let visual;
-          if (p.image) {
-            const im = p.image;
-            visual = h("figure", { class: "product__visual visual visual--image", "data-reveal": "" }, [
-              h("img", {
-                src: im.src,
-                srcset: im.srcSmall ? `${im.srcSmall} 800w, ${im.src} ${im.width}w` : im.src,
-                sizes: "(max-width: 860px) 92vw, 58vw",
-                alt: tpl(im.alt || p.name),
-                width: im.width,
-                height: im.height,
-                loading: "lazy",
-                decoding: "async",
-              }),
-            ]);
-          } else {
-            visual = h(
-              "div",
-              { class: `product__visual visual visual--${kind}`, "aria-hidden": "true", "data-reveal": "" },
-              VISUALS[kind]
-                ? [VISUALS[kind]()]
-                : [h("span", { class: "visual__a" }), h("span", { class: "visual__b" }), h("span", { class: "visual__c" })]
-            );
-          }
-          const tags = h("ul", { class: "tags" }, p.tags.map((t) => h("li", { text: tpl(t) })));
-          const body = h("div", { class: "product__body" }, [
-            h("p", { class: "eyebrow eyebrow--rule product__index", "data-reveal": "", text: num }),
-            h("h2", { class: "product__name", id: `${id}-title`, "data-reveal": "", style: "--d:80ms", text: tpl(p.name) }),
-            h("p", { class: "product__desc", "data-reveal": "", style: "--d:160ms", text: tpl(p.description) }),
-            h("dl", { class: "product__meta", "data-reveal": "", style: "--d:240ms" }, [
-              h("div", null, [
-                h("dt", { class: "eyebrow", text: P.statusLabel }),
-                h("dd", null, [h("span", { class: "dot", "aria-hidden": "true" }), tpl(p.status)]),
-              ]),
-              h("div", null, [h("dt", { class: "eyebrow", text: P.focusLabel }), h("dd", null, [tags])]),
+        ...C.products.items.map((p, i) =>
+          h("li", null, [
+            h("a", { class: "jump__link", href: `#${slug(p)}` }, [
+              h("span", { class: "jump__num", text: pad(i + 1) }),
+              h("span", { class: "jump__name", text: tpl(p.name) }),
+              p.flagship ? h("span", { class: "pill", text: C.products.flagshipLabel }) : null,
             ]),
-            h("a", { class: "cta", href: p.href || "#", "aria-label": `${P.viewLabel} ${tpl(p.name)}`, "data-reveal": "", style: "--d:320ms" }, [
-              h("span", { class: "cta__text", text: P.viewLabel }),
-              arrow(),
-            ]),
-          ]);
-          const children = [h("div", { class: "container grid product__grid" }, [visual, body])];
-          if (p.downloads) children.push(osCards(p));
-          return h("article", { class: "product" + (i % 2 ? " product--reverse" : ""), id, "aria-labelledby": `${id}-title` }, children);
-        })
+          ])
+        )
       );
     },
 
@@ -693,18 +935,51 @@ const CONFIG = {
 
     join(el) {
       const J = C.home.join;
-      el.replaceChildren(
-        ...C.account.tracks.map((t, i) =>
-          h("li", { class: "join__item", "data-reveal": "", style: `--d:${i * 110}ms` }, [
-            h("a", { class: "join__link", href: `account.html?apply=${t.key}` }, [
-              h("span", { class: "join__num", "aria-hidden": "true", text: String(i + 1).padStart(2, "0") }),
-              h("span", { class: "join__title", text: tpl(t.title) }),
-              h("span", { class: "join__text", text: tpl(t.text) }),
-              h("span", { class: "cta" }, [h("span", { class: "cta__text", text: J.cta }), arrow()]),
-            ]),
+      const P = J.pass;
+      const tabs = h("div", { class: "passes__tabs", role: "tablist", "aria-label": tpl(J.label) });
+      const stage = h("div", { class: "passes__stage" });
+      const field = (k, v, cls) =>
+        h("div", { class: "pass__field" + (cls ? " " + cls : "") }, [h("span", { class: "pass__k", text: tpl(k) }), h("span", { class: "pass__v", text: tpl(v) })]);
+      C.account.tracks.forEach((t, i) => {
+        const id = `pass-${t.key}`;
+        const no = pad(i + 1, 3);
+        tabs.append(
+          h("button", { class: "passes__tab", type: "button", role: "tab", id: `${id}-tab`, "aria-controls": id, "aria-selected": String(i === 0), tabindex: i === 0 ? "0" : "-1" }, [
+            h("span", { class: "passes__tab-num", text: pad(i + 1) }),
+            h("span", { class: "passes__tab-title", text: tpl(t.label) }),
+            h("span", { class: "passes__tab-short", text: tpl(t.short) }),
           ])
-        )
-      );
+        );
+        const pass = h("article", { class: "pass", id, role: "tabpanel", "aria-labelledby": `${id}-tab`, tabindex: "0" }, [
+          h("div", { class: "pass__main" }, [
+            h("div", { class: "pass__head" }, [
+              h("span", { class: "pass__brand", text: tpl(P.brand) }),
+              h("span", { class: "pass__admit", text: tpl(P.admit) }),
+              h("span", { class: "pass__no", text: `${tpl(P.no)} ${no}` }),
+            ]),
+            h("div", { class: "pass__trip" }, [
+              h("div", { class: "pass__end" }, [h("span", { class: "pass__code", text: tpl(P.from) }), h("span", { class: "pass__k", text: tpl(P.fromLabel) })]),
+              h("div", { class: "pass__path", "aria-hidden": "true" }, [h("span", { class: "pass__line" }), mascot("mascot-hi--walk")]),
+              h("div", { class: "pass__end pass__end--to" }, [h("span", { class: "pass__code", text: t.code }), h("span", { class: "pass__k", text: tpl(t.label) })]),
+            ]),
+            h("h3", { class: "pass__title", text: tpl(t.title) }),
+            h("div", { class: "pass__fields" }, [field(P.who, t.who), field(P.what, t.what, "pass__field--wide"), field(P.format, t.format)]),
+            h("div", { class: "pass__routebox" }, [
+              h("span", { class: "pass__k", text: tpl(P.route) }),
+              h("ol", { class: "pass__route" }, P.steps.map((st) => h("li", null, [h("span", { class: "pass__dot", "aria-hidden": "true" }), h("span", { text: tpl(st) })]))),
+            ]),
+          ]),
+          h("div", { class: "pass__stub" }, [
+            mascot("mascot-hi--stub", "see you"),
+            h("div", { class: "pass__stubfields" }, [field(P.gate, P.gateValue), field(P.no, no), field(P.who, t.label)]),
+            h("span", { class: "pass__barcode", "aria-hidden": "true" }),
+            h("a", { class: "button pass__apply", href: `account.html?apply=${t.key}` }, [h("span", { text: tpl(P.apply) }), arrow()]),
+          ]),
+        ]);
+        if (i) pass.hidden = true;
+        stage.append(pass);
+      });
+      el.replaceChildren(tabs, stage);
     },
 
     "track-options"(el) {
@@ -1576,6 +1851,172 @@ const CONFIG = {
     });
   }
 
+  /* ---------- home: the scroll-lit manifesto, read aloud by the mascot ---------- */
+  function initManifesto() {
+    const sec = doc.querySelector("[data-manifesto]");
+    if (!sec) return;
+    const text = sec.querySelector("[data-manifesto-text]");
+    const reader = sec.querySelector(".manifesto__reader");
+    const bar = sec.querySelector(".manifesto__bar span");
+    const words = [];
+    text.textContent = "";
+    String(tpl(C.home.about.manifesto)).split(/(\*[^*]+\*)/).forEach((part) => {
+      if (!part) return;
+      const accent = /^\*[^*]+\*$/.test(part);
+      (accent ? part.slice(1, -1) : part).split(/(\s+)/).forEach((w) => {
+        if (!w) return;
+        if (/^\s+$/.test(w)) return void text.append(" ");
+        const span = h("span", { class: "mw" + (accent ? " mw--accent" : ""), text: w });
+        words.push(span);
+        text.append(span);
+      });
+    });
+    text.setAttribute("data-lit", "0");
+    if (reduceMotion.matches || !words.length || !reader) {
+      words.forEach((w) => w.classList.add("is-lit"));
+      if (reader) reader.hidden = true;
+      return;
+    }
+    sec.classList.add("is-live");
+    text.append(reader); // the reader walks along inside the text block
+    if (!reader.querySelector(".mascot-hi")) reader.append(mascot("mascot-hi--reader"));
+    const hi = reader.querySelector(".mascot-hi");
+    let last = -1;
+    let ticking = false;
+    const place = (i) => {
+      const w = words[Math.max(0, Math.min(words.length - 1, i))];
+      // stand just after the last lit word, feet on its baseline
+      reader.style.transform = `translate3d(${(w.offsetLeft + w.offsetWidth).toFixed(1)}px, ${(w.offsetTop + w.offsetHeight).toFixed(1)}px, 0)`;
+    };
+    const update = () => {
+      ticking = false;
+      const r = sec.getBoundingClientRect();
+      const run = sec.offsetHeight - window.innerHeight;
+      const p = Math.min(1, Math.max(0, -r.top / (run || 1)));
+      const lit = Math.min(words.length, Math.round(p * (words.length + 6)));
+      if (bar) bar.style.transform = `scaleX(${p.toFixed(4)})`;
+      if (lit === last) return;
+      words.forEach((w, i) => {
+        w.classList.toggle("is-lit", i < lit);
+        w.classList.toggle("is-head", i === lit - 1 && lit < words.length);
+      });
+      place(lit - 1);
+      reader.classList.remove("is-hop");
+      void reader.offsetWidth;
+      reader.classList.add("is-hop");
+      const done = lit >= words.length;
+      if (done && !hi.classList.contains("is-waving")) hi.classList.add("is-waving");
+      if (!done) hi.classList.remove("is-waving");
+      last = lit;
+    };
+    const onScroll = () => {
+      if (!ticking) {
+        ticking = true;
+        requestAnimationFrame(update);
+      }
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", () => {
+      last = -1;
+      onScroll();
+    });
+    if (doc.fonts && doc.fonts.ready) doc.fonts.ready.then(() => ((last = -1), update()));
+    update();
+  }
+
+  /* ---------- any element marked data-mascot-slot gets the mascot ---------- */
+  function initMascotSlots() {
+    doc.querySelectorAll("[data-mascot-slot]").forEach((el) => {
+      el.innerHTML = MASCOT_SVG;
+      el.setAttribute("aria-hidden", "true");
+      const say = el.getAttribute("data-mascot-say");
+      if (say) el.append(h("span", { class: "mascot-hi__bubble", text: say }));
+    });
+  }
+
+  /* ---------- home: boarding-pass tabs ---------- */
+  function initPasses() {
+    const root = doc.querySelector(".passes");
+    if (!root) return;
+    const tabs = [...root.querySelectorAll(".passes__tab")];
+    const passes = [...root.querySelectorAll(".pass")];
+    const select = (i, focus) => {
+      tabs.forEach((t, j) => {
+        t.setAttribute("aria-selected", String(i === j));
+        t.tabIndex = i === j ? 0 : -1;
+      });
+      passes.forEach((p, j) => {
+        p.hidden = i !== j;
+        if (i === j && !reduceMotion.matches) {
+          p.classList.remove("is-entering");
+          void p.offsetWidth;
+          p.classList.add("is-entering");
+        }
+      });
+      if (focus) tabs[i].focus();
+    };
+    tabs.forEach((t, i) => {
+      t.addEventListener("click", () => select(i));
+      t.addEventListener("keydown", (e) => {
+        const dir = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key];
+        if (e.key === "Home") return e.preventDefault(), select(0, true);
+        if (e.key === "End") return e.preventDefault(), select(tabs.length - 1, true);
+        if (!dir) return;
+        e.preventDefault();
+        select((i + dir + tabs.length) % tabs.length, true);
+      });
+    });
+    // arriving from a link like index.html#pass-internship opens that pass
+    const fromHash = passes.findIndex((p) => "#" + p.id === location.hash);
+    if (fromHash > 0) select(fromHash);
+  }
+
+  /* ---------- products: cards tilt towards the pointer ---------- */
+  function initTilt() {
+    if (reduceMotion.matches || !window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
+    doc.querySelectorAll("[data-tilt]").forEach((el) => {
+      el.addEventListener("pointermove", (e) => {
+        const r = el.getBoundingClientRect();
+        const x = (e.clientX - r.left) / r.width - 0.5;
+        const y = (e.clientY - r.top) / r.height - 0.5;
+        el.style.setProperty("--ry", (x * 7).toFixed(2) + "deg");
+        el.style.setProperty("--rx", (-y * 7).toFixed(2) + "deg");
+        el.style.setProperty("--gx", ((x + 0.5) * 100).toFixed(1) + "%");
+        el.style.setProperty("--gy", ((y + 0.5) * 100).toFixed(1) + "%");
+      });
+      el.addEventListener("pointerleave", () => {
+        el.style.setProperty("--rx", "0deg");
+        el.style.setProperty("--ry", "0deg");
+      });
+    });
+  }
+
+  /* ---------- products: the Elements window unfolds from a tilt as it scrolls into view ---------- */
+  function initUnfold() {
+    const els = [...doc.querySelectorAll("[data-unfold]")];
+    if (!els.length) return;
+    if (reduceMotion.matches) return els.forEach((el) => el.style.setProperty("--u", "1"));
+    let ticking = false;
+    const update = () => {
+      ticking = false;
+      const vh = window.innerHeight;
+      els.forEach((el) => {
+        const r = el.getBoundingClientRect();
+        const u = Math.min(1, Math.max(0, (vh - r.top) / (vh * 0.75)));
+        el.style.setProperty("--u", u.toFixed(3));
+      });
+    };
+    const onScroll = () => {
+      if (!ticking) {
+        ticking = true;
+        requestAnimationFrame(update);
+      }
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+    update();
+  }
+
   /* ---------- depth: layered elements drift a little as they pass through the view ---------- */
   function initDepth() {
     const els = [...doc.querySelectorAll("[data-depth]")];
@@ -1616,5 +2057,10 @@ const CONFIG = {
   initForm();
   initAccount();
   initDepth();
+  initMascotSlots();
+  initManifesto();
+  initPasses();
+  initTilt();
+  initUnfold();
   scrollToHash();
 })();

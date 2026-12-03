@@ -27,6 +27,7 @@
   <link rel="preload" href="assets/fonts/tinos-regular-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="style.css">
   <script src="assets/vendor/supabase.js" defer></script>
+  <script src="assets/vendor/qrcode.js" defer></script>
   <script src="script.js" defer></script>
 </head>
 <body data-page="account">
@@ -58,7 +59,7 @@
       <li><a href="account.html" aria-current="page"><span class="mobile-menu__num">04</span><span data-c="nav.account">Account</span></a></li>
       </ul>
     </nav>
-    <p class="mobile-menu__foot"><a class="link" href="mailto:hello@example.com" data-email>hello@example.com</a><div class="mascot-hi mascot-hi--menu" aria-hidden="true"><svg viewBox="430 330 450 546" focusable="false"><g fill="#DC2528" fill-rule="evenodd"><path d="M447 365 513 430V451L614 515 715 451V430L782 365V473L614 573 447 473Z"/><path d="M447 503 614 601 782 503V665H752V705H692L686 714 614 767 542 714 536 705H478V665H447ZM518 620V665H553V620ZM677 620V665H712V620Z"/><path d="M527 733 614 795 703 733 738 810V870H698V833H678V870H646V833H585V870H553V833H532V870H492V810Z"/></g><g class="mascot-hi__arm" fill="#DC2528"><rect x="724" y="752" width="110" height="32"/><rect x="800" y="606" width="34" height="178"/><rect x="792" y="560" width="50" height="50"/><rect x="792" y="532" width="12" height="32"/><rect x="811" y="524" width="12" height="40"/><rect x="830" y="532" width="12" height="32"/><rect x="774" y="578" width="22" height="16"/></g><g class="mascot-hi__lids" fill="#DC2528"><rect x="518" y="620" width="35" height="45"/><rect x="677" y="620" width="35" height="45"/></g></svg><span class="mascot-hi__bubble">hi</span></div></p>
+    <p class="mobile-menu__foot"><a class="link" href="mailto:ronitraheja01@gmail.com" data-email>ronitraheja01@gmail.com</a><div class="mascot-hi mascot-hi--menu" aria-hidden="true"><svg viewBox="430 330 450 546" focusable="false"><g fill="#DC2528" fill-rule="evenodd"><path d="M447 365 513 430V451L614 515 715 451V430L782 365V473L614 573 447 473Z"/><path d="M447 503 614 601 782 503V665H752V705H692L686 714 614 767 542 714 536 705H478V665H447ZM518 620V665H553V620ZM677 620V665H712V620Z"/><path d="M527 733 614 795 703 733 738 810V870H698V833H678V870H646V833H585V870H553V833H532V870H492V810Z"/></g><g class="mascot-hi__arm" fill="#DC2528"><rect x="724" y="752" width="110" height="32"/><rect x="800" y="606" width="34" height="178"/><rect x="792" y="560" width="50" height="50"/><rect x="792" y="532" width="12" height="32"/><rect x="811" y="524" width="12" height="40"/><rect x="830" y="532" width="12" height="32"/><rect x="774" y="578" width="22" height="16"/></g><g class="mascot-hi__lids" fill="#DC2528"><rect x="518" y="620" width="35" height="45"/><rect x="677" y="620" width="35" height="45"/></g></svg><span class="mascot-hi__bubble">hi</span></div></p>
   </div>
 
   <main id="main">
@@ -153,6 +154,16 @@
           </div>
 
           <div class="dash" data-view="dash" hidden>
+            <section class="dash__block dash__admin" aria-labelledby="dash-admin" data-admin hidden>
+              <h2 class="eyebrow eyebrow--rule" id="dash-admin" data-c="account.admin.title">Payments to check</h2>
+              <ul class="dash__list" data-admin-list></ul>
+              <p class="form__status" data-admin-status role="status" aria-live="polite"></p>
+            </section>
+            <section class="dash__block" aria-labelledby="dash-shop">
+              <h2 class="eyebrow eyebrow--rule" id="dash-shop" data-c="account.shop.title">Your products</h2>
+              <ul class="dash__list" data-shop></ul>
+              <p class="form__status" data-shop-status role="status" aria-live="polite"></p>
+            </section>
             <section class="dash__block" aria-labelledby="dash-apps">
               <h2 class="eyebrow eyebrow--rule" id="dash-apps" data-c="account.dash.applications">Your applications</h2>
               <ul class="dash__list" data-apps></ul>
@@ -172,6 +183,45 @@
         </div>
       </div>
     </section>
+
+    <dialog class="pay" data-pay aria-labelledby="pay-title">
+      <form method="dialog" class="pay__x"><button class="pay__close" type="submit" aria-label="Close">&times;</button></form>
+      <h2 class="pay__title" id="pay-title" data-pay-title>Buy</h2>
+
+      <div class="pay__step" data-step="terms">
+        <div class="pay__sum"><span class="eyebrow" data-c="account.shop.payTotal">Total</span><span class="pay__price" data-pay-price></span></div>
+        <p class="pay__small" data-c="account.shop.payOnce">One-time payment. All sales are final: no refunds.</p>
+        <label class="pay__agree"><input type="checkbox" data-pay-agree> <span data-c="account.shop.agree">I understand that all sales are final and there are no refunds.</span></label>
+        <button class="button pay__next" type="button" data-pay-next disabled><span data-c="account.shop.next">Continue to payment</span><svg class="arrow" viewBox="0 0 32 10" aria-hidden="true" focusable="false"><path d="M0 5h31M26.5 1 31 5l-4.5 4"/></svg></button>
+      </div>
+
+      <div class="pay__step" data-step="pay" hidden>
+        <p class="eyebrow" data-c="account.shop.scan">Scan with any UPI app</p>
+        <div class="pay__qr" data-pay-qr></div>
+        <p class="pay__to"><span class="eyebrow" data-c="account.shop.upiTo">Paying</span> <span data-pay-payee></span></p>
+        <p class="pay__small" data-pay-note></p>
+        <a class="button button--ghost pay__app" data-pay-app href="#"><span data-c="account.shop.openApp">Open UPI app</span></a>
+        <form class="form pay__form" data-pay-form novalidate>
+          <div class="field">
+            <label class="eyebrow" for="p-utr" data-c="account.shop.utrLabel">UPI reference (UTR)</label>
+            <input id="p-utr" name="utr" type="text" inputmode="numeric" autocomplete="off" maxlength="16" aria-describedby="p-utr-help p-utr-error">
+            <span class="pay__small" id="p-utr-help" data-c="account.shop.utrHelp">The 12-digit number on the payment receipt in your UPI app.</span>
+            <span class="field__error" id="p-utr-error" aria-live="polite"></span>
+          </div>
+          <div class="form__foot">
+            <button class="button" type="submit"><span data-c="account.shop.submit">I have paid</span><svg class="arrow" viewBox="0 0 32 10" aria-hidden="true" focusable="false"><path d="M0 5h31M26.5 1 31 5l-4.5 4"/></svg></button>
+            <p class="form__status" data-pay-status role="status" aria-live="polite"></p>
+          </div>
+        </form>
+      </div>
+
+      <div class="pay__step" data-step="done" hidden>
+        <div class="mascot-hi mascot-hi--pay" data-mascot-slot data-mascot-say="thank you"></div>
+        <p class="statement" data-c="account.shop.doneTitle">Thank you.</p>
+        <p class="lede" data-pay-done></p>
+        <form method="dialog"><button class="button" type="submit"><span data-c="account.shop.close">Close</span></button></form>
+      </div>
+    </dialog>
   </main>
 
   <footer class="site-footer">
@@ -180,7 +230,7 @@
         <h2 class="footer__title" data-c="footer.title" data-rich>Let&rsquo;s build what comes <span class="accent">next</span>.</h2>
         <div class="footer__cta-side">
           <p class="lede" data-c="footer.body">A product to build, a team to train, or a role you would like to talk about. Write to us and a person will reply.</p>
-          <a class="button" href="mailto:hello@example.com" data-mailto><span data-c="footer.button">Start a conversation</span><svg class="arrow" viewBox="0 0 32 10" aria-hidden="true" focusable="false"><path d="M0 5h31M26.5 1 31 5l-4.5 4"/></svg></a>
+          <a class="button" href="mailto:ronitraheja01@gmail.com" data-mailto><span data-c="footer.button">Start a conversation</span><svg class="arrow" viewBox="0 0 32 10" aria-hidden="true" focusable="false"><path d="M0 5h31M26.5 1 31 5l-4.5 4"/></svg></a>
         </div>
       </div>
 
@@ -207,7 +257,7 @@
         </nav>
         <div class="footer__col footer__contact">
           <h2 class="eyebrow" data-c="footer.contact">Contact</h2>
-          <a class="footer__email link" href="mailto:hello@example.com" data-email>hello@example.com</a>
+          <a class="footer__email link" href="mailto:ronitraheja01@gmail.com" data-email>ronitraheja01@gmail.com</a>
         </div>
       </div>
 

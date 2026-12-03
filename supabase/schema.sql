@@ -137,3 +137,170 @@ join public.profiles p on p.id = a.user_id
 order by a.created_at desc;
 
 revoke all on public.applications_overview from anon, authenticated;
+
+-- 7. Selling products: UPI payments you approve by hand ----------------------
+-- How it works:
+--   1. A signed-in customer pays by UPI and submits the 12-digit UPI reference
+--      (UTR). That creates an order with status 'pending'.
+--   2. You check the payment in your bank app, then approve or reject it on the
+--      Account page (Payments panel) or in the Table Editor.
+--   3. Once approved, the customer can download the product file from the
+--      private 'products' storage bucket. Nobody else can.
+
+-- Who may approve payments. Add yourself after signing up once on the site:
+--   insert into public.admins (user_id)
+--   select id from auth.users where email = 'YOUR-EMAIL' on conflict do nothing;
+create table if not exists public.admins (
+  user_id uuid primary key references auth.users (id) on delete cascade
+);
+alter table public.admins enable row level security;
+revoke all on public.admins from anon, authenticated;
+
+create or replace function public.is_admin()
+returns boolean
+language sql
+stable
+security definer
+set search_path = ''
+as $$
+  select exists (select 1 from public.admins a where a.user_id = (select auth.uid()));
+$$;
+revoke all on function public.is_admin() from public;
+grant execute on function public.is_admin() to authenticated;
+
+-- What is for sale. The price here is the one that counts; the site only displays it.
+create table if not exists public.products (
+  id         text primary key,
+  name       text not null,
+  price_inr  integer not null check (price_inr > 0),
+  file_path  text not null default '',   -- path inside the 'products' bucket
+  file_name  text not null default '',   -- name the customer's download is saved as
+  on_sale    boolean not null default false
+);
+alter table public.products enable row level security;
+drop policy if exists "anyone can see products" on public.products;
+create policy "anyone can see products" on public.products for select to anon, authenticated using (true);
+revoke all on public.products from anon, authenticated;
+grant select on public.products to anon, authenticated;
+
+insert into public.products (id, name, price_inr, file_path, file_name, on_sale)
+values ('elements', 'Elements', 799, 'elements/elements.zip', 'Elements.zip', true)
+on conflict (id) do update set name = excluded.name, price_inr = excluded.price_inr,
+  file_path = excluded.file_path, file_name = excluded.file_name, on_sale = excluded.on_sale;
+
+-- Orders.
+-- status: pending (waiting for you) | approved (download unlocked) | rejected
+create table if not exists public.orders (
+  id          bigint generated always as identity primary key,
+  user_id     uuid not null default auth.uid() references auth.users (id) on delete cascade,
+  product     text not null references public.products (id),
+  ref         text not null check (ref ~ '^ORX-[A-Z0-9]{6}$'),   -- code put in the UPI note
+  utr         text not null check (utr ~ '^[0-9]{12}$'),         -- UPI reference from the payer's app
+  amount_inr  integer not null,
+  status      text not null default 'pending' check (status in ('pending', 'approved', 'rejected')),
+  created_at  timestamptz not null default now(),
+  reviewed_at timestamptz,
+  unique (utr)
+);
+-- One open order per person per product (a rejected one can be retried).
+create unique index if not exists orders_one_open
+  on public.orders (user_id, product) where status <> 'rejected';
+
+-- The amount always comes from the products table, never from the browser.
+create or replace function public.orders_set_amount()
+returns trigger
+language plpgsql
+security definer
+set search_path = ''
+as $$
+begin
+  select p.price_inr into new.amount_inr from public.products p where p.id = new.product and p.on_sale;
+  if new.amount_inr is null then
+    raise exception 'This product is not on sale';
+  end if;
+  new.status := 'pending';
+  new.reviewed_at := null;
+  return new;
+end;
+$$;
+drop trigger if exists orders_before_insert on public.orders;
+create trigger orders_before_insert
+  before insert on public.orders
+  for each row execute function public.orders_set_amount();
+
+-- Stamp the time whenever you approve or reject.
+create or replace function public.orders_stamp_review()
+returns trigger
+language plpgsql
+set search_path = ''
+as $$
+begin
+  if new.status is distinct from old.status then
+    new.reviewed_at := now();
+  end if;
+  return new;
+end;
+$$;
+drop trigger if exists orders_before_update on public.orders;
+create trigger orders_before_update
+  before update on public.orders
+  for each row execute function public.orders_stamp_review();
+
+alter table public.orders enable row level security;
+
+drop policy if exists "read own orders" on public.orders;
+create policy "read own orders" on public.orders
+  for select to authenticated using (user_id = (select auth.uid()) or (select public.is_admin()));
+
+drop policy if exists "place own order" on public.orders;
+create policy "place own order" on public.orders
+  for insert to authenticated with check (user_id = (select auth.uid()));
+
+drop policy if exists "admin reviews orders" on public.orders;
+create policy "admin reviews orders" on public.orders
+  for update to authenticated using ((select public.is_admin())) with check ((select public.is_admin()));
+
+revoke all on public.orders from anon, authenticated;
+grant select on public.orders to authenticated;
+grant insert (product, ref, utr) on public.orders to authenticated;
+grant update (status) on public.orders to authenticated;
+
+-- The admin can see who placed an order.
+drop policy if exists "admin reads profiles" on public.profiles;
+create policy "admin reads profiles" on public.profiles
+  for select to authenticated using ((select public.is_admin()));
+
+-- One list for you, with the buyer's name, email and phone.
+drop view if exists public.orders_overview;
+create view public.orders_overview
+with (security_invoker = true) as
+select o.id, o.status, o.product, o.amount_inr, o.ref, o.utr, p.full_name, p.email, p.phone, o.created_at, o.reviewed_at
+from public.orders o
+join public.profiles p on p.id = o.user_id
+order by o.created_at desc;
+revoke all on public.orders_overview from anon;
+grant select on public.orders_overview to authenticated;
+
+-- 8. The private file store -------------------------------------------------
+-- Upload the product file to the 'products' bucket at the file_path above
+-- (Storage → products → elements/elements.zip). The bucket is private: a file
+-- can only be fetched by someone whose order for it is approved, or by you.
+insert into storage.buckets (id, name, public)
+values ('products', 'products', false)
+on conflict (id) do update set public = false;
+
+drop policy if exists "buyers download their products" on storage.objects;
+create policy "buyers download their products" on storage.objects
+  for select to authenticated using (
+    bucket_id = 'products' and (
+      (select public.is_admin())
+      or exists (
+        select 1
+        from public.orders o
+        join public.products p on p.id = o.product
+        where o.user_id = (select auth.uid())
+          and o.status = 'approved'
+          and p.file_path = storage.objects.name
+      )
+    )
+  );

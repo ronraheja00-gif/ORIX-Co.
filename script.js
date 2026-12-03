@@ -13,7 +13,7 @@ const CONFIG = {
   COMPANY_NAME: "ORIX & Co.",
   INSTITUTE_NAME: "Adore Institute of Technology",
   TAGLINE: "Built by the team behind SuperOrix",
-  EMAIL: "hello@example.com", // TODO: replace with the real address
+  EMAIL: "ronitraheja01@gmail.com",
 
   // Do NOT change to a "guaranteed placement" claim without legal advice.
   PLACEMENT_CLAIM: "Dedicated placement support",
@@ -25,6 +25,15 @@ const CONFIG = {
   BACKEND: {
     SUPABASE_URL: "",
     SUPABASE_ANON_KEY: "",
+  },
+
+  // Payments: customers pay by UPI and you approve each one on the Account page.
+  // The QR code is generated with the amount and an order code filled in, and is
+  // only shown inside the payment window. Prices are enforced by the database
+  // (supabase/schema.sql → products), so keep `price` on each product in step with it.
+  PAYMENTS: {
+    UPI_ID: "ronitraheja00@oksbi",
+    UPI_NAME: "Ron Raheja",
   },
 
   meta: {
@@ -171,6 +180,8 @@ const CONFIG = {
     moreTitle: "Two more, built to the same *standard*.",
     downloadFor: "Download for",
     getShort: "Get it",
+    buyLabel: "Buy · ₹{price}",
+    buyShort: "Buy",
     soonTitle: "Coming soon",
     soonBody: "{product} is not on sale yet. Send us a quick email and we will tell you the day it is.",
     notifyLabel: "Notify me",
@@ -221,8 +232,10 @@ const CONFIG = {
           { name: "Oracle Cloud", soon: true },
         ],
         tags: ["Searchable encryption", "AES-256-GCM", "Local keys"],
-        status: "Open Source",
-        href: "https://github.com/kunall-17/elements",
+        status: "₹799 · One time",
+        href: "",
+        // For sale: bought from the Account page, delivered from private storage once you approve the payment.
+        buy: { id: "elements", price: 799 },
         image: {
           src: "assets/products/elements-1600.webp",
           srcSmall: "assets/products/elements-800.webp",
@@ -231,16 +244,16 @@ const CONFIG = {
           height: 900,
         },
         // Elements runs from source with Python 3.11+: run.bat on Windows, run.sh elsewhere.
-        getBody: "Free and open source. Get the code from GitHub and start it with Python 3.11 or newer. Your keys are created on your computer and stay there.",
+        getBody: "₹799, paid once. Buy it from your account by UPI; your download unlocks there as soon as we have checked the payment. Runs with Python 3.11 or newer on Windows, macOS and Linux.",
         downloads: {
-          windows: "https://github.com/kunall-17/elements",
-          linux: "https://github.com/kunall-17/elements",
-          mac: "https://github.com/kunall-17/elements",
+          windows: "account.html?buy=elements",
+          linux: "account.html?buy=elements",
+          mac: "account.html?buy=elements",
         },
         platforms: [
-          { id: "windows", label: "Windows", note: "Python 3.11+ · run.bat", cmds: ["git clone …/elements", "cd elements", "run.bat"] },
-          { id: "linux", label: "Linux", note: "Python 3.11+ · run.sh", cmds: ["git clone …/elements", "cd elements", "./run.sh"] },
-          { id: "mac", label: "macOS", note: "Python 3.11+ · run.sh", cmds: ["git clone …/elements", "cd elements", "./run.sh"] },
+          { id: "windows", label: "Windows", note: "Python 3.11+ · run.bat", cmds: ["unzip Elements.zip", "cd elements", "run.bat"] },
+          { id: "linux", label: "Linux", note: "Python 3.11+ · run.sh", cmds: ["unzip Elements.zip", "cd elements", "./run.sh"] },
+          { id: "mac", label: "macOS", note: "Python 3.11+ · run.sh", cmds: ["unzip Elements.zip", "cd elements", "./run.sh"] },
         ],
       },
       {
@@ -373,6 +386,7 @@ const CONFIG = {
       reset: { title: "Choose a new password.", lede: "Pick something you do not use anywhere else." },
       dash: { title: "Hello, {first}.", lede: "Everything you have applied for and every course you have joined, in one place. Only you can see this page." },
       setup: { title: "Accounts are coming.", lede: "" },
+      buy: { title: "Buy {product}.", lede: "Create an account or sign in first. Your purchase and its download stay in your account, so you can come back for it any time." },
     },
     confirm: {
       title: "Check your inbox.",
@@ -390,6 +404,47 @@ const CONFIG = {
       details: "Your details",
       since: "Member since",
       signout: "Sign out",
+    },
+    // Buying products (UPI, approved by hand).
+    shop: {
+      title: "Your products",
+      buy: "Buy · ₹{price}",
+      pending: "Payment received. We are checking it, and access will be given soon.",
+      approved: "Yours. Download it any time.",
+      rejected: "We could not match this payment. Write to {email} with your UPI reference and we will sort it out.",
+      download: "Download",
+      checking: "Checking payment",
+      downloading: "Preparing your download…",
+      none: "Nothing bought yet.",
+      // the payment window
+      payTitle: "Buy {product}",
+      payTotal: "Total",
+      payOnce: "One-time payment. All sales are final: no refunds.",
+      agree: "I understand that all sales are final and there are no refunds.",
+      next: "Continue to payment",
+      scan: "Scan with any UPI app",
+      scanNote: "Pay exactly ₹{price}. The order code {ref} is already in the payment note.",
+      openApp: "Open UPI app",
+      upiTo: "Paying",
+      utrLabel: "UPI reference (UTR)",
+      utrHelp: "The 12-digit number on the payment receipt in your UPI app.",
+      utrError: "Enter the 12-digit UPI reference from your payment receipt.",
+      utrUsed: "That UPI reference has already been used. Check the number, or write to {email}.",
+      submit: "I have paid",
+      doneTitle: "Thank you.",
+      done: "We have your payment details. Access will be given soon: as soon as we have checked the payment, {product} appears here in your account, ready to download.",
+      close: "Close",
+      cancel: "Cancel",
+      offSale: "This product is not on sale right now.",
+    },
+    // The Payments panel, shown only to admins (see supabase/schema.sql → admins).
+    admin: {
+      title: "Payments to check",
+      none: "Nothing waiting. New payments appear here.",
+      approve: "Approve",
+      reject: "Reject",
+      recent: "Recently checked",
+      check: "Check your bank app for ₹{amount} with reference {utr} before approving.",
     },
     statuses: { received: "Received", reviewing: "In review", accepted: "Accepted", declined: "Not this time" },
     messages: {
@@ -679,7 +734,7 @@ const CONFIG = {
               h("span", { class: "os-card__panel", "aria-hidden": "true" }, [windowMock(os.id, name, file, os.cmds)]),
               h("span", { class: "os-card__label", text: os.label }),
               h("span", { class: "os-card__note", text: tpl(os.note) }),
-              h("span", { class: "cta os-card__cta" }, [h("span", { class: "cta__text", text: P.downloadLabel }), arrow()]),
+              h("span", { class: "cta os-card__cta" }, [h("span", { class: "cta__text", text: p.buy ? P.buyShort : P.downloadLabel }), arrow()]),
             ]),
           ]);
         })
@@ -769,9 +824,12 @@ const CONFIG = {
       ]),
       h("h2", { class: "flagship__name", id: `${id}-title`, "data-reveal": "", style: "--d:80ms", text: name }),
       rich("p", { class: "flagship__headline", "data-reveal": "", style: "--d:160ms" }, p.headline || p.description),
-      h("p", { class: "lede", "data-reveal": "", style: "--d:220ms", text: tpl(p.blurb || p.description) }),
+      h("p", { class: "lede", "data-reveal": "", style: "--d:220ms", text: tpl(p.description) }),
       h("div", { class: "flagship__ctas", "data-reveal": "", style: "--d:300ms" }, [
-        h("a", { class: "button button--light", href: `#${id}-get` }, [h("span", { text: P.downloadLabel }), arrow()]),
+        h("a", { class: "button button--light", href: p.buy ? `account.html?buy=${p.buy.id}` : `#${id}-get` }, [
+          h("span", { text: p.buy ? tpl(P.buyLabel, { price: p.buy.price }) : P.downloadLabel }),
+          arrow(),
+        ]),
         p.href ? h("a", { class: "cta", href: p.href, ...ext(p.href), "aria-label": `${P.sourceLabel} ${name}` }, [h("span", { class: "cta__text", text: P.sourceLabel }), arrow()]) : null,
       ]),
     ]);
@@ -1739,6 +1797,9 @@ const CONFIG = {
     const trackOf = (key) => A.tracks.find((t) => t.key === key);
     const products = C.products.items.map((p) => p.name);
     const wanted = trackOf(params.get("apply")) ? params.get("apply") : "";
+    // Products that can be bought, and the one in ?buy= (if any).
+    const shopItems = C.products.items.filter((p) => p.buy);
+    let buying = shopItems.find((p) => p.buy.id === params.get("buy")) || null;
     const emailOk = (v) => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim());
     const phoneOk = (v) => /^\+?[0-9\s\-()]{7,20}$/.test(v) && v.replace(/\D/g, "").length >= 7;
     const fmtDate = (d) => new Date(d).toLocaleDateString(undefined, { year: "numeric", month: "short", day: "numeric" });
@@ -1777,7 +1838,10 @@ const CONFIG = {
       [f.name, f.phone, f.email, f.password].forEach((x) => setError(x, ""));
       status.textContent = "";
       if (mode === "signup") syncProject();
-      show("auth", A.heads[mode]);
+      // Arriving to buy something: no application needed, and the heading says why they are here.
+      const trackRow = f.track.closest(".form__row");
+      if (buying && mode === "signup") trackRow.hidden = true;
+      show("auth", buying && mode !== "forgot" ? A.heads.buy : A.heads[mode], buying ? { product: tpl(buying.name) } : null);
     };
     el.querySelectorAll(".tabs__tab").forEach((t) => t.addEventListener("click", () => setMode(t.dataset.mode)));
     $("[data-forgot]").addEventListener("click", () => setMode("forgot"));
@@ -1812,7 +1876,7 @@ const CONFIG = {
       busy(form, true);
       try {
         if (mode === "signup") {
-          const track = f.track.value;
+          const track = buying ? "" : f.track.value;
           const { data, error } = await sb.auth.signUp({
             email,
             password,
@@ -1915,6 +1979,9 @@ const CONFIG = {
         })
       );
 
+      loadShop(user);
+      loadAdmin();
+
       const courses = (enrolled.data || []).map((r) => r.courses).filter(Boolean);
       $("[data-courses]").replaceChildren(
         ...(courses.length
@@ -1926,6 +1993,194 @@ const CONFIG = {
               return row(c.title, c.description, link);
             })
           : [empty(A.dash.noCourses)])
+      );
+    }
+
+    /* --- products: buy by UPI, download once approved --- */
+    const S = A.shop;
+    const shopStatus = $("[data-shop-status]");
+    const inr = (n) => Number(n).toLocaleString("en-IN");
+
+    async function loadShop(user) {
+      if (!shopItems.length) return;
+      const { data, error } = await sb
+        .from("orders")
+        .select("id, product, status, created_at")
+        .eq("user_id", user.id)
+        .order("created_at", { ascending: false });
+      if (error) shopStatus.textContent = A.errors.generic;
+      const orders = data || [];
+      const latest = (id) => orders.find((o) => o.product === id);
+
+      $("[data-shop]").replaceChildren(
+        ...shopItems.map((p) => {
+          const o = latest(p.buy.id);
+          const name = tpl(p.name);
+          const buyBtn = () => {
+            const b = h("button", { class: "button pay__buy", type: "button" }, [h("span", { text: tpl(S.buy, { price: inr(p.buy.price) }) }), arrow()]);
+            b.addEventListener("click", () => openPay(p, user));
+            return b;
+          };
+          if (!o) return row(name, tpl(p.description), buyBtn());
+          if (o.status === "approved") {
+            const b = h("button", { class: "button", type: "button" }, [h("span", { text: S.download }), arrow()]);
+            b.addEventListener("click", () => download(p, b));
+            return row(name, S.approved, b);
+          }
+          if (o.status === "pending")
+            return row(name, S.pending, h("span", { class: "dash__status eyebrow", "data-status": "reviewing", text: S.checking }));
+          return row(name, tpl(S.rejected), buyBtn());
+        })
+      );
+
+      // Came here from a "Buy" button: open the payment window once, if there is nothing open already.
+      if (buying) {
+        const item = buying;
+        buying = null;
+        history.replaceState(null, "", location.pathname);
+        const o = latest(item.buy.id);
+        if (!o || o.status === "rejected") openPay(item, user);
+      }
+    }
+
+    async function download(p, btn) {
+      btn.disabled = true;
+      shopStatus.textContent = S.downloading;
+      const prod = await sb.from("products").select("file_path, file_name").eq("id", p.buy.id).single();
+      const link = prod.data
+        ? await sb.storage.from("products").createSignedUrl(prod.data.file_path, 120, { download: prod.data.file_name || true })
+        : { error: prod.error };
+      btn.disabled = false;
+      if (link.error || !link.data) return void (shopStatus.textContent = A.errors.generic);
+      shopStatus.textContent = "";
+      location.href = link.data.signedUrl;
+    }
+
+    /* --- the payment window: terms, then the QR (only here), then the UPI reference --- */
+    const dlg = doc.querySelector("[data-pay]"); // lives outside the account section
+    const steps = [...dlg.querySelectorAll("[data-step]")];
+    const qrBox = dlg.querySelector("[data-pay-qr]");
+    const agree = dlg.querySelector("[data-pay-agree]");
+    const nextBtn = dlg.querySelector("[data-pay-next]");
+    const payForm = dlg.querySelector("[data-pay-form]");
+    const payStatus = dlg.querySelector("[data-pay-status]");
+    const P$ = C.PAYMENTS || {};
+    let paying = null; // { item, user, ref }
+
+    const step = (name) => steps.forEach((s) => (s.hidden = s.dataset.step !== name));
+    const newRef = () => {
+      const abc = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+      const bytes = crypto.getRandomValues(new Uint8Array(6));
+      return "ORX-" + [...bytes].map((b) => abc[b % abc.length]).join("");
+    };
+    const upiLink = (item, ref) =>
+      "upi://pay?" +
+      [
+        ["pa", P$.UPI_ID],
+        ["pn", P$.UPI_NAME],
+        ["am", Number(item.buy.price).toFixed(2)],
+        ["cu", "INR"],
+        ["tn", `${ref} ${tpl(item.name)}`],
+      ]
+        // keep the "@" of the UPI ID as-is; some UPI apps do not decode it
+        .map(([k, v]) => `${k}=${encodeURIComponent(v).replace(/%40/g, "@")}`)
+        .join("&");
+
+    function openPay(item, user) {
+      if (!P$.UPI_ID || typeof dlg.showModal !== "function") return void (shopStatus.textContent = A.errors.generic);
+      paying = { item, user, ref: newRef() };
+      const name = tpl(item.name);
+      dlg.querySelector("[data-pay-title]").textContent = tpl(S.payTitle, { product: name });
+      dlg.querySelector("[data-pay-price]").textContent = `₹${inr(item.buy.price)}`;
+      agree.checked = false;
+      nextBtn.disabled = true;
+      payForm.reset();
+      setError(payForm.elements.utr, "");
+      payStatus.textContent = "";
+      qrBox.replaceChildren();
+      step("terms");
+      dlg.showModal();
+    }
+
+    agree.addEventListener("change", () => (nextBtn.disabled = !agree.checked));
+    nextBtn.addEventListener("click", () => {
+      if (!paying || !agree.checked) return;
+      const { item, ref } = paying;
+      const uri = upiLink(item, ref);
+      // The QR exists only while this step is open.
+      if (window.qrcode) {
+        const qr = window.qrcode(0, "M");
+        qr.addData(uri);
+        qr.make();
+        qrBox.innerHTML = qr.createSvgTag({ cellSize: 6, margin: 3, scalable: true, alt: "UPI payment QR code" });
+      }
+      dlg.querySelector("[data-pay-payee]").textContent = `${P$.UPI_NAME} · ${P$.UPI_ID}`;
+      dlg.querySelector("[data-pay-note]").textContent = tpl(S.scanNote, { price: inr(item.buy.price), ref });
+      dlg.querySelector("[data-pay-app]").setAttribute("href", uri);
+      step("pay");
+      payForm.elements.utr.focus({ preventScroll: true });
+    });
+
+    payForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (!paying) return;
+      const field = payForm.elements.utr;
+      const utr = field.value.replace(/\D/g, "");
+      if (!setError(field, /^\d{12}$/.test(utr) ? "" : S.utrError)) return field.focus();
+      busy(payForm, true);
+      const { error } = await sb.from("orders").insert({ product: paying.item.buy.id, ref: paying.ref, utr });
+      busy(payForm, false);
+      if (error) {
+        if (error.code === "23505" && /utr/i.test(error.message)) return void setError(field, tpl(S.utrUsed));
+        if (error.code !== "23505") return void (payStatus.textContent = /not on sale/i.test(error.message) ? S.offSale : A.errors.generic);
+        // 23505 on orders_one_open: an order is already waiting, which is fine.
+      }
+      qrBox.replaceChildren();
+      dlg.querySelector("[data-pay-done]").textContent = tpl(S.done, { product: tpl(paying.item.name) });
+      step("done");
+    });
+
+    dlg.addEventListener("close", () => {
+      qrBox.replaceChildren();
+      const user = paying && paying.user;
+      paying = null;
+      if (user) loadShop(user);
+    });
+
+    /* --- admin: approve or reject payments (only works for accounts in the admins table) --- */
+    const adminStatus = $("[data-admin-status]");
+    async function loadAdmin() {
+      const panel = $("[data-admin]");
+      const isAdmin = await sb.rpc("is_admin");
+      panel.hidden = !(isAdmin && isAdmin.data === true);
+      if (panel.hidden) return;
+      const { data, error } = await sb.from("orders_overview").select("*").eq("status", "pending").order("created_at");
+      if (error) return void (adminStatus.textContent = A.errors.generic);
+      const T = A.admin;
+      $("[data-admin-list]").replaceChildren(
+        ...(data.length
+          ? data.map((o) => {
+              const act = (status, text, cls) => {
+                const b = h("button", { class: cls, type: "button", text });
+                b.addEventListener("click", async () => {
+                  b.disabled = true;
+                  const res = await sb.from("orders").update({ status }).eq("id", o.id);
+                  adminStatus.textContent = res.error ? A.errors.generic : "";
+                  loadAdmin();
+                });
+                return b;
+              };
+              return h("li", { class: "dash__row admin__row" }, [
+                h("div", null, [
+                  h("p", { class: "dash__title", text: `₹${inr(o.amount_inr)} · ${o.product} · ${o.full_name || o.email}` }),
+                  h("p", { class: "dash__meta", text: `${o.email} · ${o.phone || "—"} · ${fmtDate(o.created_at)}` }),
+                  h("p", { class: "dash__meta admin__ids", text: `UTR ${o.utr} · ${o.ref}` }),
+                  h("p", { class: "dash__meta", text: tpl(T.check, { amount: inr(o.amount_inr), utr: o.utr }) }),
+                ]),
+                h("div", { class: "admin__actions" }, [act("approved", T.approve, "button"), act("rejected", T.reject, "button button--ghost")]),
+              ]);
+            })
+          : [empty(T.none)])
       );
     }
 

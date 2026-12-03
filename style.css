@@ -3008,3 +3008,75 @@ a.button { text-decoration: none; }
 .pcard__soon .pcard__needs { margin-top: 10px; }
 .pcard__notify { margin-top: 20px; justify-content: space-between; min-width: 220px; }
 .pcard__notify:hover, .pcard__notify:focus-visible { background: var(--red); border-color: var(--red); color: var(--white); }
+
+/* ---------- Payments: the UPI payment window ---------- */
+.pay {
+  width: min(480px, calc(100vw - 32px));
+  max-height: calc(100vh - 32px);
+  padding: clamp(28px, 4vw, 44px);
+  border: 0;
+  border-radius: 16px;
+  background: var(--white);
+  color: var(--ink);
+  box-shadow: var(--shadow-3);
+  overflow: auto;
+}
+.pay::backdrop { background: rgba(10, 10, 10, 0.55); backdrop-filter: blur(4px); }
+.pay[open] { animation: pay-in 0.5s var(--ease) both; }
+@keyframes pay-in { from { opacity: 0; transform: translateY(16px) scale(0.98); } to { opacity: 1; transform: none; } }
+.pay__x { position: absolute; top: 12px; right: 12px; }
+.pay__close {
+  width: 40px; height: 40px;
+  border: 0; border-radius: 50%;
+  background: transparent;
+  font-size: 26px; line-height: 1;
+  color: var(--ink-mute);
+  cursor: pointer;
+}
+.pay__close:hover { background: var(--stone); color: var(--ink); }
+.pay__title { font-weight: 400; font-size: clamp(30px, 4vw, 40px); letter-spacing: -0.02em; line-height: 1.05; padding-right: 40px; }
+.pay__step { margin-top: 28px; }
+.pay__step > * + * { margin-top: 18px; }
+.pay__sum { display: flex; align-items: baseline; justify-content: space-between; padding: 18px 0; border-block: 1px solid var(--hair); }
+.pay__price { font-size: 34px; letter-spacing: -0.02em; }
+.pay__small { display: block; font-size: 15px; line-height: 1.5; color: var(--ink-mute); }
+.pay__agree { display: flex; gap: 12px; align-items: flex-start; font-size: 16px; line-height: 1.45; cursor: pointer; }
+.pay__agree input { width: 18px; height: 18px; margin-top: 2px; accent-color: var(--red); flex: none; }
+.pay__next, .pay__buy { white-space: nowrap; }
+.pay__next { width: 100%; justify-content: space-between; }
+.pay__next:disabled { opacity: 0.35; cursor: not-allowed; }
+.pay__next:disabled:hover { background: var(--ink); color: var(--white); }
+.pay__qr {
+  width: min(260px, 100%);
+  margin-inline: auto;
+  padding: 10px;
+  border: 1px solid var(--hair);
+  border-radius: 12px;
+  background: var(--white);
+}
+.pay__qr svg { display: block; width: 100%; height: auto; }
+.pay__to { text-align: center; font-size: 16px; }
+.pay__to .eyebrow { margin-right: 8px; }
+.pay__step[data-step="pay"] > .eyebrow,
+.pay__step[data-step="pay"] > .pay__small { text-align: center; }
+.pay__app { display: none; width: 100%; justify-content: center; }
+@media (hover: none) and (pointer: coarse) { .pay__app { display: inline-flex; } }
+.pay__form { margin-top: 24px; padding-top: 20px; border-top: 1px solid var(--hair); }
+.pay__form input { letter-spacing: 0.12em; font-variant-numeric: tabular-nums; }
+.pay__form .form__foot .button { width: 100%; justify-content: space-between; }
+.pay__step[data-step="done"] { text-align: left; }
+.mascot-hi--pay { --m: 64px; --delay: 0.2s; }
+.mascot-hi--pay .mascot-hi__bubble { animation: none; opacity: 1; transform: none; }
+
+/* Payments panel (admin only) */
+.dash__admin { padding: 24px; border: 1px solid rgba(204, 17, 26, 0.35); border-radius: 12px; background: rgba(204, 17, 26, 0.03); }
+.admin__row { align-items: flex-start; }
+.admin__ids { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; letter-spacing: 0.04em; color: var(--ink); }
+.admin__actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.admin__actions .button { padding: 14px 20px; }
+@media (max-width: 560px) {
+  .admin__row { flex-direction: column; }
+  .pay__buy { width: 100%; justify-content: space-between; }
+}
+.flagship .label-num, .passes .label-num { color: var(--on-dark); }
+.mascot-hi--pay { margin-top: 24px; }

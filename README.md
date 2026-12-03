@@ -76,10 +76,35 @@ This is the short form on the Institute page, separate from accounts. The form v
 
 ## Product downloads
 
-- **Elements** links to its GitHub repository (`kunall-17/elements`) and runs from source with Python 3.11+.
+- **Elements** is sold for ₹799 (see "Selling Elements" below).
 - **Netherite** and **Phantom** are marked `soon: true`, so their cards show "Coming soon" and a notify-me email link.
 
 Links, file names and notes live under `products.items` in `script.js` (`downloads`, `platforms`, `get`, `needs`).
+
+## Selling Elements (UPI, approved by hand)
+
+1. A signed-in customer clicks **Buy** (Products page or Account page), accepts that sales are final,
+   and sees a UPI QR code with the price and an order code filled in. The QR is only shown in this
+   payment window.
+2. They pay, then type the 12-digit UPI reference (UTR) from their receipt. Their account shows
+   "Payment received … access will be given soon".
+3. You sign in on the Account page. A **Payments to check** panel lists each payment with the
+   buyer's name, email, phone, amount, UTR and order code. Check your bank app, then **Approve**
+   (or **Reject**).
+4. Once approved, the customer's account shows **Download**. The file comes from a private storage
+   bucket through a link that expires after two minutes, so only approved buyers can get it.
+
+Setup (once Supabase is connected):
+
+- Run `supabase/schema.sql` (sections 7 and 8 add products, orders and the private `products` bucket).
+- Upload the Elements zip to Storage → `products` → `elements/elements.zip`.
+- Sign up on the site with the admin email, then run (SQL Editor):
+  `insert into public.admins (user_id) select id from auth.users where email = 'ronitraheja01@gmail.com';`
+- The price lives in the `products` table (that is what is charged) and in `products.items[].buy.price`
+  in `script.js` (what is shown). Change both together.
+- UPI ID and payee name: `CONFIG.PAYMENTS` in `script.js`.
+
+You can also see every order in Supabase → Table Editor → `orders_overview`.
 
 ## Accounts
 

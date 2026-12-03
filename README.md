@@ -158,6 +158,37 @@ Run the current file again in the SQL Editor. It adds the phone column and keeps
 
 All Account page text is in `account` in `CONFIG`; the home section is `home.join`. If you rename a track `key` (`training`, `internship`, `projects`), change it in `supabase/schema.sql` too.
 
+## Free courses, quizzes and certificates
+
+The institute page plays each week of **Programming with Python** (built on
+Harvard's CS50P lectures, CC BY-NC-SA 4.0) from the full-course YouTube video.
+Signed-in students:
+
+1. press **Watch** on a week (the database notes the time);
+2. after at least half that lecture's length, press **Mark as watched**;
+3. take that week's 5-question quiz (4 right to pass, 30 s between attempts);
+4. once all 10 weeks are passed, enter their name and get a certificate at
+   `certificate.html?id=…`, which anyone can open to check it is real.
+
+All of this is decided in the database (`supabase/schema.sql`, section 9). Quiz
+answers never reach the browser. To change a question, edit the
+`learn_questions` row in the Table Editor (`answer` is the 0-based option).
+
+**Who finished (for internships):** in the SQL Editor run
+
+```sql
+select * from certificates_overview;
+```
+
+Rules to keep: the course must stay free (the CS50 licence is non-commercial),
+keep the credit line, and the certificate is Adore's own, never a Harvard or CS50
+certificate.
+
+**"Find courses from" bar:** edit `CONFIG.institute.sources`. Logos go in
+`assets/sources/` (`harvard.png`, `stanford.png`, `anthropic.png`, transparent
+background, about 160 px tall); until a file is there, the name is shown. The
+small print under the bar (`sources.note`) must stay.
+
 ## Run locally
 
 Any static server will do:

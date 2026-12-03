@@ -79,6 +79,7 @@ const CONFIG = {
     syllabus: "What you'll learn",
     share: "Share this course",
     copied: "Link copied",
+    paid: "We have your payment details. As soon as we've checked the payment, this page unlocks your ten weeks, the quizzes and your certificate. Come back here any time.",
   },
 
   // resources.html: the lectures, playing on this site, free and without an account.
@@ -2700,7 +2701,28 @@ const CONFIG = {
         }
         if (lessons.error || progress.error) msg.textContent = tpl(L.error);
         render();
+        // Came back from signing in to buy: open the payment window straight away.
+        if (location.hash === "#buy" && access === "locked") {
+          history.replaceState(null, "", location.pathname + location.search);
+          buy();
+        }
       }
+
+      // Buy now on the course page: the payment window opens right here (QR, then the UPI
+      // reference). Signed out: sign in first, then come back to this page and pay.
+      const openPay = c.access ? payWindow(sb, { done: C.coursePage.paid, onClose: () => load() }) : null;
+      const buy = () => {
+        if (!sb) return void (location.href = buyUrl);
+        if (!user) return void (location.href = `account.html?next=${encodeURIComponent(`${c.page || location.pathname.split("/").pop()}#buy`)}`);
+        openPay({ name: c.title, buy: { id: c.access.id, price: c.access.price } }, user);
+      };
+      const buyLink = el.querySelector(".addon__action a");
+      if (buyLink && openPay)
+        buyLink.addEventListener("click", (e) => {
+          if (!sb) return; // no backend yet: the account page explains
+          e.preventDefault();
+          buy();
+        });
       load();
     }
   }
@@ -2744,6 +2766,118 @@ const CONFIG = {
   }
 
   /* ---------- accounts (Supabase) ---------- */
+  /* ---------- the payment window: terms, then the QR (only here), then the UPI reference ----------
+     Needs the <dialog data-pay> markup on the page (account.html, course pages). */
+  function payWindow(sb, opts = {}) {
+    const A = C.account;
+    const S = A.shop;
+    const inr = (n) => Number(n).toLocaleString("en-IN");
+    const setError = (field, msg) => {
+      const wrap = field.closest(".field");
+      field.setAttribute("aria-invalid", String(!!msg));
+      wrap.classList.toggle("is-invalid", !!msg);
+      wrap.querySelector(".field__error").textContent = msg || "";
+      return !msg;
+    };
+    const busy = (form, on) => {
+      form.querySelectorAll("button[type=submit]").forEach((b) => (b.disabled = on));
+      form.classList.toggle("is-busy", on);
+    };
+
+    const dlg = doc.querySelector("[data-pay]");
+    if (!dlg || !sb) return () => opts.onError && opts.onError();
+    const steps = [...dlg.querySelectorAll("[data-step]")];
+    const qrBox = dlg.querySelector("[data-pay-qr]");
+    const agree = dlg.querySelector("[data-pay-agree]");
+    const nextBtn = dlg.querySelector("[data-pay-next]");
+    const payForm = dlg.querySelector("[data-pay-form]");
+    const payStatus = dlg.querySelector("[data-pay-status]");
+    const P$ = C.PAYMENTS || {};
+    let paying = null; // { item, user, ref }
+
+    const step = (name) => steps.forEach((s) => (s.hidden = s.dataset.step !== name));
+    const newRef = () => {
+      const abc = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+      const bytes = crypto.getRandomValues(new Uint8Array(6));
+      return "ORX-" + [...bytes].map((b) => abc[b % abc.length]).join("");
+    };
+    const upiLink = (item, ref) =>
+      "upi://pay?" +
+      [
+        ["pa", P$.UPI_ID],
+        ["pn", P$.UPI_NAME],
+        ["am", Number(item.buy.price).toFixed(2)],
+        ["cu", "INR"],
+        ["tn", `${ref} ${tpl(item.name)}`],
+      ]
+        // keep the "@" of the UPI ID as-is; some UPI apps do not decode it
+        .map(([k, v]) => `${k}=${encodeURIComponent(v).replace(/%40/g, "@")}`)
+        .join("&");
+
+    function openPay(item, user) {
+      if (!P$.UPI_ID || typeof dlg.showModal !== "function") return void (opts.onError && opts.onError());
+      paying = { item, user, ref: newRef() };
+      const name = tpl(item.name);
+      dlg.querySelector("[data-pay-title]").textContent = tpl(S.payTitle, { product: name });
+      dlg.querySelector("[data-pay-price]").textContent = `₹${inr(item.buy.price)}`;
+      agree.checked = false;
+      nextBtn.disabled = true;
+      payForm.reset();
+      setError(payForm.elements.utr, "");
+      payStatus.textContent = "";
+      qrBox.replaceChildren();
+      step("terms");
+      dlg.showModal();
+    }
+
+    agree.addEventListener("change", () => (nextBtn.disabled = !agree.checked));
+    nextBtn.addEventListener("click", () => {
+      if (!paying || !agree.checked) return;
+      const { item, ref } = paying;
+      const uri = upiLink(item, ref);
+      // The QR exists only while this step is open.
+      if (window.qrcode) {
+        const qr = window.qrcode(0, "M");
+        qr.addData(uri);
+        qr.make();
+        qrBox.innerHTML = qr.createSvgTag({ cellSize: 6, margin: 3, scalable: true, alt: "UPI payment QR code" });
+      }
+      dlg.querySelector("[data-pay-payee]").textContent = `${P$.UPI_NAME} · ${P$.UPI_ID}`;
+      dlg.querySelector("[data-pay-note]").textContent = tpl(S.scanNote, { price: inr(item.buy.price), ref });
+      dlg.querySelector("[data-pay-app]").setAttribute("href", uri);
+      step("pay");
+      payForm.elements.utr.focus({ preventScroll: true });
+    });
+
+    payForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (!paying) return;
+      const field = payForm.elements.utr;
+      const utr = field.value.replace(/\D/g, "");
+      if (!setError(field, /^\d{12}$/.test(utr) ? "" : S.utrError)) return field.focus();
+      busy(payForm, true);
+      const { error } = await sb.from("orders").insert({ product: paying.item.buy.id, ref: paying.ref, utr });
+      busy(payForm, false);
+      if (error) {
+        if (error.code === "23505" && /utr/i.test(error.message)) return void setError(field, tpl(S.utrUsed));
+        if (error.code !== "23505") return void (payStatus.textContent = /not on sale/i.test(error.message) ? S.offSale : A.errors.generic);
+        // 23505 on orders_one_open: an order is already waiting, which is fine.
+      }
+      qrBox.replaceChildren();
+      dlg.querySelector("[data-pay-done]").textContent = tpl(opts.done || S.done, { product: tpl(paying.item.name) });
+      step("done");
+    });
+
+    dlg.addEventListener("close", () => {
+      qrBox.replaceChildren();
+      const user = paying && paying.user;
+      paying = null;
+      if (opts.onClose) opts.onClose(user);
+    });
+
+    return openPay;
+  }
+
   function initAccount() {
     const el = doc.querySelector("[data-account]");
     if (!el) return;
@@ -3045,95 +3179,10 @@ const CONFIG = {
       location.href = link.data.signedUrl;
     }
 
-    /* --- the payment window: terms, then the QR (only here), then the UPI reference --- */
-    const dlg = doc.querySelector("[data-pay]"); // lives outside the account section
-    const steps = [...dlg.querySelectorAll("[data-step]")];
-    const qrBox = dlg.querySelector("[data-pay-qr]");
-    const agree = dlg.querySelector("[data-pay-agree]");
-    const nextBtn = dlg.querySelector("[data-pay-next]");
-    const payForm = dlg.querySelector("[data-pay-form]");
-    const payStatus = dlg.querySelector("[data-pay-status]");
-    const P$ = C.PAYMENTS || {};
-    let paying = null; // { item, user, ref }
-
-    const step = (name) => steps.forEach((s) => (s.hidden = s.dataset.step !== name));
-    const newRef = () => {
-      const abc = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
-      const bytes = crypto.getRandomValues(new Uint8Array(6));
-      return "ORX-" + [...bytes].map((b) => abc[b % abc.length]).join("");
-    };
-    const upiLink = (item, ref) =>
-      "upi://pay?" +
-      [
-        ["pa", P$.UPI_ID],
-        ["pn", P$.UPI_NAME],
-        ["am", Number(item.buy.price).toFixed(2)],
-        ["cu", "INR"],
-        ["tn", `${ref} ${tpl(item.name)}`],
-      ]
-        // keep the "@" of the UPI ID as-is; some UPI apps do not decode it
-        .map(([k, v]) => `${k}=${encodeURIComponent(v).replace(/%40/g, "@")}`)
-        .join("&");
-
-    function openPay(item, user) {
-      if (!P$.UPI_ID || typeof dlg.showModal !== "function") return void (shopStatus.textContent = A.errors.generic);
-      paying = { item, user, ref: newRef() };
-      const name = tpl(item.name);
-      dlg.querySelector("[data-pay-title]").textContent = tpl(S.payTitle, { product: name });
-      dlg.querySelector("[data-pay-price]").textContent = `₹${inr(item.buy.price)}`;
-      agree.checked = false;
-      nextBtn.disabled = true;
-      payForm.reset();
-      setError(payForm.elements.utr, "");
-      payStatus.textContent = "";
-      qrBox.replaceChildren();
-      step("terms");
-      dlg.showModal();
-    }
-
-    agree.addEventListener("change", () => (nextBtn.disabled = !agree.checked));
-    nextBtn.addEventListener("click", () => {
-      if (!paying || !agree.checked) return;
-      const { item, ref } = paying;
-      const uri = upiLink(item, ref);
-      // The QR exists only while this step is open.
-      if (window.qrcode) {
-        const qr = window.qrcode(0, "M");
-        qr.addData(uri);
-        qr.make();
-        qrBox.innerHTML = qr.createSvgTag({ cellSize: 6, margin: 3, scalable: true, alt: "UPI payment QR code" });
-      }
-      dlg.querySelector("[data-pay-payee]").textContent = `${P$.UPI_NAME} · ${P$.UPI_ID}`;
-      dlg.querySelector("[data-pay-note]").textContent = tpl(S.scanNote, { price: inr(item.buy.price), ref });
-      dlg.querySelector("[data-pay-app]").setAttribute("href", uri);
-      step("pay");
-      payForm.elements.utr.focus({ preventScroll: true });
-    });
-
-    payForm.addEventListener("submit", async (e) => {
-      e.preventDefault();
-      if (!paying) return;
-      const field = payForm.elements.utr;
-      const utr = field.value.replace(/\D/g, "");
-      if (!setError(field, /^\d{12}$/.test(utr) ? "" : S.utrError)) return field.focus();
-      busy(payForm, true);
-      const { error } = await sb.from("orders").insert({ product: paying.item.buy.id, ref: paying.ref, utr });
-      busy(payForm, false);
-      if (error) {
-        if (error.code === "23505" && /utr/i.test(error.message)) return void setError(field, tpl(S.utrUsed));
-        if (error.code !== "23505") return void (payStatus.textContent = /not on sale/i.test(error.message) ? S.offSale : A.errors.generic);
-        // 23505 on orders_one_open: an order is already waiting, which is fine.
-      }
-      qrBox.replaceChildren();
-      dlg.querySelector("[data-pay-done]").textContent = tpl(S.done, { product: tpl(paying.item.name) });
-      step("done");
-    });
-
-    dlg.addEventListener("close", () => {
-      qrBox.replaceChildren();
-      const user = paying && paying.user;
-      paying = null;
-      if (user) loadShop(user);
+    /* --- the payment window (shared with the course pages) --- */
+    const openPay = payWindow(sb, {
+      onError: () => (shopStatus.textContent = A.errors.generic),
+      onClose: (user) => user && loadShop(user),
     });
 
     /* --- admin: approve or reject payments (only works for accounts in the admins table) --- */

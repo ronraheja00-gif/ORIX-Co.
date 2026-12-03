@@ -28,6 +28,7 @@
   <link rel="preload" href="assets/fonts/tinos-regular-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="style.css">
   <script src="assets/vendor/supabase.js" defer></script>
+  <script src="assets/vendor/qrcode.js" defer></script>
   <script src="script.js" defer></script>
 </head>
 <body data-page="course">
@@ -75,6 +76,45 @@
         </div>
       </div>
     </section>
+
+    <dialog class="pay" data-pay aria-labelledby="pay-title">
+      <form method="dialog" class="pay__x"><button class="pay__close" type="submit" aria-label="Close">&times;</button></form>
+      <h2 class="pay__title" id="pay-title" data-pay-title>Buy</h2>
+
+      <div class="pay__step" data-step="terms">
+        <div class="pay__sum"><span class="eyebrow" data-c="account.shop.payTotal">Total</span><span class="pay__price" data-pay-price></span></div>
+        <p class="pay__small" data-c="account.shop.payOnce">One-time payment. All sales are final: no refunds.</p>
+        <label class="pay__agree"><input type="checkbox" data-pay-agree> <span data-c="account.shop.agree">I understand that all sales are final and there are no refunds.</span></label>
+        <button class="button pay__next" type="button" data-pay-next disabled><span data-c="account.shop.next">Continue to payment</span><svg class="arrow" viewBox="0 0 32 10" aria-hidden="true" focusable="false"><path d="M0 5h31M26.5 1 31 5l-4.5 4"/></svg></button>
+      </div>
+
+      <div class="pay__step" data-step="pay" hidden>
+        <p class="eyebrow" data-c="account.shop.scan">Scan with any UPI app</p>
+        <div class="pay__qr" data-pay-qr></div>
+        <p class="pay__to"><span class="eyebrow" data-c="account.shop.upiTo">Paying</span> <span data-pay-payee></span></p>
+        <p class="pay__small" data-pay-note></p>
+        <a class="button button--ghost pay__app" data-pay-app href="#"><span data-c="account.shop.openApp">Open UPI app</span></a>
+        <form class="form pay__form" data-pay-form novalidate>
+          <div class="field">
+            <label class="eyebrow" for="p-utr" data-c="account.shop.utrLabel">UPI reference (UTR)</label>
+            <input id="p-utr" name="utr" type="text" inputmode="numeric" autocomplete="off" maxlength="16" aria-describedby="p-utr-help p-utr-error">
+            <span class="pay__small" id="p-utr-help" data-c="account.shop.utrHelp">The 12-digit number on the payment receipt in your UPI app.</span>
+            <span class="field__error" id="p-utr-error" aria-live="polite"></span>
+          </div>
+          <div class="form__foot">
+            <button class="button" type="submit"><span data-c="account.shop.submit">I have paid</span><svg class="arrow" viewBox="0 0 32 10" aria-hidden="true" focusable="false"><path d="M0 5h31M26.5 1 31 5l-4.5 4"/></svg></button>
+            <p class="form__status" data-pay-status role="status" aria-live="polite"></p>
+          </div>
+        </form>
+      </div>
+
+      <div class="pay__step" data-step="done" hidden>
+        <div class="mascot-hi mascot-hi--pay" data-mascot-slot data-mascot-say="thank you"></div>
+        <p class="statement" data-c="account.shop.doneTitle">Thank you.</p>
+        <p class="lede" data-pay-done></p>
+        <form method="dialog"><button class="button" type="submit"><span data-c="account.shop.close">Close</span></button></form>
+      </div>
+    </dialog>
   </main>
 
   <footer class="site-footer">

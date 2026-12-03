@@ -53,6 +53,8 @@ const freeHits = [
   ...visibleHtml.filter(([f, t]) => f !== "resources.html" && freeTalk.test(t.replace(/<[^>]+>/g, " "))).map(([f]) => f),
 ];
 rule("'Free' courses are mentioned only on the Resources page", !freeHits.length, freeHits.join("; ").slice(0, 200));
+const payPages = pages.filter((f) => /data-pay\b/.test(read(f)));
+rule("Every payment window has the no-refund checkbox before the QR", payPages.length > 0 && payPages.every((f) => /data-pay-agree/.test(read(f)) && /no refunds/i.test(read(f))), payPages.join(", "));
 rule("CS50 credit and licence line present", /CC BY-NC-SA 4\.0/.test(course) && /not affiliated/i.test(course), "credit line must name CC BY-NC-SA 4.0 and say not affiliated");
 rule("Certificate says it is not a Harvard/CS50 credential", /not issued by[^"]*Harvard/i.test(js), "certificate small print missing");
 

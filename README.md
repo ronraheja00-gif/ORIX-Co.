@@ -175,8 +175,14 @@ redirect here.
 
 **Course page (`python-course.html`, short link `/python`).** Each course has its
 own page to share and promote: poster, Harvard logo, features, ₹1,499 and **Buy
-now** (which opens the UPI payment on the account page), a syllabus, and a share
-button. The link preview uses `assets/og/python-course.png`. On the institute page
+now**, a syllabus, and a share button. Everything happens on this one page:
+**Buy now** opens the payment window here (no-refund terms, then the UPI QR, then
+the UTR). The page then shows "Payment received", and once you approve the order
+the same page unlocks the ten weeks, progress, the weekly quizzes and the
+certificate claim. A signed-out visitor is sent to sign in and comes straight
+back to the QR (`python-course.html#buy`). The payment window is shared with the
+account page (`payWindow()` in `script.js`); a page that uses it needs the
+`<dialog data-pay>` markup and `assets/vendor/qrcode.js`. The link preview uses `assets/og/python-course.png`. On the institute page
 the course is a short card whose **Buy now** opens this page. For a new course,
 copy `python-course.html`, change `data-course-id`, the title and description, and
 add a `/name` line to `_redirects` and `vercel.json`.

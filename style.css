@@ -3703,3 +3703,23 @@ body[data-page="institute"] { --band: #0F1E2D; }
   .course__player .course__play-dot::before { left: 11px; top: 8px; border-left-width: 9px; border-top-width: 6px; border-bottom-width: 6px; }
   .course__badge { font-size: 11px; right: 10px; bottom: 10px; padding: 3px 8px; }
 }
+
+/* ---------- course: optional paid add-on ---------- */
+.addon { grid-column: 1 / -1; display: grid; grid-template-columns: 1.1fr 1fr; gap: 18px clamp(20px, 3vw, 48px); padding-top: clamp(20px, 2.4vw, 32px); border-top: 1px solid rgba(255, 255, 255, 0.14); }
+.addon__label { color: #C9A96E; }
+.addon__name { margin-top: 8px; font-size: clamp(1.4rem, 2.2vw, 1.9rem); font-weight: 400; line-height: 1.15; }
+.addon__blurb { margin-top: 8px; color: rgba(255, 255, 255, 0.78); font-size: 15px; line-height: 1.5; }
+.addon__perks { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; align-content: start; }
+.addon__perks li { position: relative; padding-left: 26px; font-size: 15px; line-height: 1.45; color: rgba(255, 255, 255, 0.88); }
+.addon__perks li::before { content: ""; position: absolute; left: 2px; top: 5px; width: 12px; height: 7px; border-left: 2px solid #C9A96E; border-bottom: 2px solid #C9A96E; transform: rotate(-45deg); }
+.addon__buy { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px 24px; }
+.addon__price { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 14px; }
+.addon__now { font-size: clamp(2rem, 3.4vw, 2.6rem); line-height: 1; color: #fff; }
+.addon__was { font-size: 18px; color: rgba(255, 255, 255, 0.5); }
+.addon__offer { flex-basis: 100%; font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; color: #C9A96E; }
+.addon__state { font-size: 15px; color: #C9A96E; }
+.addon__state[data-state="approved"]::before { content: "✓ "; }
+.addon__note { grid-column: 1 / -1; font-size: 12px; line-height: 1.6; color: rgba(255, 255, 255, 0.55); }
+@media (max-width: 1024px) { .addon { grid-template-columns: 1fr; } }
+@media (max-width: 640px) { .addon__action, .addon__action .button { width: 100%; } .addon__action .button { justify-content: space-between; padding: 18px 20px; letter-spacing: 0.16em; white-space: nowrap; } }
+.addon__head > * { margin-bottom: 0; }

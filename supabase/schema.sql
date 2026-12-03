@@ -184,7 +184,9 @@ revoke all on public.products from anon, authenticated;
 grant select on public.products to anon, authenticated;
 
 insert into public.products (id, name, price_inr, file_path, file_name, on_sale)
-values ('elements', 'Elements', 799, 'elements/elements.zip', 'Elements.zip', true)
+values ('elements', 'Elements', 799, 'elements/elements.zip', 'Elements.zip', true),
+       -- A service, not a file: an approved order puts the student on the priority internship track.
+       ('python-priority', 'Priority internship track', 1499, '', '', true)
 on conflict (id) do update set name = excluded.name, price_inr = excluded.price_inr,
   file_path = excluded.file_path, file_name = excluded.file_name, on_sale = excluded.on_sale;
 

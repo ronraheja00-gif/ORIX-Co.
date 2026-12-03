@@ -189,6 +189,28 @@ certificate.
 white background, up to 160 px tall); if a file is missing, the name is shown. The
 small print under the bar (`sources.note`) must stay.
 
+## Legal checklist (run before every publish)
+
+```bash
+node tools/legal-check.js
+```
+
+It fails if any of these rules break. They exist for real legal reasons; this is
+a safety net, not legal advice.
+
+| Rule | Why |
+| --- | --- |
+| The CS50-based Python course, its quizzes, progress tracking and certificate stay **free**, and are never behind a payment. | CS50 is licensed CC BY-NC-SA 4.0 (non-commercial). Charging ends the licence. YouTube's terms also forbid charging for access to embedded videos. |
+| Paid add-ons sell only your own services (e.g. internship priority), never access to the lectures. | Same licence. |
+| No "100%", "guaranteed" or "assured" placement/internship/job claims. | Consumer Protection Act 2019 and the CCPA guidelines on coaching advertisements (2024). |
+| No struck-out "was" price unless it is real: set `regularPrice` and `offerEnds`, and actually charge the regular price after that date. | False reference prices are misleading ads and a dark pattern (CCPA Dark Patterns Guidelines 2023). |
+| Harvard, Stanford and Anthropic logos only in the "Find courses from" bar and the one course source credit, with the small print under the bar. Never on our badge or certificate. | Trademarks: their logos may identify the source, not suggest a partnership. |
+| Certificates are Adore's own and say they are not Harvard/CS50 credentials. | Passing off. |
+| Only list real partners and outcomes you can show. | Misleading advertising. |
+| No-refund terms are agreed (checkbox) before the QR is shown. | Consumer protection: terms must be clear before payment. |
+| Site prices match `supabase/schema.sql`. | The amount charged must be the amount shown. |
+| No secret keys in site files. | Security. |
+
 ## Run locally
 
 Any static server will do:

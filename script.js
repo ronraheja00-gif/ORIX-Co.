@@ -330,6 +330,29 @@ const CONFIG = {
           based: "Built on Harvard's CS50P",
           // One credit for where the lectures come from. Keep it to this single mark:
           // repeating Harvard's logo across the course would imply Harvard runs or endorses it.
+          // Optional paid add-on. The course, quizzes, progress and certificate stay FREE:
+          // the CS50 licence does not allow charging for them. Only sell what you actually provide,
+          // and never call it a guarantee. Keep `price` in step with products in supabase/schema.sql.
+          // Launch offer: set `regularPrice` AND `offerEnds` ("YYYY-MM-DD") only if the price really
+          // goes up to regularPrice after that date; the struck-out price shows until then.
+          addon: {
+            id: "python-priority",
+            label: "Optional add-on",
+            name: "Priority internship track",
+            price: 1499,
+            regularPrice: 0,
+            offerEnds: "",
+            offerNote: "Launch price until {date}",
+            blurb: "Move to the front of the line for partner internships.",
+            perks: [
+              "Your internship application is reviewed first",
+              "Your interviews with the partner company are scheduled first",
+            ],
+            note: "The course, quizzes, progress tracking and certificate stay free for everyone, and every student who finishes can apply for the internship. This add-on only gives priority. One-time payment by UPI. All sales are final.",
+            cta: "Get the priority track",
+            active: "You're on the priority internship track.",
+            pending: "Payment received. We're checking it, and your priority track starts soon.",
+          },
           // Course thumbnail: the Python logo, plus where the lecture video comes from.
           poster: { logo: "assets/institute/python-logo.svg", sourceLabel: "Lecture video" },
           source: { label: "Lectures from", name: "Harvard University", logo: "assets/sources/harvard.png", width: 442, height: 124, href: "https://cs50.harvard.edu/python/" },
@@ -341,6 +364,7 @@ const CONFIG = {
             ["Pace", "10 weeks · 3 to 9 hours a week"],
             ["Price", "Free"],
             ["You get", "Certificate + internship"],
+            ["Priority track", "Optional · ₹1,499"],
           ],
           video: { id: "nLRL_NcnK-4", title: "Harvard CS50's Introduction to Programming with Python, full course" },
           // Each week plays its own part of the full-course video (start and end in seconds).
@@ -537,6 +561,7 @@ const CONFIG = {
       approved: "Yours. Download it any time.",
       rejected: "We could not match this payment. Write to {email} with your UPI reference and we will sort it out.",
       download: "Download",
+      toCourse: "Go to the course",
       checking: "Checking payment",
       downloading: "Preparing your download…",
       none: "Nothing bought yet.",
@@ -556,7 +581,7 @@ const CONFIG = {
       utrUsed: "That UPI reference has already been used. Check the number, or write to {email}.",
       submit: "I have paid",
       doneTitle: "Thank you.",
-      done: "We have your payment details. Access will be given soon: as soon as we have checked the payment, {product} appears here in your account, ready to download.",
+      done: "We have your payment details. Access will be given soon: as soon as we have checked the payment, {product} shows as active here in your account.",
       close: "Close",
       cancel: "Cancel",
       offSale: "This product is not on sale right now.",
@@ -1296,6 +1321,7 @@ const CONFIG = {
                 h("p", { class: "learn__msg", "data-learn-msg": "", "aria-live": "polite", text: tpl(C.institute.learn.offline) }),
                 h("div", { class: "learn__cert", "data-learn-cert": "" }),
               ]),
+              c.addon ? addonCard(c.addon) : null,
             ]),
             h("p", { class: "course__credit", text: tpl(c.credit) }),
           ]);
@@ -2104,6 +2130,33 @@ const CONFIG = {
     });
   }
 
+  // The optional paid add-on on a course. A struck-out price only shows for a real launch
+  // offer: regularPrice above price and an offerEnds date that has not passed yet.
+  function addonCard(a) {
+    const inr = (n) => Number(n).toLocaleString("en-IN");
+    const ends = a.offerEnds ? new Date(`${a.offerEnds}T23:59:59`) : null;
+    const offer = a.regularPrice > a.price && ends && !isNaN(ends) && ends > new Date();
+    return h("div", { class: "addon", "data-addon": a.id }, [
+      h("div", { class: "addon__head" }, [
+        h("p", { class: "eyebrow addon__label", text: tpl(a.label) }),
+        h("h4", { class: "addon__name", text: tpl(a.name) }),
+        h("p", { class: "addon__blurb", text: tpl(a.blurb) }),
+      ]),
+      h("ul", { class: "addon__perks" }, a.perks.map((t) => h("li", { text: tpl(t) }))),
+      h("div", { class: "addon__buy" }, [
+        h("p", { class: "addon__price" }, [
+          offer ? h("s", { class: "addon__was", text: `₹${inr(a.regularPrice)}` }) : null,
+          h("span", { class: "addon__now", text: `₹${inr(a.price)}` }),
+          offer ? h("span", { class: "addon__offer", text: tpl(a.offerNote, { date: ends.toLocaleDateString(undefined, { day: "numeric", month: "long", year: "numeric" }) }) }) : null,
+        ]),
+        h("div", { class: "addon__action", "data-addon-action": "" }, [
+          h("a", { class: "button", href: `account.html?buy=${encodeURIComponent(a.id)}` }, [h("span", { text: tpl(a.cta) }), arrow()]),
+        ]),
+      ]),
+      h("p", { class: "addon__note", text: tpl(a.note) }),
+    ]);
+  }
+
   /* ---------- institute: progress, quizzes and certificates ---------- */
   // Everything that decides a pass is checked by the database (supabase/schema.sql §9);
   // this only shows the state and calls those functions.
@@ -2371,6 +2424,14 @@ const CONFIG = {
         (lessons.data || []).forEach((r) => (minSec[r.week] = r.min_seconds));
         (progress.data || []).forEach((r) => (prog[r.week] = r));
         certId = (cert.data && cert.data.id) || null;
+        if (c.addon) {
+          const { data: ord } = await sb.from("orders").select("status").eq("user_id", user.id).eq("product", c.addon.id).order("created_at", { ascending: false });
+          const st = ord && ord[0] && ord[0].status;
+          const act = el.querySelector("[data-addon-action]");
+          if (act && (st === "approved" || st === "pending")) {
+            act.replaceChildren(h("p", { class: "addon__state", "data-state": st, text: tpl(st === "approved" ? c.addon.active : c.addon.pending) }));
+          }
+        }
         if (lessons.error || progress.error) msg.textContent = tpl(L.error);
         render();
       }
@@ -2448,7 +2509,12 @@ const CONFIG = {
     const products = C.products.items.map((p) => p.name);
     const wanted = trackOf(params.get("apply")) ? params.get("apply") : "";
     // Products that can be bought, and the one in ?buy= (if any).
-    const shopItems = C.products.items.filter((p) => p.buy);
+    const shopItems = [
+      ...C.products.items.filter((p) => p.buy),
+      ...C.institute.courses.items
+        .filter((c) => c.addon)
+        .map((c) => ({ name: c.addon.name, description: c.addon.blurb, buy: { id: c.addon.id, price: c.addon.price }, service: c.addon })),
+    ];
     let buying = shopItems.find((p) => p.buy.id === params.get("buy")) || null;
     const emailOk = (v) => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim());
     const phoneOk = (v) => /^\+?[0-9\s\-()]{7,20}$/.test(v) && v.replace(/\D/g, "").length >= 7;
@@ -2678,6 +2744,7 @@ const CONFIG = {
             return b;
           };
           if (!o) return row(name, tpl(p.description), buyBtn());
+          if (o.status === "approved" && p.service) return row(name, tpl(p.service.active), h("a", { class: "cta", href: "institute.html#courses" }, [h("span", { class: "cta__text", text: S.toCourse }), arrow()]));
           if (o.status === "approved") {
             const b = h("button", { class: "button", type: "button" }, [h("span", { text: S.download }), arrow()]);
             b.addEventListener("click", () => download(p, b));

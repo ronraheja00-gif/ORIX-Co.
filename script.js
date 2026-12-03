@@ -1400,6 +1400,7 @@ const CONFIG = {
                 : null,
               h("p", { class: "eyebrow eyebrow--rule fcourse__weeks", text: tpl(F.weeks) }),
               list,
+              foldButton([...list.children].slice(3)),
               h("div", { class: "fcourse__more" }, [
                 h("p", { text: tpl(F.more) }),
                 h("a", { class: "cta", href: `institute.html#course-${c.id}` }, [h("span", { class: "cta__text", text: tpl(F.moreCta) }), arrow()]),

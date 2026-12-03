@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 140" role="img" aria-label="Adore Institute, Programming with Python course badge">
+  <path d="M60 4 112 18V66C112 100 90 124 60 136 30 124 8 100 8 66V18Z" fill="#0F1E2D"/>
+  <path d="M60 11 105 23V66C105 96 86 117 60 128 34 117 15 96 15 66V23Z" fill="none" stroke="#C9A96E" stroke-width="2"/>
+  <path d="M15 52H105" stroke="#C9A96E" stroke-width="1.2" opacity=".55"/>
+  <text x="60" y="42" text-anchor="middle" font-family="Times New Roman, Tinos, serif" font-size="13" letter-spacing="3" fill="#C9A96E">ADORE</text>
+  <g fill="none" stroke="#FFFFFF" stroke-width="5" stroke-linecap="square">
+    <path d="M40 64 54 74 40 84"/>
+    <path d="M60 86H80"/>
+  </g>
+  <text x="60" y="107" text-anchor="middle" font-family="Times New Roman, Tinos, serif" font-size="10" letter-spacing="3" fill="#C9A96E">PYTHON</text>
+</svg>

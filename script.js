@@ -286,6 +286,21 @@ const CONFIG = {
   },
 
   institute: {
+    // Scrolling "Courses from" bar under the institute hero.
+    // Names are plain text on purpose. University and company logos
+    // (Harvard's shield, Stanford's, Anthropic's) are trademarks: only add a
+    // `logo` here with written permission from the owner. Keep `note: "Soon"`
+    // on any source with no live course yet, and remove sources you drop.
+    sources: {
+      label: "Courses from",
+      layers: 1,
+      items: [
+        { name: "Harvard University", note: "CS50P" },
+        { name: "Stanford University", note: "Soon" },
+        { name: "Anthropic", note: "Soon" },
+      ],
+      speed: 40,
+    },
     hero: {
       // The hero shows the institute logo; INSTITUTE_NAME is used as its alt text.
       logo: "assets/institute/adore-logo-1600.webp",
@@ -295,6 +310,49 @@ const CONFIG = {
       label: "The Institute",
       statement: "Learn the craft from people who *practise* it.",
       body: "Small cohorts. Real projects. Mentors who have shipped.",
+    },
+    // Courses open now. The first one is built on Harvard's free CS50P lectures, which are
+    // licensed CC BY-NC-SA 4.0: keep the credit line, and do not charge for this material.
+    courses: {
+      label: "Now open",
+      title: "Your first course starts *here.*",
+      items: [
+        {
+          id: "python",
+          num: "Course 01",
+          // Our own course badge. Do not use Harvard's shield or logos: they are Harvard trademarks.
+          badge: "assets/institute/python-course-badge.svg",
+          title: "Programming with Python",
+          based: "Built on Harvard's CS50P",
+          lede: "Learn to read and write real Python, from your first line of code to tests, files, regular expressions and classes. Ten lectures by David J. Malan, with a problem set after each one.",
+          price: "Free",
+          facts: [
+            ["Level", "Complete beginner"],
+            ["Length", "About 16 hours of lectures"],
+            ["Pace", "10 weeks · 3 to 9 hours a week"],
+            ["Price", "Free"],
+          ],
+          video: { id: "nLRL_NcnK-4", title: "Harvard CS50's Introduction to Programming with Python, full course" },
+          weeks: [
+            "Functions, Variables",
+            "Conditionals",
+            "Loops",
+            "Exceptions",
+            "Libraries",
+            "Unit Tests",
+            "File I/O",
+            "Regular Expressions",
+            "Object-Oriented Programming",
+            "Et Cetera",
+          ],
+          start: "Start watching",
+          materials: { label: "Slides, notes and problem sets", href: "https://cs50.harvard.edu/python/" },
+          credit:
+            "Lectures and materials: CS50's Introduction to Programming with Python by David J. Malan, Harvard University, licensed under CC BY-NC-SA 4.0. Adore Institute of Technology is not affiliated with or endorsed by Harvard University or CS50.",
+          weeksLabel: "Ten weeks",
+          play: "Play the first lecture",
+        },
+      ],
     },
     programs: {
       label: "Programs",
@@ -1023,6 +1081,77 @@ const CONFIG = {
       el.querySelectorAll(".more").forEach((n) => n.setAttribute("data-wm", "mark"));
     },
 
+    // Institute: featured courses with a click-to-play video (YouTube loads only when asked).
+    courses(el) {
+      const K = C.institute.courses;
+      el.replaceChildren(
+        ...K.items.map((c, idx) => {
+          const thumb = `https://i.ytimg.com/vi/${c.video.id}/hqdefault.jpg`;
+          const player = h("div", { class: "course__player" }, [
+            thumbImg(thumb),
+            h("span", { class: "course__shade", "aria-hidden": "true" }),
+            h("button", { class: "course__play", type: "button", "aria-label": `${tpl(c.play)}: ${tpl(c.title)}` }, [
+              h("span", { class: "course__play-dot", "aria-hidden": "true" }),
+              h("span", { class: "course__play-text", text: tpl(c.start) }),
+            ]),
+            h("span", { class: "course__badge", text: "≈ 16h" }),
+          ]);
+          const load = () => {
+            const frame = h("iframe", {
+              class: "course__frame",
+              src: `https://www.youtube-nocookie.com/embed/${encodeURIComponent(c.video.id)}?autoplay=1&rel=0&modestbranding=1`,
+              title: tpl(c.video.title),
+              allow: "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture",
+              allowfullscreen: "",
+              referrerpolicy: "strict-origin-when-cross-origin",
+            });
+            player.replaceChildren(frame);
+            player.classList.add("is-playing");
+          };
+          player.querySelector(".course__play").addEventListener("click", load);
+
+          return h("article", { class: "course", id: `course-${c.id}`, "aria-labelledby": `course-${c.id}-title` }, [
+            h("div", { class: "course__media", "data-reveal": "" }, [player, mascot("mascot-hi--peek course__mascot", "let's code")]),
+            h("div", { class: "course__body" }, [
+              c.badge ? h("img", { class: "course__badge-img", src: c.badge, alt: "", width: 120, height: 140, "data-reveal": "" }) : null,
+              h("p", { class: "eyebrow eyebrow--rule", "data-reveal": "" }, [
+                h("span", { class: "label-num", "aria-hidden": "true", text: pad(idx + 1) }),
+                h("span", { text: tpl(c.num) }),
+                h("span", { class: "pill course__price", text: tpl(c.price) }),
+              ]),
+              h("h3", { class: "course__title", id: `course-${c.id}-title`, "data-reveal": "", style: "--d:80ms", text: tpl(c.title) }),
+              h("p", { class: "course__based", "data-reveal": "", style: "--d:140ms", text: tpl(c.based) }),
+              h("p", { class: "lede course__lede", "data-reveal": "", style: "--d:200ms", text: tpl(c.lede) }),
+              h(
+                "dl",
+                { class: "course__facts", "data-reveal": "", style: "--d:260ms" },
+                c.facts.flatMap(([k, v]) => [h("div", null, [h("dt", { class: "eyebrow", text: tpl(k) }), h("dd", { text: tpl(v) })])])
+              ),
+              h("div", { class: "course__ctas", "data-reveal": "", style: "--d:320ms" }, [
+                (() => {
+                  const b = h("button", { class: "button", type: "button" }, [h("span", { text: tpl(c.start) }), arrow()]);
+                  b.addEventListener("click", () => {
+                    if (!player.classList.contains("is-playing")) load();
+                    player.scrollIntoView({ behavior: reduceMotion.matches ? "auto" : "smooth", block: "center" });
+                  });
+                  return b;
+                })(),
+                h("a", { class: "cta", href: c.materials.href, ...ext(c.materials.href) }, [h("span", { class: "cta__text", text: tpl(c.materials.label) }), arrow()]),
+              ]),
+            ]),
+            h("div", { class: "course__weeks" }, [
+              h("p", { class: "eyebrow eyebrow--rule", "data-reveal": "", text: tpl(c.weeksLabel) }),
+              h(
+                "ol",
+                { class: "weeks", "data-reveal": "" },
+                c.weeks.map((w, i) => h("li", { class: "week", style: `--i:${i}` }, [h("span", { class: "week__num", text: `${pad(i)}` }), h("span", { class: "week__name", text: tpl(w) })]))
+              ),
+            ]),
+            h("p", { class: "course__credit", text: tpl(c.credit) }),
+          ]);
+        })
+      );
+    },
     // Two crossing bands of words, with a mascot running along the red one.
     ticker(el) {
       const words = (C.ticker || []).map((w) => tpl(w));
@@ -1295,11 +1424,22 @@ const CONFIG = {
     );
   }
 
+  // Video thumbnail that hides itself if it fails to load (no broken-image icon).
+  function thumbImg(src) {
+    const img = h("img", { class: "course__thumb", src, alt: "", loading: "lazy", decoding: "async", width: 480, height: 360 });
+    img.addEventListener("error", () => { img.hidden = true; }, { once: true });
+    return img;
+  }
+
   /* ---------- partners marquee (one or more rows) ---------- */
   function initMarquee() {
-    const host = doc.querySelector("[data-marquees]");
-    if (!host) return;
-    const P = C.home.partners;
+    doc.querySelectorAll("[data-marquees]").forEach((host) => {
+      const path = host.getAttribute("data-marquees") || "home.partners";
+      const P = path.split(".").reduce((o, k) => (o ? o[k] : undefined), C);
+      if (P && Array.isArray(P.items)) buildMarquee(host, P);
+    });
+  }
+  function buildMarquee(host, P) {
     const all = P.items.map((it) => (typeof it === "string" ? { name: tpl(it) } : { ...it, name: tpl(it.name) }));
     if (!all.length) {
       host.closest("section").hidden = true;
@@ -1317,7 +1457,7 @@ const CONFIG = {
           const quiet = hidden || r > 0;
           const content = it.logo
             ? h("img", { class: "marquee__logo", src: it.logo, alt: quiet ? "" : it.name, width: it.width || 300, height: it.height || 100, decoding: "async" })
-            : h("span", { class: "marquee__name", text: it.name });
+            : h("span", { class: "marquee__name" }, [it.name, it.note ? h("span", { class: "marquee__note", text: it.note }) : null]);
           const li = h("li", { class: "marquee__item" + (it.logo ? " marquee__item--logo" : "") }, [content]);
           // Only the first copy is exposed to assistive tech.
           if (r > 0 && !hidden) li.setAttribute("aria-hidden", "true");

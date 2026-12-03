@@ -41,7 +41,8 @@
   --max: 1520px;
   --gutter: clamp(20px, 5.5vw, 96px);
   --col-gap: clamp(16px, 2vw, 32px);
-  --section: clamp(72px, 9vw, 140px);
+  /* scales with width and height, so short laptop screens get tighter gaps */
+  --section: clamp(72px, min(7.5vw, 12vh), 128px);
   --header-h: 88px;
 
   --ease: cubic-bezier(0.16, 1, 0.3, 1);
@@ -3996,3 +3997,37 @@ body[data-page] .quiz .quiz__actions .button:hover, body[data-page] .quiz .quiz_
 /* the "Open UPI app" ghost button stays light on the course page */
 :is(body[data-page="institute"], body[data-page="course"]) .button--ghost { background: transparent; color: var(--band); }
 :is(body[data-page="institute"], body[data-page="course"]) .button--ghost:focus-visible { background: var(--band); color: var(--white); }
+
+/* ---------- laptop spacing ---------- */
+.hero:not(.hero--home) { padding-bottom: clamp(64px, 12vh, 140px); }
+.hero--inst { padding-top: calc(var(--header-h) + clamp(24px, 6vh, 72px)); }
+@media (min-width: 900px) and (max-height: 900px) {
+  .hero--page { min-height: 76vh; min-height: 76svh; }
+}
+.course-page { padding-top: calc(var(--header-h, 80px) + clamp(28px, 5vh, 64px)); }
+.free { padding-top: calc(var(--header-h) + clamp(28px, 5vh, 64px)); }
+
+/* course page: the poster's column gets "at a glance" under it */
+.course__glance {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin-top: clamp(28px, 3vw, 40px);
+  border-top: 1px solid var(--hair);
+}
+.course__glance-item { padding: 20px 20px 20px 0; border-bottom: 1px solid var(--hair); }
+.course__glance-item:nth-child(even) { padding-left: 24px; border-left: 1px solid var(--hair); }
+.course__glance dt { font-size: clamp(22px, 1.9vw, 28px); letter-spacing: -0.01em; line-height: 1.1; }
+.course__glance dd { margin-top: 6px; font-size: 14px; line-height: 1.45; color: var(--ink-mute); }
+@media (max-width: 1024px) {
+  .course__glance { margin-top: 24px; }
+}
+@media (max-width: 640px) {
+  .course__glance-item { padding: 14px 12px 14px 0; }
+  .course__glance-item:nth-child(even) { padding-left: 14px; }
+  .course__glance dt { font-size: 20px; }
+  .course__glance dd { font-size: 13px; }
+}
+/* section headings sit closer to what they introduce */
+.section-head { margin-bottom: clamp(40px, min(5vw, 8vh), 72px); }
+.courses .course--card { align-items: start; }
+.course--page .course__weeks { margin-top: 0; }

@@ -77,6 +77,13 @@ const CONFIG = {
   coursePage: {
     back: "← All courses",
     syllabus: "What you'll learn",
+    // "at a glance" under the course poster; {weeks} is the number of weeks
+    facts: [
+      ["{weeks} weeks", "One lecture a week, at your pace"],
+      ["≈ 16 hours", "Of video lectures"],
+      ["{weeks} quizzes", "Five questions after every week"],
+      ["Certificate", "From Adore Institute of Technology"],
+    ],
     share: "Share this course",
     copied: "Link copied",
     paid: "We have your payment details. As soon as we've checked the payment, this page unlocks your ten weeks, the quizzes and your certificate. Come back here any time.",
@@ -2274,10 +2281,15 @@ const CONFIG = {
       player.querySelector(".course__play").addEventListener("click", () => player.dispatchEvent(new CustomEvent("learn:play", { detail: 0 })));
       player.addEventListener("learn:load", (e) => load(e.detail));
     }
+    const glance = page && P.facts
+      ? h("dl", { class: "course__glance" }, P.facts.map(([n, t]) =>
+          h("div", { class: "course__glance-item" }, [h("dt", { text: tpl(n, { weeks: c.weeks.length }) }), h("dd", { text: tpl(t, { weeks: c.weeks.length }) })])))
+      : null;
     const media = h("div", { class: "course__media", "data-reveal": "" }, [
       page ? player : h("a", { class: "course__poster-link", href: c.page, "aria-label": tpl(c.title) }, [player]),
       nowPlaying,
       peeker(),
+      glance,
     ]);
     const share = page
       ? (() => {

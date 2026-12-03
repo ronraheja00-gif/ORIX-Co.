@@ -171,6 +171,9 @@ const CONFIG = {
     moreTitle: "Two more, built to the same *standard*.",
     downloadFor: "Download for",
     getShort: "Get it",
+    soonTitle: "Coming soon",
+    soonBody: "{product} is not on sale yet. Send us a quick email and we will tell you the day it is.",
+    notifyLabel: "Notify me",
     soonLabel: "Planned",
     sourceLabel: "View on GitHub",
     viewLabel: "View",
@@ -186,7 +189,7 @@ const CONFIG = {
       { id: "mac", label: "macOS", note: "Apple silicon & Intel", file: "{product}.dmg" },
     ],
     // visual: "chevron" | "layers" | "stem" | "netherite" | "phantom", or `image: { src, srcSmall, alt, width, height }`
-    // status: "Open Source" | "Commercial" | "Both"
+    // status: shown as a pill, e.g. "Open Source", "Commercial", "Coming soon"
     items: [
       {
         name: "Elements",
@@ -245,28 +248,23 @@ const CONFIG = {
         blurb: "A security scanner that never leaves your machine.", // short line for the home page list
         description: "A security scanner that runs on your own machine. It reads your project, flags vulnerabilities and writes a fixed copy of every file, using a local AI model, so your code never leaves your computer.",
         tags: ["Security", "Local AI", "Command line"],
-        status: "Commercial",
+        status: "Coming soon",
         href: "",
         visual: "netherite",
         // Product photo of the Netherite mascot. Drop the file in and it replaces the drawn logo.
         photo: { src: "assets/products/netherite-photo.jpg", alt: "The Netherite mascot, a small purple block figure, on a desk" },
-        // Files served from this site. Both run on Windows, macOS and Linux.
-        get: [
-          { label: "netherite.py", note: "Interactive CLI", href: "downloads/netherite/netherite.py", download: true },
-          { label: "security_scanner.py", note: "One-shot scan", href: "downloads/netherite/security_scanner.py", download: true },
-        ],
-        needs: "Needs Python 3, Ollama running locally, and pip install requests.",
+        // Not on sale yet: the card shows "Coming soon" and a notify-me link instead of downloads.
+        soon: true,
       },
       {
         name: "Phantom",
         blurb: "Hides personal data from AI browser agents.", // short line for the home page list
         description: "An on-device privacy filter for AI browser agents. It finds and hides personal data, passwords and faces on the page before anything is sent to a cloud model.",
         tags: ["Privacy", "Browser extension", "On-device AI"],
-        status: "Both",
+        status: "Coming soon",
         href: "", // the "Get it" link below already points at GitHub
         visual: "phantom",
-        get: [{ label: "Source on GitHub", href: "https://github.com/saraswani/projectphantom" }],
-        needs: "A browser extension for Chrome and other Chromium browsers.",
+        soon: true,
       },
     ],
   },
@@ -871,7 +869,13 @@ const CONFIG = {
           items.map((p, j) => {
             const id = slug(p);
             const name = tpl(p.name);
-            const dl = (p.get || []).length
+            const dl = p.soon
+              ? h("div", { class: "pcard__dl pcard__soon" }, [
+                  h("span", { class: "eyebrow", text: P.soonTitle }),
+                  h("p", { class: "pcard__needs", text: tpl(P.soonBody, { product: name }) }),
+                  h("a", { class: "button pcard__notify", href: `mailto:${C.EMAIL}?subject=${encodeURIComponent(`Notify me: ${name}`)}` }, [h("span", { text: P.notifyLabel }), arrow()]),
+                ])
+              : (p.get || []).length
               ? h("div", { class: "pcard__dl" }, [
                   h("span", { class: "eyebrow", text: P.getShort }),
                   h(

@@ -77,9 +77,7 @@ This is the short form on the Institute page, separate from accounts. The form v
 ## Product downloads
 
 - **Elements** links to its GitHub repository (`kunall-17/elements`) and runs from source with Python 3.11+.
-- **Phantom** links to its GitHub repository (`saraswani/projectphantom`).
-- **Netherite** is served from this site: `downloads/netherite/netherite.py` (interactive CLI) and
-  `downloads/netherite/security_scanner.py` (one-shot scan). Replace those files to ship a new version.
+- **Netherite** and **Phantom** are marked `soon: true`, so their cards show "Coming soon" and a notify-me email link.
 
 Links, file names and notes live under `products.items` in `script.js` (`downloads`, `platforms`, `get`, `needs`).
 

@@ -3005,3 +3005,6 @@ a.button { text-decoration: none; }
   pointer-events: none;
 }
 .visual--photo + .pcard__ghost { -webkit-text-stroke-color: rgba(255, 255, 255, 0.5); z-index: 1; }
+.pcard__soon .pcard__needs { margin-top: 10px; }
+.pcard__notify { margin-top: 20px; justify-content: space-between; min-width: 220px; }
+.pcard__notify:hover, .pcard__notify:focus-visible { background: var(--red); border-color: var(--red); color: var(--white); }

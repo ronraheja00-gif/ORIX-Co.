@@ -75,7 +75,7 @@ const logoUses = (js.match(/assets\/sources\/harvard\.png/g) || []).length;
 rule("Harvard logo used in at most 2 config places (bar + course source)", logoUses <= 2, `${logoUses} uses`);
 const htmlLogo = visibleHtml.filter(([, t]) => /assets\/sources\//.test(t)).map(([f]) => f);
 rule("No third-party logos hard-coded in HTML pages", !htmlLogo.length, htmlLogo.join(", "));
-rule("No Harvard/CS50 marks in our own badge or certificate", !/harvard|veritas|cs50/i.test(read("assets/institute/python-course-badge.svg")) && !/assets\/sources\//.test(read("certificate.html")), "badge or certificate uses Harvard/CS50 marks");
+rule("No Harvard/CS50 marks on our certificate", !/assets\/sources\//.test(read("certificate.html")), "certificate uses Harvard/CS50 marks");
 const note = (js.match(/\bnote:\s*"(Names and logos[^"]*)"/) || [])[1] || "";
 rule("Logo bar small print present", /not affiliated/i.test(note) && /belong to their owners/i.test(note), "sources.note must stay");
 

@@ -386,8 +386,6 @@ const CONFIG = {
           // Its own shareable page. A new course needs its own copy of python-course.html.
           page: "python-course.html",
           num: "Course 01",
-          // Our own course badge. Do not use Harvard's shield or logos: they are Harvard trademarks.
-          badge: "assets/institute/python-course-badge.svg",
           title: "Programming with Python",
           based: "Built on Harvard's CS50P",
           // One credit for where the lectures come from. Keep it to this single mark:
@@ -2350,7 +2348,6 @@ const CONFIG = {
         media,
         h("div", { class: "course__body" }, [
           page ? h("a", { class: "course__back eyebrow", href: "institute.html#courses", text: tpl(P.back) }) : null,
-          c.badge && !page ? h("img", { class: "course__badge-img", src: c.badge, alt: "", width: 120, height: 140, "data-reveal": "" }) : null,
           h("p", { class: "eyebrow eyebrow--rule", "data-reveal": "", text: tpl(c.num) }),
           h(page ? "h1" : "h3", { class: "course__title", id: `course-${c.id}-title`, "data-reveal": "", style: "--d:80ms", text: tpl(c.title) }),
           c.source

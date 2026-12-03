@@ -4,3 +4,10 @@
 /README.md      /404.html   404
 /vercel.json    /404.html   404
 /tools/*        /404.html   404
+
+# Old name of the Resources page.
+/free-courses.html  /resources.html  301
+/free-courses       /resources.html   301
+
+# Short link to share: yoursite.com/python opens the Python course page.
+/python  /python-course.html  200

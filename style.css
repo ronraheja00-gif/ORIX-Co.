@@ -1615,15 +1615,15 @@ svg { display: block; }
 }
 
 /* ---------- Institute page: navy & gold from its crest ---------- */
-body[data-page="institute"] main {
+:is(body[data-page="institute"], body[data-page="course"]) main {
   --red: #9C7E54;        /* crest gold */
   --band: #0F1E2D;       /* crest navy */
 }
 .section--dark { background: var(--band, var(--ink)); }
-body[data-page="institute"] .button { background: var(--band); border-color: var(--band); }
-body[data-page="institute"] .button:hover,
-body[data-page="institute"] .button:focus-visible { background: transparent; color: var(--band); }
-body[data-page="institute"] .button:hover .arrow { color: var(--red); }
+:is(body[data-page="institute"], body[data-page="course"]) .button { background: var(--band); border-color: var(--band); }
+:is(body[data-page="institute"], body[data-page="course"]) .button:hover,
+:is(body[data-page="institute"], body[data-page="course"]) .button:focus-visible { background: transparent; color: var(--band); }
+:is(body[data-page="institute"], body[data-page="course"]) .button:hover .arrow { color: var(--red); }
 
 /* ---------- Mascot: blinks and waves hi ---------- */
 .mascot-hi {
@@ -3589,7 +3589,7 @@ body[data-page] .quiz .quiz__actions .button:hover, body[data-page] .quiz .quiz_
 .course__source:focus-visible { outline: 2px solid var(--red); outline-offset: 4px; }
 
 /* ---------- institute: navy for buttons outside <main> too (footer) ---------- */
-body[data-page="institute"] { --band: #0F1E2D; }
+:is(body[data-page="institute"], body[data-page="course"]) { --band: #0F1E2D; }
 
 /* ---------- phone polish ---------- */
 @media (max-width: 640px) {
@@ -3816,3 +3816,83 @@ body[data-page="institute"] { --band: #0F1E2D; }
 .band--sources + .section { padding-bottom: clamp(40px, 5vw, 72px); }
 @media (max-width: 640px) { .courses .section-head { margin-bottom: 64px; } }
 @media (max-width: 640px) { .fcourse .fold-btn { margin-top: 10px; } }
+
+/* ---------- Peeker: a mascot that peeps out from behind a card, blinks, and ducks back ---------- */
+.peeker {
+  position: absolute;
+  left: clamp(20px, 3vw, 36px);
+  bottom: 100%;
+  width: var(--m, 60px);
+  height: calc(var(--m, 60px) * 0.86);
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 1;
+}
+.peeker .mascot-hi { width: 100%; transform: translateY(80%); animation: peek-out 9s cubic-bezier(0.45, 0, 0.2, 1) infinite; animation-delay: var(--peek-delay, 1.2s); }
+.peeker .mascot-hi svg { animation: peek-look 9s ease-in-out infinite; animation-delay: var(--peek-delay, 1.2s); transform-origin: 50% 90%; }
+.peeker .mascot-hi__arm { display: none; }
+.peeker .mascot-hi__lids rect { animation: peek-blink 9s infinite; animation-delay: var(--peek-delay, 1.2s); }
+@keyframes peek-out {
+  0%, 10% { transform: translateY(80%); }
+  17%, 23% { transform: translateY(44%); }   /* horns first, a careful look */
+  29%, 66% { transform: translateY(3%); }    /* eyes out */
+  70% { transform: translateY(-2%); }        /* a little hop */
+  74% { transform: translateY(3%); }
+  82%, 100% { transform: translateY(80%); }  /* and back in */
+}
+@keyframes peek-look {
+  0%, 32% { transform: none; }
+  38%, 46% { transform: rotate(-7deg); }
+  52%, 60% { transform: rotate(6deg); }
+  65%, 100% { transform: none; }
+}
+@keyframes peek-blink {
+  0%, 33% { transform: scaleY(0); }
+  34.5% { transform: scaleY(1); }
+  36%, 48% { transform: scaleY(0); }
+  49% { transform: scaleY(1); }
+  50% { transform: scaleY(0); }
+  51% { transform: scaleY(1); }
+  52.5%, 100% { transform: scaleY(0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .peeker .mascot-hi, .peeker .mascot-hi svg, .peeker .mascot-hi__lids rect { animation: none; }
+  .peeker .mascot-hi { transform: translateY(3%); }
+}
+.peeker--right { left: auto; right: clamp(20px, 3vw, 36px); }
+.peeker--sm { --m: 44px; }
+
+/* ---------- Course page (python-course.html) ---------- */
+.course-page { padding-top: calc(var(--header-h, 80px) + clamp(40px, 5vw, 80px)); }
+.course__back { display: inline-block; margin-bottom: 22px; color: var(--ink-mute); text-decoration: none; }
+.course__back:hover { color: var(--ink); }
+.course--page .course__title { font-size: clamp(40px, 4.6vw, 68px); }
+.course--page .course__lede { margin-top: 18px; max-width: 34em; font-size: clamp(16px, 1.2vw, 18px); line-height: 1.6; color: var(--ink-soft); }
+.course__media { margin-top: calc(var(--m, 60px) * 0.6); }
+.course--page .course__media { position: sticky; top: calc(var(--header-h, 80px) + 64px); align-self: start; }
+.course__poster-link { display: block; border-radius: 14px; }
+.course__poster-link:focus-visible { outline: 2px solid var(--red); outline-offset: 4px; }
+.course__poster-link .course__player { transition: transform 0.6s var(--ease), box-shadow 0.6s var(--ease); }
+.course__poster-link:hover .course__player { transform: translateY(-4px); }
+.course__share { display: inline-flex; align-items: center; gap: 10px; margin-top: 22px; padding: 10px 0; border: 0; background: none; color: var(--ink-soft); font: inherit; font-size: 12px; letter-spacing: 0.2em; text-transform: uppercase; cursor: pointer; }
+.course__share:hover { color: var(--ink); }
+.course__share-icon { width: 18px; height: 18px; stroke: currentColor; fill: none; stroke-width: 2.4; }
+.course:not(.is-owned) .week__state { display: none; }
+.course--page:not(.is-owned) .week { min-height: 0; }
+@media (max-width: 1024px) { .course--page .course__media { position: relative; top: auto; } }
+@media (max-width: 640px) {
+  .course-page { padding-top: calc(var(--header-h, 72px) + 28px); }
+  .course--page .course__title { font-size: clamp(34px, 10vw, 44px); }
+  .course__back { margin-bottom: 14px; }
+}
+.fcourse__media { margin-top: 36px; }
+[data-peek] { position: relative; }
+.pcard .peeker { --m: 56px; }
+.pcard:nth-child(2) .peeker { --peek-delay: 4.2s; }
+.apply__form .peeker, .account__panel .peeker { --m: 48px; --peek-delay: 2.4s; }
+.cert .peeker { --m: 56px; }
+.course .peeker { --m: 72px; } @media (max-width: 640px) { .course .peeker { --m: 56px; } }
+@media (max-width: 640px) {
+  .band--sources .fold-btn { display: flex; margin: 18px auto 0; border-color: var(--hair-strong); }
+  .fcourse--playlist .fold-btn { margin-top: 14px; }
+}

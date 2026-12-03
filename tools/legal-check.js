@@ -26,7 +26,7 @@ const badClaims = [...strings(code), ...visibleHtml.map(([, t]) => t.replace(/<[
 rule("No '100%' or guaranteed-outcome claims", !badClaims.length, badClaims.map((s) => `"${s.trim().slice(0, 80)}"`).join("; "));
 
 // 2. CS50 lectures are never sold (CC BY-NC-SA non-commercial; YouTube terms forbid charging
-//    for embedded videos). They play only on free-courses.html, free and with no account;
+//    for embedded videos). They play only on resources.html, free and with no account;
 //    the paid guided track sells our own service and never gates the video.
 const course = js.slice(js.indexOf("courses: {"), js.indexOf("programs: {"));
 const paid = /\baccess:\s*{/.test(course);
@@ -34,13 +34,23 @@ const fStart = code.indexOf('"free-courses"(el)');
 const fEnd = code.indexOf("\n    },\n", fStart);
 const freeBlock = fStart < 0 ? "" : code.slice(fStart, fEnd);
 const embedRe = /youtube(-nocookie)?\.com\/embed|player\.vimeo\.com/;
-rule("Video embeds live only in the Free courses renderer", !embedRe.test(code.replace(freeBlock, "")), "an embed URL is outside the free-courses renderer");
-rule("Free courses page has no price, sign-in or payment", freeBlock && !/₹|price|backend\(|sb\.|rpc\(|has_course_access/.test(freeBlock) && !/<script[^>]*supabase/i.test(read("free-courses.html")), "free-courses must stay free and account-free");
-rule("Only free-courses.html may frame video (CSP)", pages.every((f) => (f === "free-courses.html" ? /frame-src https:\/\/www\.youtube-nocookie\.com;/.test(read(f)) : /frame-src 'none'/.test(read(f)))), "frame-src must be 'none' everywhere else, and only youtube-nocookie on free-courses.html");
-rule("Free courses page is linked from every page's menu", pages.filter((f) => f !== "free-courses.html" && f !== "404.html").every((f) => /href="free-courses\.html"/.test(read(f))), "add the Free courses link to the nav");
-rule("Watch on the paid course opens the free player", /window\.open\(`free-courses\.html#/.test(code), "Watch must open free-courses.html for everyone");
+rule("Video embeds live only in the Resources renderer", !embedRe.test(code.replace(freeBlock, "")), "an embed URL is outside the free-courses renderer");
+rule("Resources page has no price, sign-in or payment", freeBlock && !/₹|price|backend\(|sb\.|rpc\(|has_course_access/.test(freeBlock) && !/<script[^>]*supabase/i.test(read("resources.html")), "resources.html must stay free and account-free");
+rule("Only resources.html may frame video (CSP)", pages.every((f) => (f === "resources.html" ? /frame-src https:\/\/www\.youtube-nocookie\.com;/.test(read(f)) : /frame-src 'none'/.test(read(f)))), "frame-src must be 'none' everywhere else, and only youtube-nocookie on resources.html");
+rule("Resources page (free lectures) is linked from every page's menu", pages.filter((f) => f !== "resources.html" && f !== "404.html").every((f) => /href="resources\.html"/.test(read(f))), "add the Resources link to the nav");
+rule("Watch on the paid course opens the free player", /window\.open\(`resources\.html#/.test(code), "Watch must open resources.html");
 const accessNote = (course.match(/access:\s*{[\s\S]*?\bnote:\s*"([^"]*)"/) || [])[1] || "";
 rule("Paid track is sold as our service, not the lectures", !paid || (/covers Adore's guided track/i.test(accessNote) && !/(lecture|video|course) access/i.test(accessNote)), "access.note must say the payment covers the guided track");
+// Business rule: "free" lectures are talked about only on resources.html.
+const fc = code.indexOf("freeCourses: {");
+const metaFree = code.indexOf('    free: {\n      title: "Resources');
+const sharedCopy = (code.slice(0, fc) + code.slice(code.indexOf("\n  },\n", fc))).replace(metaFree < 0 ? "" : code.slice(metaFree, code.indexOf("},", metaFree)), "");
+const freeTalk = /\bfree\b[^".]{0,40}\b(course|lecture|video)s?|\b(course|lecture|video)s?\b[^".]{0,40}\bfree\b/i;
+const freeHits = [
+  ...strings(sharedCopy.replace(freeBlock, "")).filter((t) => freeTalk.test(t)),
+  ...visibleHtml.filter(([f, t]) => f !== "resources.html" && freeTalk.test(t.replace(/<[^>]+>/g, " "))).map(([f]) => f),
+];
+rule("'Free' courses are mentioned only on the Resources page", !freeHits.length, freeHits.join("; ").slice(0, 200));
 rule("CS50 credit and licence line present", /CC BY-NC-SA 4\.0/.test(course) && /not affiliated/i.test(course), "credit line must name CC BY-NC-SA 4.0 and say not affiliated");
 rule("Certificate says it is not a Harvard/CS50 credential", /not issued by[^"]*Harvard/i.test(js), "certificate small print missing");
 

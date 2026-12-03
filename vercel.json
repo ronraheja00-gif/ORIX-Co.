@@ -42,5 +42,23 @@
         }
       ]
     }
+  ],
+  "redirects": [
+    {
+      "source": "/free-courses.html",
+      "destination": "/resources.html",
+      "permanent": true
+    },
+    {
+      "source": "/free-courses",
+      "destination": "/resources.html",
+      "permanent": true
+    }
+  ],
+  "rewrites": [
+    {
+      "source": "/python",
+      "destination": "/python-course.html"
+    }
   ]
 }

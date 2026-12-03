@@ -59,8 +59,12 @@ const CONFIG = {
       title: "Account — {name}",
       description: "Create an account or sign in to see your applications and courses at {name}",
     },
+    course: {
+      title: "Programming with Python — {institute}",
+      description: "A ten-week Python course with progress tracking, weekly quizzes, a certificate and internship priority. Lectures from Harvard's CS50P.",
+    },
     free: {
-      title: "Free courses — {name}",
+      title: "Resources — {name}",
       description: "Watch great programming and AI courses free, right on {name}. No account, no fee.",
     },
     notfound: {
@@ -69,10 +73,18 @@ const CONFIG = {
     },
   },
 
-  // free-courses.html: the lectures, playing on this site, free and without an account.
+  // python-course.html: a course's own page (Buy now on the institute card opens it).
+  coursePage: {
+    back: "← All courses",
+    syllabus: "What you'll learn",
+    share: "Share this course",
+    copied: "Link copied",
+  },
+
+  // resources.html: the lectures, playing on this site, free and without an account.
   // Courses come from institute.courses (same weeks and video).
   freeCourses: {
-    label: "Free courses",
+    label: "Resources",
     title: "Watch and learn, *free.*",
     lede: "Great courses from great teachers, playing right here. No account and no fee.",
     by: "Lectures by David J. Malan · Harvard CS50",
@@ -80,7 +92,7 @@ const CONFIG = {
     play: "Play week {week}",
     playing: "Now playing: week {week} · {title}",
     more: "Want progress tracking, weekly quizzes, a certificate and internship priority?",
-    moreCta: "See the guided track",
+    moreCta: "See the course",
     // Extra free courses: a whole YouTube playlist, played on this page. Add more objects
     // to this list. `list` is the playlist id (the part after list= in the link).
     playlistHint: "Use the playlist menu at the top right of the player to pick any video.",
@@ -103,7 +115,7 @@ const CONFIG = {
     home: "Home",
     products: "Products",
     institute: "{institute}",
-    free: "Free courses",
+    free: "Resources",
     account: "Account",
     menu: "Menu",
   },
@@ -332,7 +344,7 @@ const CONFIG = {
       label: "Find courses from",
       layers: 1,
       items: [
-        { name: "Harvard University", note: "CS50P", logo: "assets/sources/harvard.png", width: 442, height: 124, size: 1.15, href: "#course-python" },
+        { name: "Harvard University", note: "CS50P", logo: "assets/sources/harvard.png", width: 442, height: 124, size: 1.15, href: "python-course.html" },
         { name: "Stanford University", note: "Code in Place", logo: "assets/sources/stanford.png", width: 336, height: 160, size: 1.35, href: "https://codeinplace.stanford.edu/" },
         { name: "Anthropic", note: "Claude Academy", logo: "assets/sources/anthropic.png", width: 420, height: 55, size: 0.5, href: "https://www.anthropic.com/learn" },
       ],
@@ -358,6 +370,8 @@ const CONFIG = {
       items: [
         {
           id: "python",
+          // Its own shareable page. A new course needs its own copy of python-course.html.
+          page: "python-course.html",
           num: "Course 01",
           // Our own course badge. Do not use Harvard's shield or logos: they are Harvard trademarks.
           badge: "assets/institute/python-course-badge.svg",
@@ -670,7 +684,7 @@ const CONFIG = {
     about: "High tech, deep tech and real products, and the people who learn to build them.",
     company: "Company",
     institute: "Institute",
-    instLinks: { about: "About the institute", programs: "Programs", apply: "Apply for training" },
+    instLinks: { about: "About the institute", programs: "Python course", apply: "Apply for training" },
     contact: "Contact",
     rights: "All rights reserved.",
   },
@@ -965,6 +979,7 @@ const CONFIG = {
     steps: '<path d="M5 41H15V32H24V23H33V14H43"/><path d="M37 8 43 14 37 20"/>',
     key: '<circle cx="15" cy="24" r="8"/><path d="M23 24H43M36 24V31M41 24V29"/>',
     lock: '<rect x="10" y="21" width="28" height="21" rx="2"/><path d="M16 21V15a8 8 0 0 1 16 0v6M24 29v6"/>',
+    share: '<circle cx="36" cy="11" r="5"/><circle cx="12" cy="24" r="5"/><circle cx="36" cy="37" r="5"/><path d="M16.5 21.5 31.5 13.5M16.5 26.5 31.5 34.5"/>',
     shield: '<path d="M24 5 40 11V23C40 33 33 40 24 43 15 40 8 33 8 23V11Z"/><path d="M17 24 22 29 31 19"/>',
   };
   function icon(name, cls) {
@@ -1186,7 +1201,7 @@ const CONFIG = {
                 ])
               : null;
             return h("article", { class: "pcard", id, "aria-labelledby": `${id}-title`, "data-reveal": "", style: `--d:${j * 140}ms` }, [
-              mascot("mascot-hi--peek pcard__mascot", j % 2 ? "psst" : "hello"),
+              peeker(j % 2 ? "peeker--right" : ""),
               h("div", { class: "pcard__inner", "data-tilt": "" }, [
                 h("div", { class: "pcard__visual" }, [productVisual(p), h("span", { class: "pcard__ghost", "aria-hidden": "true", text: name })]),
                 h("div", { class: "pcard__body" }, [
@@ -1248,92 +1263,18 @@ const CONFIG = {
     },
 
     // Institute: featured courses with a click-to-play video (YouTube loads only when asked).
+    // Institute: one short card per course. Buy now opens the course's own page.
     courses(el) {
-      const K = C.institute.courses;
-      el.replaceChildren(
-        ...K.items.map((c) => {
-          const poster = coursePoster(c);
-          const player = h("div", { class: "course__player", "data-player": "" }, [
-            poster,
-            h("button", { class: "course__play", type: "button", "aria-label": `${tpl(c.play)}: ${tpl(c.title)}` }, [
-              h("span", { class: "course__play-dot", "aria-hidden": "true" }),
-              h("span", { class: "course__play-text", text: tpl(c.start) }),
-            ]),
-            h("span", { class: "course__badge", text: "≈ 16h" }),
-          ]);
-          const nowPlaying = h("p", { class: "course__now eyebrow", "aria-live": "polite" });
-          // Opens that week's lecture in our player, in a new tab, so this page can keep track.
-          const load = (w) => {
-            const wk = c.weeks[w || 0];
-            window.open(`free-courses.html#${encodeURIComponent(c.id)}-w${w || 0}`, "_blank");
-            nowPlaying.textContent = tpl(C.institute.learn.opened, { week: pad(w || 0), title: tpl(wk.title) });
-          };
-          player.querySelector(".course__play").addEventListener("click", () => player.dispatchEvent(new CustomEvent("learn:play", { detail: 0 })));
-          player.addEventListener("learn:load", (e) => load(e.detail));
-
-
-          const article = h("article", { class: "course", id: `course-${c.id}`, "aria-labelledby": `course-${c.id}-title`, "data-course": c.id }, [
-            h("div", { class: "course__media", "data-reveal": "" }, [player, nowPlaying, mascot("mascot-hi--peek course__mascot", "let's code")]),
-            h("div", { class: "course__body" }, [
-              c.badge ? h("img", { class: "course__badge-img", src: c.badge, alt: "", width: 120, height: 140, "data-reveal": "" }) : null,
-              h("p", { class: "eyebrow eyebrow--rule", "data-reveal": "", text: tpl(c.num) }),
-              h("h3", { class: "course__title", id: `course-${c.id}-title`, "data-reveal": "", style: "--d:80ms", text: tpl(c.title) }),
-              c.source
-                ? h("a", { class: "course__source", href: c.source.href, ...ext(c.source.href), "data-reveal": "", style: "--d:140ms" }, [
-                    h("span", { class: "eyebrow", text: tpl(c.source.label) }),
-                    h("img", { src: c.source.logo, alt: c.source.name, width: c.source.width, height: c.source.height, loading: "lazy", decoding: "async" }),
-                  ])
-                : null,
-              c.access ? addonCard(c.access, true) : null,
-            ]),
-            h("div", { class: "course__weeks course__owned" }, [
-              h("p", { class: "eyebrow eyebrow--rule", "data-reveal": "", text: tpl(c.weeksLabel) }),
-              h(
-                "ol",
-                { class: "weeks", "data-reveal": "" },
-                c.weeks.map((wk, i) =>
-                  h("li", { class: "week", style: `--i:${i}`, "data-week": String(i), "data-state": "new" }, [
-                    h("span", { class: "week__num", text: `Week ${pad(i)}` }),
-                    h("span", { class: "week__name", text: tpl(wk.title) }),
-                    h("span", { class: "week__meta" }, [h("span", { class: "week__len", text: fmtLen(wk) }), h("span", { class: "week__state", "data-week-state": "" })]),
-                    h("span", { class: "week__actions" }, [
-                      h("button", { class: "week__btn", type: "button", "data-act": "watch", text: tpl(C.institute.learn.watch) }),
-                      h("button", { class: "week__btn week__btn--go", type: "button", "data-act": "next", hidden: "" }),
-                    ]),
-                  ])
-                )
-              ),
-            ]),
-            h("div", { class: "learn course__owned", "data-learn": "", "data-reveal": "" }, [
-              h("div", { class: "learn__reward" }, [
-                h("p", { class: "learn__reward-text", text: tpl(c.reward) }),
-                h("p", { class: "learn__small", text: tpl(c.rewardSmall) }),
-              ]),
-              h("div", { class: "learn__panel" }, [
-                h("div", { class: "learn__bar", "aria-hidden": "true" }, [h("span", { class: "learn__fill", "data-learn-fill": "" })]),
-                h("p", { class: "learn__count eyebrow", "data-learn-count": "" }),
-                h("p", { class: "learn__msg", "data-learn-msg": "", "aria-live": "polite", text: tpl(C.institute.learn.offline) }),
-                h("div", { class: "learn__cert", "data-learn-cert": "" }),
-              ]),
-            ]),
-            h("p", { class: "course__credit", text: tpl(c.credit) }),
-          ]);
-          // Phone: video, name, Harvard logo, price and Buy; the feature list opens with "View details".
-          const sale = article.querySelector(".addon--sale");
-          if (sale) {
-            const more = foldButton(sale.querySelectorAll(".addon__perks, .addon__note"));
-            if (more) sale.querySelector(".addon__buy").after(more);
-          }
-          // Bought: the ten weeks and the progress panel fold away on phones too.
-          const owned = foldButton(article.querySelectorAll(".course__weeks, .learn"));
-          if (owned) {
-            owned.classList.add("course__owned");
-            article.querySelector(".course__weeks").before(owned);
-          }
-          return article;
-        })
-      );
+      el.replaceChildren(...C.institute.courses.items.map((c) => courseArticle(c, "card")));
     },
+
+    // python-course.html and friends: one course, full page, shareable link.
+    "course-page"(el) {
+      const items = C.institute.courses.items;
+      const c = items.find((x) => x.id === el.dataset.courseId) || items[0];
+      el.replaceChildren(courseArticle(c, "page"));
+    },
+
     "free-courses"(el) {
       const F = C.freeCourses;
       const hash = /^#([a-z0-9-]+)-w(\d+)$/i.exec(location.hash);
@@ -1388,7 +1329,7 @@ const CONFIG = {
             })
           );
           const art = h("article", { class: "fcourse", id: c.id, "aria-labelledby": `${c.id}-free-title` }, [
-            h("div", { class: "fcourse__media" }, [player, now]),
+            h("div", { class: "fcourse__media" }, [player, now, peeker()]),
             h("div", { class: "fcourse__body" }, [
               h("h2", { class: "fcourse__title", id: `${c.id}-free-title`, text: tpl(c.title) }),
               h("p", { class: "fcourse__by", text: tpl(F.by) }),
@@ -1400,14 +1341,16 @@ const CONFIG = {
                 : null,
               h("p", { class: "eyebrow eyebrow--rule fcourse__weeks", text: tpl(F.weeks) }),
               list,
-              foldButton([...list.children].slice(3)),
               h("div", { class: "fcourse__more" }, [
                 h("p", { text: tpl(F.more) }),
-                h("a", { class: "cta", href: `institute.html#course-${c.id}` }, [h("span", { class: "cta__text", text: tpl(F.moreCta) }), arrow()]),
+                h("a", { class: "cta", href: c.page || `institute.html#course-${c.id}` }, [h("span", { class: "cta__text", text: tpl(F.moreCta) }), arrow()]),
               ]),
             ]),
             h("p", { class: "course__credit", text: tpl(c.credit) }),
           ]);
+          // Phone: three weeks and the credit line show; the rest opens with "View details".
+          const fb = foldButton([...list.children].slice(3).concat(art.querySelector(".course__credit")));
+          if (fb) list.after(fb);
           if (hash && hash[1] === c.id) requestAnimationFrame(() => art.scrollIntoView({ block: "start" }));
           return art;
         }),
@@ -1433,8 +1376,8 @@ const CONFIG = {
             history.replaceState(null, "", `#${pl.id}`);
           });
           const yt = `https://www.youtube.com/playlist?list=${encodeURIComponent(pl.list)}`;
-          return h("article", { class: "fcourse fcourse--playlist", id: pl.id, "aria-labelledby": `${pl.id}-free-title` }, [
-            h("div", { class: "fcourse__media" }, [player]),
+          const plArt = h("article", { class: "fcourse fcourse--playlist", id: pl.id, "aria-labelledby": `${pl.id}-free-title` }, [
+            h("div", { class: "fcourse__media" }, [player, peeker("peeker--right")]),
             h("div", { class: "fcourse__body" }, [
               h("h2", { class: "fcourse__title", id: `${pl.id}-free-title`, text: tpl(pl.title) }),
               h("p", { class: "fcourse__by", text: tpl(pl.by) }),
@@ -1443,6 +1386,9 @@ const CONFIG = {
             ]),
             h("p", { class: "course__credit", text: tpl(pl.credit) }),
           ]);
+          const plFold = foldButton(plArt.querySelectorAll(".fcourse__hint, .course__credit"));
+          if (plFold) plArt.querySelector(".fcourse__by").after(plFold);
+          return plArt;
         })
       );
     },
@@ -1770,7 +1716,12 @@ const CONFIG = {
       return ul;
     };
 
-    if (P.note) host.after(h("p", { class: "band__note", text: tpl(P.note) }));
+    if (P.note) {
+      const note = h("p", { class: "band__note", text: tpl(P.note) });
+      host.after(note);
+      const nf = foldButton([note]);
+      if (nf) note.before(nf);
+    }
     const marquees = rows.map((items, i) => {
       const track = h("div", { class: "marquee__track" });
       const m = h("div", { class: "marquee" + (i % 2 ? " marquee--reverse" : "") }, [track]);
@@ -2267,9 +2218,134 @@ const CONFIG = {
     return m >= 60 ? `${Math.floor(m / 60)}h ${pad(m % 60)}m` : `${m}m`;
   };
 
+  // One course, as a short card (institute page) or as its own page.
+  function courseArticle(c, mode) {
+    const page = mode === "page";
+    const P = C.coursePage;
+    const player = h("div", { class: "course__player", "data-player": "" }, [
+      coursePoster(c),
+      page
+        ? h("button", { class: "course__play", type: "button", "aria-label": `${tpl(c.play)}: ${tpl(c.title)}` }, [
+            h("span", { class: "course__play-dot", "aria-hidden": "true" }),
+            h("span", { class: "course__play-text", text: tpl(c.start) }),
+          ])
+        : null,
+      h("span", { class: "course__badge", text: "≈ 16h" }),
+    ]);
+    const nowPlaying = h("p", { class: "course__now eyebrow", "aria-live": "polite" });
+    if (page) {
+      // Opens that week's lecture on the Resources page, in a new tab, so this page keeps track.
+      const load = (w) => {
+        const wk = c.weeks[w || 0];
+        window.open(`resources.html#${encodeURIComponent(c.id)}-w${w || 0}`, "_blank");
+        nowPlaying.textContent = tpl(C.institute.learn.opened, { week: pad(w || 0), title: tpl(wk.title) });
+      };
+      player.querySelector(".course__play").addEventListener("click", () => player.dispatchEvent(new CustomEvent("learn:play", { detail: 0 })));
+      player.addEventListener("learn:load", (e) => load(e.detail));
+    }
+    const media = h("div", { class: "course__media", "data-reveal": "" }, [
+      page ? player : h("a", { class: "course__poster-link", href: c.page, "aria-label": tpl(c.title) }, [player]),
+      nowPlaying,
+      peeker(),
+    ]);
+    const share = page
+      ? (() => {
+          const label = h("span", { text: tpl(P.share) });
+          const b = h("button", { class: "course__share", type: "button" }, [icon("share", "course__share-icon"), label]);
+          b.addEventListener("click", async () => {
+            const url = location.href.split("#")[0];
+            try {
+              if (navigator.share) await navigator.share({ title: tpl(c.title), url });
+              else {
+                await navigator.clipboard.writeText(url);
+                label.textContent = tpl(P.copied);
+                setTimeout(() => (label.textContent = tpl(P.share)), 2200);
+              }
+            } catch (_) {}
+          });
+          return b;
+        })()
+      : null;
+    const weeks = page
+      ? h("div", { class: "course__weeks" }, [
+          h("p", { class: "eyebrow eyebrow--rule", "data-reveal": "", text: tpl(P.syllabus) }),
+          h(
+            "ol",
+            { class: "weeks", "data-reveal": "" },
+            c.weeks.map((wk, i) =>
+              h("li", { class: "week", style: `--i:${i}`, "data-week": String(i), "data-state": "new" }, [
+                h("span", { class: "week__num", text: `Week ${pad(i)}` }),
+                h("span", { class: "week__name", text: tpl(wk.title) }),
+                h("span", { class: "week__meta" }, [h("span", { class: "week__len", text: fmtLen(wk) }), h("span", { class: "week__state", "data-week-state": "" })]),
+                h("span", { class: "week__actions course__owned" }, [
+                  h("button", { class: "week__btn", type: "button", "data-act": "watch", text: tpl(C.institute.learn.watch) }),
+                  h("button", { class: "week__btn week__btn--go", type: "button", "data-act": "next", hidden: "" }),
+                ]),
+              ])
+            )
+          ),
+        ])
+      : null;
+    const learn = page
+      ? h("div", { class: "learn course__owned", "data-learn": "", "data-reveal": "" }, [
+          h("div", { class: "learn__reward" }, [
+            h("p", { class: "learn__reward-text", text: tpl(c.reward) }),
+            h("p", { class: "learn__small", text: tpl(c.rewardSmall) }),
+          ]),
+          h("div", { class: "learn__panel" }, [
+            h("div", { class: "learn__bar", "aria-hidden": "true" }, [h("span", { class: "learn__fill", "data-learn-fill": "" })]),
+            h("p", { class: "learn__count eyebrow", "data-learn-count": "" }),
+            h("p", { class: "learn__msg", "data-learn-msg": "", "aria-live": "polite", text: tpl(C.institute.learn.offline) }),
+            h("div", { class: "learn__cert", "data-learn-cert": "" }),
+          ]),
+        ])
+      : null;
+    const article = h(
+      "article",
+      { class: `course course--${mode}`, id: `course-${c.id}`, "aria-labelledby": `course-${c.id}-title`, "data-course": page ? c.id : null },
+      [
+        media,
+        h("div", { class: "course__body" }, [
+          page ? h("a", { class: "course__back eyebrow", href: "institute.html#courses", text: tpl(P.back) }) : null,
+          c.badge && !page ? h("img", { class: "course__badge-img", src: c.badge, alt: "", width: 120, height: 140, "data-reveal": "" }) : null,
+          h("p", { class: "eyebrow eyebrow--rule", "data-reveal": "", text: tpl(c.num) }),
+          h(page ? "h1" : "h3", { class: "course__title", id: `course-${c.id}-title`, "data-reveal": "", style: "--d:80ms", text: tpl(c.title) }),
+          c.source
+            ? h("a", { class: "course__source", href: c.source.href, ...ext(c.source.href), "data-reveal": "", style: "--d:140ms" }, [
+                h("span", { class: "eyebrow", text: tpl(c.source.label) }),
+                h("img", { src: c.source.logo, alt: c.source.name, width: c.source.width, height: c.source.height, loading: "lazy", decoding: "async" }),
+              ])
+            : null,
+          page ? h("p", { class: "course__lede", "data-reveal": "", style: "--d:170ms", text: tpl(c.lede) }) : null,
+          c.access ? addonCard(c.access, page ? "page" : "card", c.page) : null,
+          share,
+        ]),
+        weeks,
+        learn,
+        h("p", { class: "course__credit", text: tpl(c.credit) }),
+      ]
+    );
+    // Phone: video, name, Harvard logo, price and Buy; the feature list opens with "View details".
+    const sale = article.querySelector(".addon--sale");
+    if (sale) {
+      const more = foldButton([article.querySelector(".course__lede"), ...sale.querySelectorAll(".addon__perks, .addon__note"), page ? null : article.querySelector(".course__credit")]);
+      if (more) sale.querySelector(".addon__buy").after(more);
+    }
+    if (weeks) {
+      const more = foldButton([...weeks.querySelectorAll(".week")].slice(3).concat(article.querySelector(".course__credit")));
+      if (more) weeks.append(more);
+    }
+    return article;
+  }
+
+  // A mascot that peeps out from behind the top edge of a card, blinks, and ducks back in.
+  function peeker(cls) {
+    return h("div", { class: "peeker" + (cls ? " " + cls : ""), "aria-hidden": "true" }, [mascot("peeker__mascot")]);
+  }
+
   // The optional paid add-on on a course. A struck-out price only shows for a real launch
   // offer: regularPrice above price and an offerEnds date that has not passed yet.
-  function addonCard(a, compact) {
+  function addonCard(a, compact, pageHref) {
     const inr = (n) => Number(n).toLocaleString("en-IN");
     const ends = a.offerEnds ? new Date(`${a.offerEnds}T23:59:59`) : null;
     const offer = a.regularPrice > a.price && ends && !isNaN(ends) && ends > new Date();
@@ -2287,7 +2363,7 @@ const CONFIG = {
           offer ? h("span", { class: "addon__offer", text: tpl(a.offerNote, { date: ends.toLocaleDateString(undefined, { day: "numeric", month: "long", year: "numeric" }) }) }) : null,
         ]),
         h("div", { class: "addon__action", "data-addon-action": "" }, [
-          h("a", { class: "button", href: `account.html?buy=${encodeURIComponent(a.id)}` }, [h("span", { text: tpl(a.cta, { price: inr(a.price) }) }), arrow()]),
+          h("a", { class: "button", href: compact === "card" && pageHref ? pageHref : `account.html?buy=${encodeURIComponent(a.id)}` }, [h("span", { text: tpl(a.cta, { price: inr(a.price) }) }), arrow()]),
         ]),
       ]),
       h("p", { class: "addon__note", text: tpl(a.note) }),
@@ -2430,7 +2506,7 @@ const CONFIG = {
         if (!user) {
           msg.textContent = tpl(L.signedOut);
           certEl.replaceChildren(
-            h("a", { class: "button", href: `account.html?next=${encodeURIComponent(`institute.html#course-${id}`)}` }, [h("span", { text: tpl(L.signIn) }), arrow()])
+            h("a", { class: "button", href: `account.html?next=${encodeURIComponent(c.page || `institute.html#course-${id}`)}` }, [h("span", { text: tpl(L.signIn) }), arrow()])
           );
           return;
         }
@@ -2667,7 +2743,7 @@ const CONFIG = {
       ...C.products.items.filter((p) => p.buy),
       ...C.institute.courses.items
         .filter((c) => c.access)
-        .map((c) => ({ name: c.access.name, description: c.access.blurb, buy: { id: c.access.id, price: c.access.price }, service: c.access })),
+        .map((c) => ({ name: c.access.name, description: c.access.blurb, buy: { id: c.access.id, price: c.access.price }, service: c.access, page: c.page })),
     ];
     let buying = shopItems.find((p) => p.buy.id === params.get("buy")) || null;
     const emailOk = (v) => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim());
@@ -2898,7 +2974,7 @@ const CONFIG = {
             return b;
           };
           if (!o) return row(name, tpl(p.description), buyBtn());
-          if (o.status === "approved" && p.service) return row(name, tpl(p.service.active), h("a", { class: "cta", href: "institute.html#courses" }, [h("span", { class: "cta__text", text: S.toCourse }), arrow()]));
+          if (o.status === "approved" && p.service) return row(name, tpl(p.service.active), h("a", { class: "cta", href: p.page || "institute.html#courses" }, [h("span", { class: "cta__text", text: S.toCourse }), arrow()]));
           if (o.status === "approved") {
             const b = h("button", { class: "button", type: "button" }, [h("span", { text: S.download }), arrow()]);
             b.addEventListener("click", () => download(p, b));
@@ -3469,5 +3545,9 @@ const CONFIG = {
   initMascotLife();
   initLearning();
   initCertificate();
+  // Any element with data-peek gets a mascot peeping over its top edge ("right" or "sm" to vary).
+  doc.querySelectorAll("[data-peek]").forEach((el) => {
+    if (!el.querySelector(":scope > .peeker")) el.append(peeker(el.dataset.peek.split(" ").filter(Boolean).map((v) => `peeker--${v}`).join(" ")));
+  });
   scrollToHash();
 })();

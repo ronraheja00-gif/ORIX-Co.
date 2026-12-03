@@ -160,19 +160,28 @@ All Account page text is in `account` in `CONFIG`; the home section is `home.joi
 
 ## Free courses, the guided track, quizzes and certificates
 
-**Free courses page (`free-courses.html`).** Every lecture plays here, free, with
-no account: pick a week and it plays from the full-course YouTube video
-(youtube-nocookie). Links like `free-courses.html#python-w3` open on week 3. The
-page is built from `CONFIG.institute.courses`; its headings are in
-`CONFIG.freeCourses`. It is the only page allowed to frame video.
+**Resources page (`resources.html`, "Resources" in the menu).** Every lecture plays
+here, free, with no account: pick a week and it plays from the full-course YouTube
+video (youtube-nocookie). Links like `resources.html#python-w3` open on week 3. The
+page is built from `CONFIG.institute.courses`; its headings and the extra playlists
+are in `CONFIG.freeCourses`. It is the only page allowed to frame video, and the
+only page that talks about anything being free. Old `free-courses.html` links
+redirect here.
 
-**Guided track (institute page, ₹1,499).** The course card sells Adore's own
-service: the week-by-week plan, progress tracking, quizzes, the certificate,
-internship priority and guidance (`CONFIG.institute.courses.items[].access`, product
-`python-track` in the database). Students pay by UPI on the account page; once you
-approve the order, the card shows the ten weeks and the progress panel. Their
-**Watch** buttons open the week on the Free courses page, where anyone can watch.
-On phones the feature list sits behind **View details**.
+**Course page (`python-course.html`, short link `/python`).** Each course has its
+own page to share and promote: poster, Harvard logo, features, ₹1,499 and **Buy
+now** (which opens the UPI payment on the account page), a syllabus, and a share
+button. The link preview uses `assets/og/python-course.png`. On the institute page
+the course is a short card whose **Buy now** opens this page. For a new course,
+copy `python-course.html`, change `data-course-id`, the title and description, and
+add a `/name` line to `_redirects` and `vercel.json`.
+
+**Guided track (₹1,499).** It sells Adore's own service: the week-by-week plan,
+progress tracking, quizzes, the certificate, internship priority and guidance
+(`CONFIG.institute.courses.items[].access`, product `python-track` in the
+database). Once you approve the order, the course page shows the student's weeks
+with **Watch** buttons (which open the week on the Resources page) and their
+progress.
 
 Students with the track:
 
@@ -214,9 +223,10 @@ a safety net, not legal advice.
 
 | Rule | Why |
 | --- | --- |
-| The lectures play only on `free-courses.html`, free and with no account, linked from every page's menu; Watch on the institute page opens that page. Only that page's CSP may frame video, and it has no price, sign-in or payment. | CS50 is licensed CC BY-NC-SA 4.0 (non-commercial). Charging ends the licence. YouTube's terms also forbid charging for access to embedded videos. |
+| The lectures play only on `resources.html`, free and with no account, linked from every page's menu; Watch on the course page opens that page. Only that page's CSP may frame video, and it has no price, sign-in or payment. | CS50 is licensed CC BY-NC-SA 4.0 (non-commercial). Charging ends the licence. YouTube's terms also forbid charging for access to embedded videos. |
 | The ₹1,499 guided track sells only your own services (plan, tracking, quizzes, certificate, internship priority, guidance), never access to the lectures; its note says so. | Same licence. |
-| The Free courses link stays in every page's menu. | Keeps the free route to the lectures easy to find. |
+| The Resources link stays in every page's menu. | Keeps the free route to the lectures easy to find. |
+| Only the Resources page mentions free courses or lectures. | Your business choice; the check enforces it. |
 | No "100%", "guaranteed" or "assured" placement/internship/job claims. | Consumer Protection Act 2019 and the CCPA guidelines on coaching advertisements (2024). |
 | No struck-out "was" price unless it is real: set `regularPrice` and `offerEnds`, and actually charge the regular price after that date. | False reference prices are misleading ads and a dark pattern (CCPA Dark Patterns Guidelines 2023). |
 | Harvard, Stanford and Anthropic logos only in the "Find courses from" bar and the one course source credit, with the small print under the bar. Never on our badge or certificate. | Trademarks: their logos may identify the source, not suggest a partnership. |
@@ -293,3 +303,10 @@ To do in the Supabase dashboard when you set it up:
 - Semantic landmarks, a skip link, visible red focus outlines, labelled form fields with live error messages, and `aria-current` on the current nav link.
 - The mobile menu closes on Escape and makes the page behind it inert.
 - `prefers-reduced-motion` turns off the reveal animations, the parallax and the marquee scrolling (the partners are shown as a static centred list instead). With reduced motion, the hero's liquid reveal is switched off.
+
+### Mascot peeks
+
+Any element with `data-peek` gets the mascot peeping over its top edge: it rises,
+looks around, blinks and ducks back in (`data-peek="right"` puts it on the right).
+Course cards, product cards, the Resources players, the enquiry and account forms
+and the certificate already have one. With reduced motion it simply sits there.

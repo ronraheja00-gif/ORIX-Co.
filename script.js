@@ -23,8 +23,8 @@ const CONFIG = {
   // Both values come from your Supabase project (Settings → API). The anon key is
   // meant to be public. NEVER paste the service_role key here.
   BACKEND: {
-    SUPABASE_URL: "",
-    SUPABASE_ANON_KEY: "",
+    SUPABASE_URL: "https://owvkzguijogiweywhvjp.supabase.co",
+    SUPABASE_ANON_KEY: "sb_publishable_h2KBjztfxPRZL5DqQ4Qpzg_bs5N6VCT",
   },
 
   // Payments: customers pay by UPI and you approve each one on the Account page.

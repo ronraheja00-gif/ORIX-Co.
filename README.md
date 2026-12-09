@@ -98,8 +98,8 @@ Setup (once Supabase is connected):
 
 - Run `supabase/schema.sql` (sections 7 and 8 add products, orders and the private `products` bucket).
 - Upload the Elements zip to Storage → `products` → `elements/elements.zip`.
-- Sign up on the site with the admin email, then run (SQL Editor):
-  `insert into public.admins (user_id) select id from auth.users where email = 'ronitraheja01@gmail.com';`
+- Sign up on the site with ronitraheja01@gmail.com and confirm the email: that account becomes
+  admin automatically (`grant_owner_admin` in `schema.sql`; it only fires for a confirmed email).
 - The price lives in the `products` table (that is what is charged) and in `products.items[].buy.price`
   in `script.js` (what is shown). Change both together.
 - UPI ID and payee name: `CONFIG.PAYMENTS` in `script.js`.

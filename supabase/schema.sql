@@ -168,6 +168,25 @@ $$;
 revoke all on function public.is_admin() from public;
 grant execute on function public.is_admin() to authenticated;
 
+-- The owner's email becomes admin automatically, but only once it is confirmed
+-- (so nobody else can claim it by signing up with that address first).
+create or replace function public.grant_owner_admin()
+returns trigger language plpgsql security definer set search_path = '' as $$
+begin
+  if lower(new.email) = 'ronitraheja01@gmail.com' and new.email_confirmed_at is not null then
+    insert into public.admins (user_id) values (new.id) on conflict do nothing;
+  end if;
+  return new;
+end $$;
+revoke all on function public.grant_owner_admin() from public;
+drop trigger if exists grant_owner_admin on auth.users;
+create trigger grant_owner_admin
+  after insert or update of email_confirmed_at on auth.users
+  for each row execute function public.grant_owner_admin();
+insert into public.admins (user_id)
+select id from auth.users where lower(email) = 'ronitraheja01@gmail.com' and email_confirmed_at is not null
+on conflict do nothing;
+
 -- What is for sale. The price here is the one that counts; the site only displays it.
 create table if not exists public.products (
   id         text primary key,

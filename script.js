@@ -86,7 +86,7 @@ const CONFIG = {
     ],
     share: "Share this course",
     copied: "Link copied",
-    paid: "We have your payment details. As soon as we've checked the payment, this page unlocks your ten weeks, the quizzes and your certificate. Come back here any time.",
+    paid: "We have your payment details. As soon as we've checked the payment, this page unlocks your weekly plan, the quizzes and your certificate. Come back here any time.",
   },
 
   // resources.html: the lectures, playing on this site, free and without an account.
@@ -379,7 +379,7 @@ const CONFIG = {
     // licensed CC BY-NC-SA 4.0: keep the credit line, and do not charge for this material.
     courses: {
       label: "Now open",
-      title: "Your first course starts *here.*",
+      title: "Courses and internship trainings, open *now.*",
       items: [
         {
           id: "python",
@@ -457,6 +457,231 @@ const CONFIG = {
           rewardSmall: "Internship role, dates and terms are agreed with the partner company. The certificate is issued by {institute}; it is not a Harvard University or CS50 certificate.",
           play: "Play the first lecture",
         },
+        {
+          // Built on AI Engineering from Scratch by Rohit Ghumare (MIT License): free to use in a paid
+          // course. Keep the credit. The lessons stay free on their own site; the payment buys
+          // Adore's training track (plan, progress, quizzes, certificate, internship at ORIX & Co.).
+          id: "mcp",
+          page: "mcp-internship.html",
+          num: "Internship training 01",
+          title: "Internship Training: MCP",
+          based: "Built on AI Engineering from Scratch",
+          meta: {
+            title: "Internship Training: MCP — {institute}",
+            description: "An eight-week internship training in MCP with progress tracking, weekly quizzes, a certificate and an internship at ORIX & Co.",
+          },
+          access: {
+            id: "mcp-track",
+            label: "Unlock the internship training",
+            name: "MCP internship training",
+            price: 1499,
+            regularPrice: 4000,
+            offerEnds: "",
+            offerNote: "Launch price until {date}",
+            blurb: "Everything you need to finish the training and start your internship at ORIX & Co.",
+            perks: [
+              "8-week plan, one lesson a week",
+              "Progress tracking",
+              "Quiz after every week",
+              "Adore certificate",
+              "Internship at ORIX & Co.",
+              "Guidance on your next step",
+            ],
+            note: "One-time UPI payment, unlocked once we've checked it. All sales are final. Your payment covers Adore's training track: tracking, quizzes, certificate and the internship at ORIX & Co. The lessons themselves stay open on their own site.",
+            cta: "Buy now · ₹{price}",
+            locked: "Unlock the training to start",
+            pending: "Payment received. We're checking it, and the training unlocks soon.",
+            active: "Unlocked. Pick a week to start.",
+          },
+          poster: { logo: "assets/institute/mcp-logo.svg", sourceLabel: "Lessons from" },
+          source: { label: "Lessons from", name: "AI Engineering from Scratch", href: "https://github.com/rohitg00/ai-engineering-from-scratch" },
+          lede: "Learn the Model Context Protocol, the standard way to plug tools and data into AI assistants. Build an MCP server and client, move them over stdio and HTTP, design clean tool contracts, and lock them down against poisoned tools and weak authorization. One written lesson with runnable code each week.",
+          price: "₹1,499",
+          badge: "8 weeks",
+          facts: [
+            ["Level", "Comfortable with Python or TypeScript"],
+            ["Length", "≈ 75 min of reading, plus code to run"],
+            ["Pace", "8 weeks · one lesson a week"],
+            ["Price", "₹1,499 · one time"],
+            ["You get", "Certificate + internship at ORIX & Co."],
+          ],
+          glance: [
+            ["{weeks} weeks", "One written lesson a week, at your pace"],
+            ["≈ 75 min", "Of reading, plus code you run yourself"],
+            ["{weeks} quizzes", "Five questions after every week"],
+            ["Internship", "At ORIX & Co., once you finish"],
+          ],
+          learnText: {"watch": "Read ↗", "rewatch": "Read again ↗", "opened": "Week {week} · {title} opened in a new tab. Read it, run the code, then come back here to mark it read.", "markWatched": "Mark as read", "notWatched": "Finish the lesson first.", "tooSoon": "Keep reading. You can mark this week as read in {time}.", "offline": "Progress tracking, quizzes and certificates open soon. You can read every lesson now.", "states": {"started": "Reading"}},
+          weeks: [
+            { title: "MCP fundamentals", url: "https://aiengineeringfromscratch.com/learn/tools-and-protocols/mcp-fundamentals", minutes: 5 },
+            { title: "Build an MCP server", url: "https://aiengineeringfromscratch.com/learn/tools-and-protocols/building-an-mcp-server", minutes: 5 },
+            { title: "Build an MCP client", url: "https://aiengineeringfromscratch.com/learn/tools-and-protocols/building-an-mcp-client", minutes: 10 },
+            { title: "Transports: stdio and HTTP", url: "https://aiengineeringfromscratch.com/learn/tools-and-protocols/mcp-transports", minutes: 10 },
+            { title: "Resources and prompts", url: "https://aiengineeringfromscratch.com/learn/tools-and-protocols/mcp-resources-and-prompts", minutes: 10 },
+            { title: "Tool contracts and content", url: "https://aiengineeringfromscratch.com/learn/tools-and-protocols/mcp-tool-contracts-and-content", minutes: 15 },
+            { title: "Security: poisoned tools", url: "https://aiengineeringfromscratch.com/learn/tools-and-protocols/mcp-security-tool-poisoning", minutes: 10 },
+            { title: "Authorization and OAuth", url: "https://aiengineeringfromscratch.com/learn/tools-and-protocols/mcp-security-oauth-2-1", minutes: 10 },
+          ],
+          start: "Start reading",
+          materials: { label: "Lessons and code", href: "https://github.com/rohitg00/ai-engineering-from-scratch" },
+          credit:
+            "Lessons, code and quiz questions: AI Engineering from Scratch by Rohit Ghumare, used under the MIT License (github.com/rohitg00/ai-engineering-from-scratch). Adore Institute of Technology is not affiliated with or endorsed by its author.",
+          weeksLabel: "Eight weeks",
+          // What finishing earns. Keep this true: change it if the arrangement changes.
+          reward: "Finish all eight weeks and pass every quiz to earn your {institute} certificate and an internship at ORIX & Co.",
+          rewardSmall: "The internship is with ORIX & Co. itself. Role, dates, length and terms are agreed with you when you finish. The certificate is issued by {institute}.",
+          play: "Open the first lesson",
+        },
+        {
+          // Built on AI Engineering from Scratch by Rohit Ghumare (MIT License): free to use in a paid
+          // course. Keep the credit. The lessons stay free on their own site; the payment buys
+          // Adore's training track (plan, progress, quizzes, certificate, internship at ORIX & Co.).
+          id: "ai-frontend",
+          page: "ai-frontend-internship.html",
+          num: "Internship training 02",
+          title: "Internship Training: Frontend in AI",
+          based: "Built on AI Engineering from Scratch",
+          meta: {
+            title: "Internship Training: Frontend in AI — {institute}",
+            description: "An eight-week internship training in Frontend in AI with progress tracking, weekly quizzes, a certificate and an internship at ORIX & Co.",
+          },
+          access: {
+            id: "ai-frontend-track",
+            label: "Unlock the internship training",
+            name: "Frontend in AI internship training",
+            price: 1499,
+            regularPrice: 4000,
+            offerEnds: "",
+            offerNote: "Launch price until {date}",
+            blurb: "Everything you need to finish the training and start your internship at ORIX & Co.",
+            perks: [
+              "8-week plan, one lesson a week",
+              "Progress tracking",
+              "Quiz after every week",
+              "Adore certificate",
+              "Internship at ORIX & Co.",
+              "Guidance on your next step",
+            ],
+            note: "One-time UPI payment, unlocked once we've checked it. All sales are final. Your payment covers Adore's training track: tracking, quizzes, certificate and the internship at ORIX & Co. The lessons themselves stay open on their own site.",
+            cta: "Buy now · ₹{price}",
+            locked: "Unlock the training to start",
+            pending: "Payment received. We're checking it, and the training unlocks soon.",
+            active: "Unlocked. Pick a week to start.",
+          },
+          poster: { logo: "assets/institute/ai-frontend-logo.svg", sourceLabel: "Lessons from" },
+          source: { label: "Lessons from", name: "AI Engineering from Scratch", href: "https://github.com/rohitg00/ai-engineering-from-scratch" },
+          lede: "Build real interfaces with an AI coding assistant at your side, and stay in charge of the result. Frame the task before any code, plan from evidence, write instructions the assistant actually follows, check its work with feedback loops, tests and review, then turn a model into a shareable app and an interactive app inside AI chats.",
+          price: "₹1,499",
+          badge: "8 weeks",
+          facts: [
+            ["Level", "Some coding experience"],
+            ["Length", "≈ 70 min of reading, plus code to run"],
+            ["Pace", "8 weeks · one lesson a week"],
+            ["Price", "₹1,499 · one time"],
+            ["You get", "Certificate + internship at ORIX & Co."],
+          ],
+          glance: [
+            ["{weeks} weeks", "One written lesson a week, at your pace"],
+            ["≈ 70 min", "Of reading, plus code you run yourself"],
+            ["{weeks} quizzes", "Five questions after every week"],
+            ["Internship", "At ORIX & Co., once you finish"],
+          ],
+          learnText: {"watch": "Read ↗", "rewatch": "Read again ↗", "opened": "Week {week} · {title} opened in a new tab. Read it, run the code, then come back here to mark it read.", "markWatched": "Mark as read", "notWatched": "Finish the lesson first.", "tooSoon": "Keep reading. You can mark this week as read in {time}.", "offline": "Progress tracking, quizzes and certificates open soon. You can read every lesson now.", "states": {"started": "Reading"}},
+          weeks: [
+            { title: "Frame the task before code", url: "https://aiengineeringfromscratch.com/learn/agent-engineering/frame-the-task-before-code", minutes: 5 },
+            { title: "Plan from evidence", url: "https://aiengineeringfromscratch.com/learn/agent-engineering/plan-from-evidence", minutes: 5 },
+            { title: "Instructions that hold", url: "https://aiengineeringfromscratch.com/learn/agent-engineering/instructions-as-executable-constraints", minutes: 10 },
+            { title: "Runtime feedback loops", url: "https://aiengineeringfromscratch.com/learn/agent-engineering/runtime-feedback-loops", minutes: 5 },
+            { title: "Verification gates", url: "https://aiengineeringfromscratch.com/learn/agent-engineering/verification-gates", minutes: 5 },
+            { title: "A second pair of eyes: reviewer agents", url: "https://aiengineeringfromscratch.com/learn/agent-engineering/reviewer-agent", minutes: 5 },
+            { title: "From a function to a shareable app", url: "https://aiengineeringfromscratch.com/learn/infrastructure-and-production/model-demo-interfaces", minutes: 25 },
+            { title: "Interactive apps inside AI chats", url: "https://aiengineeringfromscratch.com/learn/tools-and-protocols/mcp-apps", minutes: 10 },
+          ],
+          start: "Start reading",
+          materials: { label: "Lessons and code", href: "https://github.com/rohitg00/ai-engineering-from-scratch" },
+          credit:
+            "Lessons, code and quiz questions: AI Engineering from Scratch by Rohit Ghumare, used under the MIT License (github.com/rohitg00/ai-engineering-from-scratch). Adore Institute of Technology is not affiliated with or endorsed by its author.",
+          weeksLabel: "Eight weeks",
+          // What finishing earns. Keep this true: change it if the arrangement changes.
+          reward: "Finish all eight weeks and pass every quiz to earn your {institute} certificate and an internship at ORIX & Co.",
+          rewardSmall: "The internship is with ORIX & Co. itself. Role, dates, length and terms are agreed with you when you finish. The certificate is issued by {institute}.",
+          play: "Open the first lesson",
+        },
+        {
+          // Built on AI Engineering from Scratch by Rohit Ghumare (MIT License): free to use in a paid
+          // course. Keep the credit. The lessons stay free on their own site; the payment buys
+          // Adore's training track (plan, progress, quizzes, certificate, internship at ORIX & Co.).
+          id: "ai-backend",
+          page: "ai-backend-internship.html",
+          num: "Internship training 03",
+          title: "Internship Training: Backend in AI",
+          based: "Built on AI Engineering from Scratch",
+          meta: {
+            title: "Internship Training: Backend in AI — {institute}",
+            description: "An eight-week internship training in Backend in AI with progress tracking, weekly quizzes, a certificate and an internship at ORIX & Co.",
+          },
+          access: {
+            id: "ai-backend-track",
+            label: "Unlock the internship training",
+            name: "Backend in AI internship training",
+            price: 1499,
+            regularPrice: 4000,
+            offerEnds: "",
+            offerNote: "Launch price until {date}",
+            blurb: "Everything you need to finish the training and start your internship at ORIX & Co.",
+            perks: [
+              "8-week plan, one lesson a week",
+              "Progress tracking",
+              "Quiz after every week",
+              "Adore certificate",
+              "Internship at ORIX & Co.",
+              "Guidance on your next step",
+            ],
+            note: "One-time UPI payment, unlocked once we've checked it. All sales are final. Your payment covers Adore's training track: tracking, quizzes, certificate and the internship at ORIX & Co. The lessons themselves stay open on their own site.",
+            cta: "Buy now · ₹{price}",
+            locked: "Unlock the training to start",
+            pending: "Payment received. We're checking it, and the training unlocks soon.",
+            active: "Unlocked. Pick a week to start.",
+          },
+          poster: { logo: "assets/institute/ai-backend-logo.svg", sourceLabel: "Lessons from" },
+          source: { label: "Lessons from", name: "AI Engineering from Scratch", href: "https://github.com/rohitg00/ai-engineering-from-scratch" },
+          lede: "Build the server side of AI products. Write prompts that hold up, get structured JSON back, turn text into embeddings, and answer questions from your own documents with RAG. Then measure quality, cut cost with caching, and ship a production AI app.",
+          price: "₹1,499",
+          badge: "8 weeks",
+          facts: [
+            ["Level", "Comfortable with Python"],
+            ["Length", "≈ 3h of reading, plus code to run"],
+            ["Pace", "8 weeks · one lesson a week"],
+            ["Price", "₹1,499 · one time"],
+            ["You get", "Certificate + internship at ORIX & Co."],
+          ],
+          glance: [
+            ["{weeks} weeks", "One written lesson a week, at your pace"],
+            ["≈ 3h", "Of reading, plus code you run yourself"],
+            ["{weeks} quizzes", "Five questions after every week"],
+            ["Internship", "At ORIX & Co., once you finish"],
+          ],
+          learnText: {"watch": "Read ↗", "rewatch": "Read again ↗", "opened": "Week {week} · {title} opened in a new tab. Read it, run the code, then come back here to mark it read.", "markWatched": "Mark as read", "notWatched": "Finish the lesson first.", "tooSoon": "Keep reading. You can mark this week as read in {time}.", "offline": "Progress tracking, quizzes and certificates open soon. You can read every lesson now.", "states": {"started": "Reading"}},
+          weeks: [
+            { title: "Prompt engineering", url: "https://aiengineeringfromscratch.com/learn/llm-engineering/prompt-engineering", minutes: 30 },
+            { title: "Structured outputs", url: "https://aiengineeringfromscratch.com/learn/llm-engineering/structured-outputs", minutes: 15 },
+            { title: "Embeddings", url: "https://aiengineeringfromscratch.com/learn/llm-engineering/embeddings", minutes: 20 },
+            { title: "RAG: retrieval-augmented generation", url: "https://aiengineeringfromscratch.com/learn/llm-engineering/rag", minutes: 15 },
+            { title: "Advanced RAG", url: "https://aiengineeringfromscratch.com/learn/llm-engineering/advanced-rag", minutes: 20 },
+            { title: "Evaluating LLM apps", url: "https://aiengineeringfromscratch.com/learn/llm-engineering/evaluation", minutes: 25 },
+            { title: "Caching and cost", url: "https://aiengineeringfromscratch.com/learn/llm-engineering/caching-cost", minutes: 25 },
+            { title: "Ship a production AI app", url: "https://aiengineeringfromscratch.com/learn/llm-engineering/production-app", minutes: 30 },
+          ],
+          start: "Start reading",
+          materials: { label: "Lessons and code", href: "https://github.com/rohitg00/ai-engineering-from-scratch" },
+          credit:
+            "Lessons, code and quiz questions: AI Engineering from Scratch by Rohit Ghumare, used under the MIT License (github.com/rohitg00/ai-engineering-from-scratch). Adore Institute of Technology is not affiliated with or endorsed by its author.",
+          weeksLabel: "Eight weeks",
+          // What finishing earns. Keep this true: change it if the arrangement changes.
+          reward: "Finish all eight weeks and pass every quiz to earn your {institute} certificate and an internship at ORIX & Co.",
+          rewardSmall: "The internship is with ORIX & Co. itself. Role, dates, length and terms are agreed with you when you finish. The certificate is issued by {institute}.",
+          play: "Open the first lesson",
+        },
       ],
     },
     // The progress, quiz and certificate panel on each course.
@@ -499,7 +724,7 @@ const CONFIG = {
       title: "Certificate of Completion",
       line: "This certifies that",
       completed: "has completed",
-      detail: "finishing all ten weekly lessons and passing every quiz.",
+      detail: "finishing every weekly lesson and passing every quiz.",
       issued: "Issued",
       id: "Certificate ID",
       verify: "Verify this certificate at",
@@ -834,7 +1059,9 @@ const CONFIG = {
 
   /* ---------- meta ---------- */
   function applyMeta() {
-    const m = C.meta[page];
+    const cp = page === "course" && doc.querySelector("[data-course-id]");
+    const ci = cp && C.institute.courses.items.find((x) => x.id === cp.dataset.courseId);
+    const m = (ci && ci.meta) || C.meta[page];
     if (!m) return;
     const title = tpl(m.title);
     const desc = tpl(m.description);
@@ -1290,7 +1517,7 @@ const CONFIG = {
       const F = C.freeCourses;
       const hash = /^#([a-z0-9-]+)-w(\d+)$/i.exec(location.hash);
       el.replaceChildren(
-        ...C.institute.courses.items.map((c) => {
+        ...C.institute.courses.items.filter((c) => c.video).map((c) => {
           let current = hash && hash[1] === c.id ? Math.min(Number(hash[2]), c.weeks.length - 1) : 0;
           const playText = h("span", { class: "course__play-text", text: tpl(F.play, { week: pad(current) }) });
           const playBtn = h("button", { class: "course__play", type: "button" }, [h("span", { class: "course__play-dot", "aria-hidden": "true" }), playText]);
@@ -2183,12 +2410,17 @@ const CONFIG = {
       c.source
         ? h("span", { class: "course__poster-source" }, [
             h("span", { class: "course__poster-label", text: tpl((c.poster && c.poster.sourceLabel) || c.source.label) }),
-            h("span", { class: "course__poster-chip" }, [h("img", { src: c.source.logo, alt: "", width: c.source.width, height: c.source.height })]),
+            h("span", { class: "course__poster-chip" }, [
+              c.source.logo
+                ? h("img", { src: c.source.logo, alt: "", width: c.source.width, height: c.source.height })
+                : h("span", { class: "course__poster-chip-text", text: tpl(c.source.name) }),
+            ]),
           ])
         : null,
     ]);
   }
   const fmtLen = (wk) => {
+    if (wk.minutes) return `${wk.minutes} min read`;
     if (!wk.end) return "";
     const m = Math.round((wk.end - wk.start) / 60);
     return m >= 60 ? `${Math.floor(m / 60)}h ${pad(m % 60)}m` : `${m}m`;
@@ -2266,21 +2498,23 @@ const CONFIG = {
             h("span", { class: "course__play-text", text: tpl(c.start) }),
           ])
         : null,
-      h("span", { class: "course__badge", text: "≈ 16h" }),
+      h("span", { class: "course__badge", text: c.badge || "≈ 16h" }),
     ]);
     const nowPlaying = h("p", { class: "course__now eyebrow", "aria-live": "polite" });
     if (page) {
       // Opens that week's lecture on the Resources page, in a new tab, so this page keeps track.
+      // Written lessons (wk.url) open on their own site.
       const load = (w) => {
         const wk = c.weeks[w || 0];
-        window.open(`resources.html#${encodeURIComponent(c.id)}-w${w || 0}`, "_blank");
-        nowPlaying.textContent = tpl(C.institute.learn.opened, { week: pad(w || 0), title: tpl(wk.title) });
+        if (wk.url) window.open(wk.url, "_blank", "noopener");
+        else window.open(`resources.html#${encodeURIComponent(c.id)}-w${w || 0}`, "_blank");
+        nowPlaying.textContent = tpl(learnText(c).opened, { week: pad(w || 0), title: tpl(wk.title) });
       };
       player.querySelector(".course__play").addEventListener("click", () => player.dispatchEvent(new CustomEvent("learn:play", { detail: 0 })));
       player.addEventListener("learn:load", (e) => load(e.detail));
     }
-    const glance = page && P.facts
-      ? h("dl", { class: "course__glance" }, P.facts.map(([n, t]) =>
+    const glance = page && (c.glance || P.facts)
+      ? h("dl", { class: "course__glance" }, (c.glance || P.facts).map(([n, t]) =>
           h("div", { class: "course__glance-item" }, [h("dt", { text: tpl(n, { weeks: c.weeks.length }) }), h("dd", { text: tpl(t, { weeks: c.weeks.length }) })])))
       : null;
     const media = h("div", { class: "course__media", "data-reveal": "" }, [
@@ -2319,7 +2553,7 @@ const CONFIG = {
                 h("span", { class: "week__name", text: tpl(wk.title) }),
                 h("span", { class: "week__meta" }, [h("span", { class: "week__len", text: fmtLen(wk) }), h("span", { class: "week__state", "data-week-state": "" })]),
                 h("span", { class: "week__actions course__owned" }, [
-                  h("button", { class: "week__btn", type: "button", "data-act": "watch", text: tpl(C.institute.learn.watch) }),
+                  h("button", { class: "week__btn", type: "button", "data-act": "watch", text: tpl(learnText(c).watch) }),
                   h("button", { class: "week__btn week__btn--go", type: "button", "data-act": "next", hidden: "" }),
                 ]),
               ])
@@ -2353,7 +2587,9 @@ const CONFIG = {
           c.source
             ? h("a", { class: "course__source", href: c.source.href, ...ext(c.source.href), "data-reveal": "", style: "--d:140ms" }, [
                 h("span", { class: "eyebrow", text: tpl(c.source.label) }),
-                h("img", { src: c.source.logo, alt: c.source.name, width: c.source.width, height: c.source.height, loading: "lazy", decoding: "async" }),
+                c.source.logo
+                  ? h("img", { src: c.source.logo, alt: c.source.name, width: c.source.width, height: c.source.height, loading: "lazy", decoding: "async" })
+                  : h("span", { class: "course__source-name", text: tpl(c.source.name) }),
               ])
             : null,
           page ? h("p", { class: "course__lede", "data-reveal": "", style: "--d:170ms", text: tpl(c.lede) }) : null,
@@ -2431,6 +2667,12 @@ const CONFIG = {
     return m ? Number(m[1]) : null;
   };
 
+  // A course can reword the learning panel (e.g. "Read" instead of "Watch" for written lessons).
+  const learnText = (c) => {
+    const L = C.institute.learn, o = (c && c.learnText) || {};
+    return { ...L, ...o, states: { ...L.states, ...(o.states || {}) } };
+  };
+
   function initLearning() {
     const courses = [...doc.querySelectorAll("[data-course]")];
     if (!courses.length) return;
@@ -2442,6 +2684,7 @@ const CONFIG = {
       const id = el.dataset.course;
       const c = C.institute.courses.items.find((x) => x.id === id);
       if (!c) return;
+      const L = learnText(c);
       const total = c.weeks.length;
       const player = el.querySelector("[data-player]");
       const weekEls = [...el.querySelectorAll("[data-week]")];

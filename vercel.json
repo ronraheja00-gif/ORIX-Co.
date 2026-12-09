@@ -59,6 +59,18 @@
     {
       "source": "/python",
       "destination": "/python-course.html"
+    },
+    {
+      "source": "/mcp",
+      "destination": "/mcp-internship.html"
+    },
+    {
+      "source": "/ai-frontend",
+      "destination": "/ai-frontend-internship.html"
+    },
+    {
+      "source": "/ai-backend",
+      "destination": "/ai-backend-internship.html"
     }
   ]
 }

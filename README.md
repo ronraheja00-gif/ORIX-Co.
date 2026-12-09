@@ -188,6 +188,18 @@ the course is a short card whose **Buy now** opens this page. For a new course,
 copy `python-course.html`, change `data-course-id`, the title and description, and
 add a `/name` line to `_redirects` and `vercel.json`.
 
+**Internship trainings (₹1,499 each).** Three more courses work exactly like the
+Python one (same page, price, UPI checkout, approval, weekly quizzes and
+certificate): **Internship Training: MCP** (`mcp-internship.html`, `/mcp`),
+**Frontend in AI** (`ai-frontend-internship.html`, `/ai-frontend`) and **Backend in
+AI** (`ai-backend-internship.html`, `/ai-backend`). Products `mcp-track`,
+`ai-frontend-track` and `ai-backend-track`; finishing leads to an internship at
+ORIX & Co. itself. They are built on *AI Engineering from Scratch* by Rohit Ghumare
+(MIT License, notice in `assets/licenses/`): eight written lessons each, which open
+on aiengineeringfromscratch.com (so the week buttons say **Read**, and `min_seconds`
+is half the reading time), and the quiz questions come from each lesson's
+`quiz.json` in that repository. Keep the credit line on each course.
+
 **Guided track (₹1,499).** It sells Adore's own service: the week-by-week plan,
 progress tracking, quizzes, the certificate, internship priority and guidance
 (`CONFIG.institute.courses.items[].access`, product `python-track` in the

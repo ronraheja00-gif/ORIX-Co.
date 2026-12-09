@@ -4031,3 +4031,7 @@ body[data-page] .quiz .quiz__actions .button:hover, body[data-page] .quiz .quiz_
 .section-head { margin-bottom: clamp(40px, min(5vw, 8vh), 72px); }
 .courses .course--card { align-items: start; }
 .course--page .course__weeks { margin-top: 0; }
+
+/* Course source given as a name (no logo), e.g. an open-source curriculum */
+.course__source-name { font-family: var(--font-mono, "JetBrains Mono", monospace); font-size: 13px; letter-spacing: 0.08em; color: var(--ink, #0F1E2D); border: 1px solid rgba(15, 30, 45, 0.18); border-radius: 999px; padding: 8px 14px; white-space: nowrap; }
+.course__poster-chip-text { font-size: max(9px, 1.7cqw); letter-spacing: 0.06em; color: #0F1E2D; white-space: nowrap; }

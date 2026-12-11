@@ -4075,3 +4075,52 @@ body[data-page] .quiz .quiz__actions .button:hover, body[data-page] .quiz .quiz_
   .about .pillar__title { margin-top: 10px; font-size: 1.05rem; }
   .about .pillar__text { font-size: 0.85rem; }
 }
+
+/* ---------- Ink sheet: the dark "Join us" background with faint mascots, reused on About and the Products hero ---------- */
+.is-ink {
+  background:
+    radial-gradient(70% 50% at 85% 0%, rgba(255, 255, 255, 0.06), transparent 60%),
+    var(--ink);
+  color: var(--on-dark);
+}
+.section.about.is-ink, .manifesto.is-ink, .hero.is-ink { background:
+    radial-gradient(70% 50% at 85% 0%, rgba(255, 255, 255, 0.06), transparent 60%),
+    var(--ink); }
+.is-ink .wm { color: var(--white); }
+.is-ink .wm__tile { color: var(--white); opacity: 0.035; }
+.is-ink .eyebrow { color: var(--on-dark-mute); }
+.is-ink .lede { color: var(--on-dark-mute); }
+.is-ink .display, .is-ink .statement, .is-ink .stat__value { color: var(--ivory); }
+.manifesto.is-ink { border-bottom-color: var(--hair-dark); }
+.manifesto.is-ink .manifesto__glow { opacity: 0.5; }
+.manifesto.is-ink .manifesto__text { color: var(--ivory); }
+.manifesto.is-ink.is-live .manifesto__text { color: rgba(255, 255, 255, 0.14); }
+.manifesto.is-ink .mw.is-lit { color: var(--ivory); }
+.manifesto.is-ink .mw--accent.is-lit { color: var(--red); }
+.manifesto.is-ink .manifesto__bar { background: var(--hair-dark); }
+.about.is-ink { border-top: 1px solid var(--hair-dark); }
+.about.is-ink .about__head .stat { border-left-color: var(--hair-dark); }
+.about.is-ink .stat__label { color: var(--on-dark-mute); }
+.about.is-ink .pillar,
+.about.is-ink .pillar:first-child,
+.about.is-ink .pillar:last-child,
+.about.is-ink .pillar:nth-child(n) { background: rgba(255, 255, 255, 0.04); border-color: var(--hair-dark); box-shadow: none; }
+.about.is-ink .pillar__title { color: var(--ivory); }
+.about.is-ink .pillar__text { color: var(--on-dark-mute); }
+.hero.is-ink .hero__light { opacity: 0.25; }
+.hero.is-ink .hero__trace path { stroke: rgba(255, 255, 255, 0.14); }
+.hero.is-ink .hero__trace .trace-fill { fill: rgba(204, 17, 26, 0.18); stroke: none; }
+.hero.is-ink .jump a, .hero.is-ink .jump__list a { color: var(--on-dark); }
+/* Header sitting over an ink hero (before scrolling): light text so it stays readable. */
+body:has(main > .hero.is-ink:first-child) .site-header:not(.is-scrolled) .wordmark { color: var(--ivory); }
+body:has(main > .hero.is-ink:first-child) .site-header:not(.is-scrolled) .nav__link { color: var(--on-dark-mute); }
+body:has(main > .hero.is-ink:first-child) .site-header:not(.is-scrolled) .nav__link:hover,
+body:has(main > .hero.is-ink:first-child) .site-header:not(.is-scrolled) .nav__link[aria-current="page"] { color: var(--ivory); }
+body:has(main > .hero.is-ink:first-child) .site-header:not(.is-scrolled) .nav__inst { border-color: var(--hair-dark); background: var(--ivory); }
+body:has(main > .hero.is-ink:first-child):not(.menu-open) .site-header:not(.is-scrolled) .menu-toggle span { background: var(--ivory); }
+/* Product jump pills on ink */
+.hero.is-ink .jump__link { background: rgba(255, 255, 255, 0.06); border-color: rgba(255, 255, 255, 0.22); color: var(--ivory); }
+.hero.is-ink .jump__link:hover,
+.hero.is-ink .jump__link:focus-visible { background: var(--ivory); border-color: var(--ivory); color: var(--ink); }
+/* No white seam where an ink hero meets the rounded product panels below it. */
+.hero.is-ink + .products { background: var(--ink); }

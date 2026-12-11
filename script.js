@@ -779,21 +779,21 @@ const CONFIG = {
     // without also changing them in supabase/schema.sql.
     tracks: [
       {
-        key: "training", code: "TRN", label: "Training", title: "Apply for training", short: "Learn it properly",
+        key: "training", go: "python-course.html", code: "TRN", label: "Training", title: "Apply for training", short: "Learn it properly",
         text: "Learn by building, with mentors from the {institute}.",
         who: "Students and early-career engineers",
         what: "Learn by building real software, guided by mentors who ship it",
         format: "Cohorts · Projects · Mentorship",
       },
       {
-        key: "internship", code: "INT", label: "Internship", title: "Apply for an internship", short: "Join the team for a season",
+        key: "internship", go: "mcp-internship.html", code: "INT", label: "Internship", title: "Apply for an internship", short: "Join the team for a season",
         text: "Spend a season inside the team, working on real releases.",
         who: "Students ready for a real team",
         what: "Work inside the team on releases that actually go out",
         format: "Season-long · On live products",
       },
       {
-        key: "projects", code: "PRD", label: "Work on a product", title: "Work on our products", short: "Build with us",
+        key: "projects", go: "products.html", code: "PRD", label: "Work on a product", title: "Work on our products", short: "Build with us",
         text: "Join the people building Elements, Netherite and Phantom.",
         who: "Engineers, designers and researchers",
         what: "Build Elements, Netherite or Phantom alongside the people who started them",
@@ -1718,7 +1718,7 @@ const CONFIG = {
             mascot("mascot-hi--stub", "see you"),
             h("div", { class: "pass__stubfields" }, [field(P.gate, P.gateValue), field(P.no, no), field(P.who, t.label)]),
             h("span", { class: "pass__barcode", "aria-hidden": "true" }),
-            h("a", { class: "button pass__apply", href: `account.html?apply=${t.key}` }, [h("span", { text: tpl(P.apply) }), arrow()]),
+            h("a", { class: "button pass__apply", href: t.go || `account.html?apply=${t.key}` }, [h("span", { text: tpl(P.apply) }), arrow()]),
           ]),
         ]);
         const passMore = foldButton([pass.querySelector(".pass__fields"), pass.querySelector(".pass__routebox")]);

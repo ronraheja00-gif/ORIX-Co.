@@ -4118,9 +4118,23 @@ body:has(main > .hero.is-ink:first-child) .site-header:not(.is-scrolled) .nav__l
 body:has(main > .hero.is-ink:first-child) .site-header:not(.is-scrolled) .nav__link[aria-current="page"] { color: var(--ivory); }
 body:has(main > .hero.is-ink:first-child) .site-header:not(.is-scrolled) .nav__inst { border-color: var(--hair-dark); background: var(--ivory); }
 body:has(main > .hero.is-ink:first-child):not(.menu-open) .site-header:not(.is-scrolled) .menu-toggle span { background: var(--ivory); }
-/* Product jump pills on ink */
-.hero.is-ink .jump__link { background: rgba(255, 255, 255, 0.06); border-color: rgba(255, 255, 255, 0.22); color: var(--ivory); }
+/* Product jump on ink: a plain numbered index, one product per line, no pills. */
+.hero.is-ink .jump { align-items: flex-end; }
+.hero.is-ink .jump__list { flex-direction: column; flex-wrap: nowrap; gap: 0; width: min(520px, 100%); border-top: 1px solid var(--hair-dark); }
+.hero.is-ink .jump__link {
+  display: flex; align-items: baseline; gap: 18px;
+  padding: 16px 2px; border: 0; border-bottom: 1px solid var(--hair-dark); border-radius: 0;
+  background: none; backdrop-filter: none; -webkit-backdrop-filter: none;
+  color: var(--ivory); font-size: clamp(20px, 2vw, 24px);
+}
+.hero.is-ink .jump__name { transition: transform 0.5s var(--ease), color 0.4s var(--ease-soft); }
+.hero.is-ink .jump__link .pill { border: 0; padding: 0; margin-left: 2px; font-size: 10px; color: var(--red); opacity: 1; }
+.hero.is-ink .jump__arrow { margin-left: auto; color: var(--on-dark-mute); transition: transform 0.5s var(--ease), color 0.4s var(--ease-soft); }
 .hero.is-ink .jump__link:hover,
-.hero.is-ink .jump__link:focus-visible { background: var(--ivory); border-color: var(--ivory); color: var(--ink); }
+.hero.is-ink .jump__link:focus-visible { background: none; color: var(--ivory); }
+.hero.is-ink .jump__link:hover .jump__name,
+.hero.is-ink .jump__link:focus-visible .jump__name { transform: translateX(6px); }
+.hero.is-ink .jump__link:hover .jump__arrow,
+.hero.is-ink .jump__link:focus-visible .jump__arrow { transform: translateX(4px); color: var(--red); }
 /* No white seam where an ink hero meets the rounded product panels below it. */
 .hero.is-ink + .products { background: var(--ink); }

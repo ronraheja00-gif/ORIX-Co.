@@ -1608,6 +1608,7 @@ const CONFIG = {
               h("span", { class: "jump__num", text: pad(i + 1) }),
               h("span", { class: "jump__name", text: tpl(p.name) }),
               p.flagship ? h("span", { class: "pill", text: C.products.flagshipLabel }) : null,
+              h("span", { class: "jump__arrow", "aria-hidden": "true", text: "→" }),
             ]),
           ])
         )

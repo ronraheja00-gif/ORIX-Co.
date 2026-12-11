@@ -168,7 +168,7 @@ const CONFIG = {
     // The three "apply" buttons. The rows themselves come from account.tracks.
     join: {
       label: "Join us",
-      title: "Three ways in. Pick your pass.",
+      title: "Join *us.*",
       body: "One account, three doors. Choose a path, apply in a minute, and come back to it whenever you like.",
       cta: "Apply",
       // Labels printed on the boarding passes.
@@ -330,7 +330,7 @@ const CONFIG = {
         href: "",
         visual: "netherite",
         // Product photo of the Netherite mascot. Drop the file in and it replaces the drawn logo.
-        photo: { src: "assets/products/netherite-photo.jpg", alt: "The Netherite mascot, a small purple block figure, on a desk" },
+        // photo: { src: "assets/products/netherite-photo.jpg", alt: "The Netherite mascot, a small purple block figure, on a desk" },
         // Not on sale yet: the card shows "Coming soon" and a notify-me link instead of downloads.
         soon: true,
       },
@@ -915,9 +915,10 @@ const CONFIG = {
   },
 
   footer: {
-    title: "Let’s build what comes *next*.",
-    body: "A product to build, a team to train, or a role you would like to talk about. Write to us and a person will reply.",
-    button: "Start a conversation",
+    title: "Join *us.*",
+    body: "Internship trainings in MCP, Frontend in AI and Backend in AI. Finish one and earn your certificate and an internship at ORIX & Co.",
+    button: "Pick your training",
+    ring: "Join us ✦ Build with us ✦ ",
     about: "High tech, deep tech and real products, and the people who learn to build them.",
     company: "Company",
     institute: "Institute",
@@ -1233,13 +1234,15 @@ const CONFIG = {
   const slug = (p) => p.name.toLowerCase().replace(/[^a-z0-9]+/g, "-");
   // Phone-only fold: on narrow screens `items` stay hidden until the button is pressed.
   // Desktop is unchanged (the button and the hiding only apply under 640px wide).
-  function foldButton(items) {
+  // all: fold on every screen size, not only on phones.
+  function foldButton(items, all) {
     const list = [...items].filter(Boolean);
     if (!list.length) return null;
     const F = C.FOLD || { more: "More details", less: "Show less" };
     list.forEach((i) => i.classList.add("fold-m", "is-folded-m"));
+    if (all) list.forEach((i) => i.classList.add("fold-a"));
     const text = h("span", { class: "fold-btn__text", text: tpl(F.more) });
-    const btn = h("button", { class: "fold-btn", type: "button", "aria-expanded": "false" }, [text, h("span", { class: "fold-btn__icon", "aria-hidden": "true" })]);
+    const btn = h("button", { class: "fold-btn" + (all ? " fold-btn--all" : ""), type: "button", "aria-expanded": "false" }, [text, h("span", { class: "fold-btn__icon", "aria-hidden": "true" })]);
     btn.addEventListener("click", () => {
       const open = btn.getAttribute("aria-expanded") !== "true";
       list.forEach((i) => {
@@ -1324,7 +1327,7 @@ const CONFIG = {
         ]),
         shot,
       ]),
-      mascot("mascot-hi--peek flagship__mascot", "shh, it's private"),
+      peeker("flagship__peeker"),
     ]);
 
     const facts = (p.facts || []).length
@@ -1387,7 +1390,7 @@ const CONFIG = {
       : null;
 
     // Phone: name, headline, buy button and screenshot; the details open with "More details".
-    const more = foldButton([head.querySelector(".lede"), facts, how, works]);
+    const more = foldButton([facts, how, works], true);
     if (get) {
       const osEl = get.lastElementChild;
       const getMore = foldButton([osEl]);
@@ -3856,6 +3859,61 @@ const CONFIG = {
     });
   }
 
+  /* ---------- account: the card tilts toward the cursor; the mascot shuts its eyes for passwords ---------- */
+  function initAccountFx() {
+    const panel = doc.querySelector(".account__panel");
+    if (!panel) return;
+    const pet = doc.querySelector(".mascot-hi--account");
+    panel.addEventListener("focusin", (e) => {
+      if (pet) pet.classList.toggle("is-shy", e.target.type === "password");
+    });
+    panel.addEventListener("focusout", () => pet && pet.classList.remove("is-shy"));
+    panel.addEventListener("input", (e) => {
+      if (!pet || e.target.type === "password") return;
+      pet.classList.remove("is-hop");
+      void pet.offsetWidth;
+      pet.classList.add("is-hop");
+    });
+    if (reduceMotion.matches || !matchMedia("(hover: hover)").matches) return;
+    panel.addEventListener("pointermove", (e) => {
+      const r = panel.getBoundingClientRect();
+      panel.style.setProperty("--rx", `${((e.clientY - r.top) / r.height - 0.5) * -4}deg`);
+      panel.style.setProperty("--ry", `${((e.clientX - r.left) / r.width - 0.5) * 5}deg`);
+    });
+    panel.addEventListener("pointerleave", () => { panel.style.setProperty("--rx", "0deg"); panel.style.setProperty("--ry", "0deg"); });
+  }
+
+  /* ---------- footer: a spinning "Join us" ring, a cursor spotlight on the giant wordmark, a walking mascot ---------- */
+  function initFooter() {
+    const f = doc.querySelector(".site-footer");
+    if (!f) return;
+    const side = f.querySelector(".footer__cta-side");
+    const join = side && side.querySelector(".footer__join");
+    if (join && C.footer.ring) {
+      const id = "fring-path";
+      const ring = h("div", { class: "footer__ring", "aria-hidden": "true" });
+      ring.innerHTML = `<svg viewBox="0 0 200 200" focusable="false"><defs><path id="${id}" d="M100 100m-78 0a78 78 0 1 1 156 0a78 78 0 1 1-156 0"/></defs><text><textPath href="#${id}" textLength="486" lengthAdjust="spacing">${tpl(C.footer.ring)}</textPath></text></svg>`;
+      ring.append(mascot("footer__ring-mascot"));
+      const row = h("div", { class: "footer__actions" });
+      join.replaceWith(row);
+      row.append(join, ring);
+    }
+    const cta = f.querySelector(".footer__cta");
+    if (cta) cta.append(mascot("mascot-hi--walk footer__walker"));
+    const giant = f.querySelector(".footer__giant");
+    if (giant) {
+      f.addEventListener("pointermove", (e) => {
+        const r = giant.getBoundingClientRect();
+        giant.style.setProperty("--mx", `${e.clientX - r.left}px`);
+        giant.style.setProperty("--my", `${e.clientY - r.top}px`);
+      }, { passive: true });
+      if ("IntersectionObserver" in window) {
+        const io = new IntersectionObserver((es) => es.forEach((e) => e.isIntersecting && (giant.classList.add("is-in"), io.disconnect())), { threshold: 0.2 });
+        io.observe(giant);
+      } else giant.classList.add("is-in");
+    }
+  }
+
   /* ---------- products: the Elements window unfolds from a tilt as it scrolls into view ---------- */
   function initUnfold() {
     const els = [...doc.querySelectorAll("[data-unfold]")];
@@ -3867,7 +3925,7 @@ const CONFIG = {
       const vh = window.innerHeight;
       els.forEach((el) => {
         const r = el.getBoundingClientRect();
-        const u = Math.min(1, Math.max(0, (vh - r.top) / (vh * 0.75)));
+        const u = Math.min(1, Math.max(0, (vh - r.top) / (vh * 0.95)));
         el.style.setProperty("--u", u.toFixed(3));
       });
     };
@@ -3928,6 +3986,8 @@ const CONFIG = {
   initPasses();
   initTilt();
   initUnfold();
+  initFooter();
+  initAccountFx();
   initDetails();
   initMascotLife();
   initLearning();

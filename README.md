@@ -247,7 +247,7 @@ a safety net, not legal advice.
 
 | Rule | Why |
 | --- | --- |
-| The lectures play only on `resources.html`, free and with no account, linked from every page's menu; Watch on the course page opens that page. Only that page's CSP may frame video, and it has no price, sign-in or payment. | CS50 is licensed CC BY-NC-SA 4.0 (non-commercial). Charging ends the licence. YouTube's terms also forbid charging for access to embedded videos. |
+| The lectures play only on `resources.html`, free and with no account, linked from every page's menu; On a paid course page, Watch opens that page only for enrolled students; others are sent to sign in or pay, and the payment is described as covering the guided track, not the lectures. Only that page's CSP may frame video, and it has no price, sign-in or payment. | CS50 is licensed CC BY-NC-SA 4.0 (non-commercial). Charging ends the licence. YouTube's terms also forbid charging for access to embedded videos. |
 | The ₹1,499 guided track sells only your own services (plan, tracking, quizzes, certificate, internship priority, guidance), never access to the lectures; its note says so. | Same licence. |
 | The Resources link stays in every page's menu. | Keeps the free route to the lectures easy to find. |
 | Only the Resources page mentions free courses or lectures. | Your business choice; the check enforces it. |

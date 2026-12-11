@@ -688,7 +688,9 @@ const CONFIG = {
       progress: "{done} of {total} weeks passed",
       signedOut: "Sign in to save your progress, take the quizzes and earn your certificate.",
       signIn: "Sign in or create an account",
-      offline: "Progress tracking, quizzes and certificates open soon. You can watch every lecture now.",
+      offline: "Enrolment, progress tracking, quizzes and certificates open soon.",
+      enroll: "Enroll to start",
+      enrollNote: "Lessons on this page open once you've enrolled and we've checked your payment.",
       watch: "Watch ↗",
       rewatch: "Watch again ↗",
       opened: "Week {week} · {title} is playing in a new tab. Come back here to mark it watched.",
@@ -2723,8 +2725,14 @@ const CONFIG = {
         li.querySelector('[data-act="next"]').addEventListener("click", () => advance(w));
       });
 
-      // Watching is never behind the payment; the guided track (progress, quizzes, certificate) is.
+      // On this page, lessons open only for enrolled students; anyone else is sent to sign in or pay.
       async function watch(w) {
+        if (c.access && access !== "open") {
+          if (access === "out") location.href = `account.html?next=${encodeURIComponent(c.page || `institute.html#course-${id}`)}`;
+          else if (access === "locked") location.href = buyUrl;
+          else msg.textContent = tpl(access === "pending" ? c.access.pending : L.enrollNote);
+          return;
+        }
         play(w);
         if (!user || access !== "open") return;
         const { data, error } = await sb.rpc("start_lesson", { p_course: id, p_week: w });
@@ -2772,7 +2780,7 @@ const CONFIG = {
           } else if (st === "watched") nextBtn.textContent = tpl(L.takeQuiz);
         });
 
-        if (playText) playText.textContent = tpl(L.startWeek, { week: pad(firstOpen()) });
+        if (playText) playText.textContent = c.access && access !== "open" ? tpl(L.enroll) : tpl(L.startWeek, { week: pad(firstOpen()) });
         const act = el.querySelector("[data-addon-action]");
         if (act && c.access && (access === "pending" || access === "open")) {
           act.replaceChildren(h("p", { class: "addon__state", "data-state": access === "open" ? "approved" : "pending", text: tpl(access === "open" ? c.access.active : c.access.pending) }));

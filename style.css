@@ -4156,55 +4156,18 @@ body:has(main > .hero.is-ink:first-child):not(.menu-open) .site-header:not(.is-s
 .fold-btn--all .fold-btn__icon { width: 8px; height: 8px; border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; transform: translateY(-2px) rotate(45deg); transition: transform 0.4s var(--ease); }
 .fold-btn--all[aria-expanded="true"] .fold-btn__icon { transform: translateY(2px) rotate(225deg); }
 
-/* ---------- Footer, loud version: ink sheet, spinning ring, walking mascot, spotlight wordmark ---------- */
-.site-footer {
-  background:
-    radial-gradient(55% 45% at 85% 35%, rgba(204, 17, 26, 0.2), transparent 70%),
-    radial-gradient(50% 40% at 0% 100%, rgba(204, 17, 26, 0.12), transparent 70%),
-    var(--ink);
-  color: var(--on-dark);
-}
-.site-footer .wm__tile { color: var(--white); opacity: 0.035; }
-.site-footer .footer__title { color: var(--ivory); font-size: clamp(3.6rem, 10vw, 9rem); }
-.site-footer .footer__title .accent { color: var(--red); font-style: italic; }
+/* ---------- Footer: plain ink sheet ---------- */
+.site-footer { background: var(--ink); color: var(--on-dark); }
+.site-footer .footer__title { color: var(--ivory); }
+.site-footer .footer__title .accent { color: var(--red); }
 .site-footer .lede, .site-footer .footer__about, .site-footer .eyebrow { color: var(--on-dark-mute); }
-.site-footer .footer__cta { position: relative; border-bottom-color: var(--hair-dark); }
-.site-footer .footer__cta-side { position: relative; }
+.site-footer .footer__cta { border-bottom-color: var(--hair-dark); }
 .site-footer .footer__links a, .site-footer .footer__email, .site-footer .footer__mark { color: var(--on-dark); }
-.site-footer .footer__links a:hover, .site-footer .footer__email:hover { color: var(--red); }
-.site-footer .footer__join { background: var(--red); border-color: var(--red); color: var(--white); }
-.site-footer .footer__join:hover { background: var(--white); border-color: var(--white); color: var(--ink); }
-.footer__actions { display: flex; align-items: center; gap: 28px; margin-top: 28px; }
-.footer__actions .button { margin-top: 0; }
-.footer__ring {
-  position: relative; flex: none;
-  width: clamp(110px, 10vw, 140px); aspect-ratio: 1;
-  pointer-events: none;
-}
-.footer__ring svg { width: 100%; height: 100%; animation: ring-spin 16s linear infinite; overflow: visible; }
-.footer__ring text { fill: var(--on-dark); font-size: 15px; letter-spacing: 0.1em; text-transform: uppercase; }
-.footer__ring-mascot { position: absolute; left: 50%; top: 50%; --m: 44px; transform: translate(-50%, -50%); pointer-events: auto; }
-@keyframes ring-spin { to { transform: rotate(360deg); } }
-.footer__walker { --m: 30px; bottom: -1px; }
-.footer__walker { animation: footer-walk 16s linear infinite; }
-@keyframes footer-walk { from { left: -40px; } to { left: calc(100% + 40px); } }
-.footer__giant {
-  position: relative;
-  color: transparent;
-  -webkit-text-stroke: 1px rgba(255, 255, 255, 0.16);
-  background: radial-gradient(260px circle at var(--mx, 50%) var(--my, 40%), var(--red), rgba(204, 17, 26, 0.35) 40%, transparent 70%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  transform: translateY(40%);
-  opacity: 0;
-  transition: transform 1.4s var(--ease), opacity 1.2s var(--ease-soft);
-}
-.footer__giant.is-in { transform: none; opacity: 1; }
+.site-footer .footer__links a:hover, .site-footer .footer__email:hover { color: var(--white); }
+.site-footer .footer__join { background: var(--white); border-color: var(--white); color: var(--ink); }
+.site-footer .footer__join:hover { background: var(--red); border-color: var(--red); color: var(--white); }
 .site-footer .footer__bottom { border-top-color: var(--hair-dark); }
-@media (prefers-reduced-motion: reduce) {
-  .footer__ring svg, .footer__walker { animation: none; }
-  .footer__giant { transform: none; opacity: 1; transition: none; }
-}
+.site-footer .footer__giant { -webkit-text-stroke: 1px rgba(255, 255, 255, 0.12); background: linear-gradient(180deg, rgba(255, 255, 255, 0.04), transparent 70%); -webkit-background-clip: text; background-clip: text; }
 
 /* ---------- Account, livelier: a glowing card that tilts, fields that rise in, a shy mascot ---------- */
 .account { padding-bottom: clamp(80px, 9vw, 140px); }
@@ -4255,8 +4218,5 @@ body:has(main > .hero.is-ink:first-child):not(.menu-open) .site-header:not(.is-s
 }
 .footer__join { white-space: nowrap; }
 @media (max-width: 560px) {
-  .footer__actions { gap: 16px; }
-  .footer__ring { width: 92px; }
-  .footer__ring-mascot { --m: 30px; }
   .footer__join { padding-inline: 20px; letter-spacing: 0.16em; }
 }

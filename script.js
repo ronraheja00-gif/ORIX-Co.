@@ -918,7 +918,6 @@ const CONFIG = {
     title: "Join *us.*",
     body: "Internship trainings in MCP, Frontend in AI and Backend in AI. Finish one and earn your certificate and an internship at ORIX & Co.",
     button: "Pick your training",
-    ring: "Join us ✦ Build with us ✦ ",
     about: "High tech, deep tech and real products, and the people who learn to build them.",
     company: "Company",
     institute: "Institute",
@@ -3883,37 +3882,6 @@ const CONFIG = {
     panel.addEventListener("pointerleave", () => { panel.style.setProperty("--rx", "0deg"); panel.style.setProperty("--ry", "0deg"); });
   }
 
-  /* ---------- footer: a spinning "Join us" ring, a cursor spotlight on the giant wordmark, a walking mascot ---------- */
-  function initFooter() {
-    const f = doc.querySelector(".site-footer");
-    if (!f) return;
-    const side = f.querySelector(".footer__cta-side");
-    const join = side && side.querySelector(".footer__join");
-    if (join && C.footer.ring) {
-      const id = "fring-path";
-      const ring = h("div", { class: "footer__ring", "aria-hidden": "true" });
-      ring.innerHTML = `<svg viewBox="0 0 200 200" focusable="false"><defs><path id="${id}" d="M100 100m-78 0a78 78 0 1 1 156 0a78 78 0 1 1-156 0"/></defs><text><textPath href="#${id}" textLength="486" lengthAdjust="spacing">${tpl(C.footer.ring)}</textPath></text></svg>`;
-      ring.append(mascot("footer__ring-mascot"));
-      const row = h("div", { class: "footer__actions" });
-      join.replaceWith(row);
-      row.append(join, ring);
-    }
-    const cta = f.querySelector(".footer__cta");
-    if (cta) cta.append(mascot("mascot-hi--walk footer__walker"));
-    const giant = f.querySelector(".footer__giant");
-    if (giant) {
-      f.addEventListener("pointermove", (e) => {
-        const r = giant.getBoundingClientRect();
-        giant.style.setProperty("--mx", `${e.clientX - r.left}px`);
-        giant.style.setProperty("--my", `${e.clientY - r.top}px`);
-      }, { passive: true });
-      if ("IntersectionObserver" in window) {
-        const io = new IntersectionObserver((es) => es.forEach((e) => e.isIntersecting && (giant.classList.add("is-in"), io.disconnect())), { threshold: 0.2 });
-        io.observe(giant);
-      } else giant.classList.add("is-in");
-    }
-  }
-
   /* ---------- products: the Elements window unfolds from a tilt as it scrolls into view ---------- */
   function initUnfold() {
     const els = [...doc.querySelectorAll("[data-unfold]")];
@@ -3986,7 +3954,6 @@ const CONFIG = {
   initPasses();
   initTilt();
   initUnfold();
-  initFooter();
   initAccountFx();
   initDetails();
   initMascotLife();

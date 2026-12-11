@@ -146,8 +146,7 @@ const CONFIG = {
     about: {
       label: "About",
       // The scroll-lit manifesto. Wrap words in *asterisks* to make them the red accent.
-      manifesto:
-        "Most companies choose: build products, or teach people. We do *both.* Our engineers design and ship real software in encryption, infrastructure and privacy, then show others exactly how it was made. So the people we train learn on *real work,* and every product we build gets sharper each time we explain it.",
+      manifesto: "We build. We *teach.*",
       // kept for search engines and screen readers that skip the animation
       statement: "We build *deep* tech as real products, and teach the skills behind them.",
       body: "{name} is a technology company working at the hard end of the field: high tech, deep tech and products we design, ship and support ourselves. Through {institute}, we pass that craft on, so people learn real-world skills by doing real work.",
@@ -1199,7 +1198,7 @@ const CONFIG = {
 
   /* ---------- the mascot, built in script so it can appear anywhere ---------- */
   const MASCOT_SVG =
-    '<svg viewBox="430 330 450 546" focusable="false"><g fill="#DC2528" fill-rule="evenodd"><path d="M447 365 513 430V451L614 515 715 451V430L782 365V473L614 573 447 473Z"/><path d="M447 503 614 601 782 503V665H752V705H692L686 714 614 767 542 714 536 705H478V665H447ZM518 620V665H553V620ZM677 620V665H712V620Z"/><path d="M527 733 614 795 703 733 738 810V870H698V833H678V870H646V833H585V870H553V833H532V870H492V810Z"/></g><g class="mascot-hi__arm" fill="#DC2528"><rect x="724" y="752" width="110" height="32"/><rect x="800" y="606" width="34" height="178"/><rect x="792" y="560" width="50" height="50"/><rect x="792" y="532" width="12" height="32"/><rect x="811" y="524" width="12" height="40"/><rect x="830" y="532" width="12" height="32"/><rect x="774" y="578" width="22" height="16"/></g><g class="mascot-hi__lids" fill="#DC2528"><rect x="518" y="620" width="35" height="45"/><rect x="677" y="620" width="35" height="45"/></g></svg>';
+    '<svg viewBox="430 330 450 546" focusable="false"><g fill="#DC2528" fill-rule="evenodd"><path d="M447 365 513 430V451L614 515 715 451V430L782 365V473L614 573 447 473Z"/><path d="M447 503 614 601 782 503V665H752V705H692L686 714 614 767 542 714 536 705H478V665H447ZM518 620V665H553V620ZM677 620V665H712V620Z"/><path d="M527 733 614 795 703 733 690 780 698 833H678V870H646V833H585V870H553V833H532L540 780Z"/><path d="M527 733 492 810V870H532V833L540 780Z"/></g><path class="mascot-hi__arm" fill="#DC2528" d="M703 733 738 810V870H698V833L690 780Z"/><g class="mascot-hi__lids" fill="#DC2528"><rect x="518" y="620" width="35" height="45"/><rect x="677" y="620" width="35" height="45"/></g></svg>';
   function mascot(cls, bubble) {
     const el = doc.createElement("div");
     el.className = "mascot-hi" + (cls ? " " + cls : "");
@@ -3541,14 +3540,20 @@ const CONFIG = {
     String(tpl(C.home.about.manifesto)).split(/(\*[^*]+\*)/).forEach((part) => {
       if (!part) return;
       const accent = /^\*[^*]+\*$/.test(part);
+      // One span per letter (kept inside its word so words never break); the reader walks letter by letter.
       (accent ? part.slice(1, -1) : part).split(/(\s+)/).forEach((w) => {
         if (!w) return;
         if (/^\s+$/.test(w)) return void text.append(" ");
-        const span = h("span", { class: "mw" + (accent ? " mw--accent" : ""), text: w });
-        words.push(span);
-        text.append(span);
+        const word = h("span", { class: "mword", "aria-hidden": "true" });
+        [...w].forEach((ch) => {
+          const span = h("span", { class: "mw" + (accent ? " mw--accent" : ""), text: ch });
+          words.push(span);
+          word.append(span);
+        });
+        text.append(word);
       });
     });
+    text.setAttribute("aria-label", String(tpl(C.home.about.manifesto)).replace(/\*/g, ""));
     text.setAttribute("data-lit", "0");
     if (reduceMotion.matches || !words.length || !reader) {
       words.forEach((w) => w.classList.add("is-lit"));
@@ -3571,7 +3576,7 @@ const CONFIG = {
       const r = sec.getBoundingClientRect();
       const run = sec.offsetHeight - window.innerHeight;
       const p = Math.min(1, Math.max(0, -r.top / (run || 1)));
-      const lit = Math.min(words.length, Math.round(p * (words.length + 6)));
+      const lit = Math.min(words.length, Math.round(p * (words.length + 3)));
       if (bar) bar.style.transform = `scaleX(${p.toFixed(4)})`;
       if (lit === last) return;
       words.forEach((w, i) => {

@@ -1645,10 +1645,9 @@ svg { display: block; }
   animation-delay: var(--delay, 0s);
 }
 .mascot-hi__arm {
-  transform-box: fill-box;
-  transform-origin: 6% 95%;           /* the shoulder */
-  transform: rotate(120deg) scale(0.2);
-  opacity: 0;
+  /* its outer back limb (no palm, no fingers), lifted from the shoulder to wave, as in the video */
+  transform-box: view-box;
+  transform-origin: 708px 748px;      /* the shoulder, in drawing units (same pivot as the video) */
   animation: mascot-wave 6s var(--ease-soft) infinite;
   animation-delay: var(--delay, 0s);
 }
@@ -1679,22 +1678,24 @@ svg { display: block; }
   animation-delay: var(--delay, 0s);
 }
 @keyframes mascot-wave {
-  0%, 55% { transform: rotate(120deg) scale(0.2); opacity: 0; }
-  61% { transform: rotate(16deg); opacity: 1; }
-  66% { transform: rotate(-8deg); }
-  71% { transform: rotate(16deg); }
-  76% { transform: rotate(-8deg); }
-  82% { transform: rotate(10deg); opacity: 1; }
-  89%, 100% { transform: rotate(120deg) scale(0.2); opacity: 0; }
+  0%, 55% { transform: none; }
+  60% { transform: rotate(-112deg); }
+  64% { transform: rotate(-96deg); }
+  68% { transform: rotate(-126deg); }
+  72% { transform: rotate(-96deg); }
+  76% { transform: rotate(-126deg); }
+  80% { transform: rotate(-104deg); }
+  87%, 100% { transform: none; }
 }
 @keyframes mascot-wave-once {
-  0% { transform: rotate(120deg) scale(0.2); opacity: 0; }
-  14% { transform: rotate(16deg); opacity: 1; }
-  27% { transform: rotate(-8deg); }
-  40% { transform: rotate(16deg); }
-  53% { transform: rotate(-8deg); }
-  66% { transform: rotate(10deg); opacity: 1; }
-  82%, 100% { transform: rotate(120deg) scale(0.2); opacity: 0; }
+  0% { transform: none; }
+  12% { transform: rotate(-112deg); }
+  22% { transform: rotate(-96deg); }
+  32% { transform: rotate(-126deg); }
+  42% { transform: rotate(-96deg); }
+  52% { transform: rotate(-126deg); }
+  62% { transform: rotate(-104deg); }
+  80%, 100% { transform: none; }
 }
 @keyframes mascot-bubble-once {
   0% { opacity: 0; transform: translateY(4px) scale(0.9); }
@@ -1850,7 +1851,7 @@ svg { display: block; }
     transition-delay: 0ms !important;
   }
   .js [data-reveal] { opacity: 1; transform: none; }
-  .mascot-hi__arm { opacity: 0; }
+  .mascot-hi__arm { animation: none !important; transform: none; }
   .mascot-hi__bubble { display: none; }
   .scroll-cue__line::after { display: none; }
 }
@@ -2210,7 +2211,7 @@ a.button { text-decoration: none; }
   padding-block: var(--section);
   overflow: hidden;
 }
-.manifesto.is-live { height: 280vh; }
+.manifesto.is-live { height: 220vh; }
 .manifesto.is-live .manifesto__pin {
   position: sticky;
   top: 0;
@@ -2234,12 +2235,13 @@ a.button { text-decoration: none; }
   margin-top: clamp(28px, 3vw, 48px);
   max-width: 22em;
   font-weight: 400;
-  font-size: clamp(30px, 4.3vw, 70px);
+  font-size: clamp(52px, 10vw, 168px);
   line-height: 1.12;
   letter-spacing: -0.02em;
   color: var(--ink);
 }
 .manifesto.is-live .manifesto__text { color: rgba(10, 10, 10, 0.14); }
+.mword { display: inline-block; white-space: nowrap; }
 .mw {
   display: inline-block;
   transition: color 0.5s var(--ease-soft), transform 0.6s var(--ease);
@@ -2262,7 +2264,7 @@ a.button { text-decoration: none; }
 }
 .manifesto:not(.is-live) .manifesto__reader { display: none; }
 .mascot-hi--reader {
-  --m: clamp(26px, 2.6vw, 40px);
+  --m: clamp(36px, 4.4vw, 78px);
   position: absolute;
   left: 0;
   bottom: 0.1em;
@@ -2875,7 +2877,7 @@ a.button { text-decoration: none; }
   .flagship__mascot { --m: 44px; }
   .jump__link { font-size: 16px; padding: 12px 16px; }
   .mascot-hi--peek.pcard__mascot { --m: 52px; }
-  .manifesto__text { font-size: clamp(26px, 7.4vw, 34px); }
+  .manifesto__text { font-size: clamp(44px, 14vw, 72px); }
 }
 @media (prefers-reduced-motion: reduce) {
   .mascot-hi--walk,
@@ -2911,9 +2913,9 @@ a.button { text-decoration: none; }
 @media (prefers-reduced-motion: reduce) { .visual .v-dot { animation: none; } }
 /* the last lit word makes room for the reader standing beside it */
 .mw { transition: color 0.5s var(--ease-soft), transform 0.6s var(--ease), margin 0.42s var(--ease); }
-.mw.is-head { margin-right: 0.66em; }
+.mw.is-head { margin-right: 0.5em; }
 @media (max-width: 860px) {
-  .mascot-hi--reader { --m: max(0.6em, 20px); }
+  .mascot-hi--reader { --m: max(0.55em, 28px); }
   .mw.is-head { margin-right: max(0.76em, 26px); }
 }
 
@@ -3855,7 +3857,7 @@ body[data-page] .quiz .quiz__actions .button:hover, body[data-page] .quiz .quiz_
 }
 .peeker .mascot-hi { width: 100%; transform: translateY(80%); animation: peek-out 9s cubic-bezier(0.45, 0, 0.2, 1) infinite; animation-delay: var(--peek-delay, 1.2s); }
 .peeker .mascot-hi svg { animation: peek-look 9s ease-in-out infinite; animation-delay: var(--peek-delay, 1.2s); transform-origin: 50% 90%; }
-.peeker .mascot-hi__arm { display: none; }
+.peeker .mascot-hi__arm { animation: none; }
 .peeker .mascot-hi__lids rect { animation: peek-blink 9s infinite; animation-delay: var(--peek-delay, 1.2s); }
 @keyframes peek-out {
   0%, 10% { transform: translateY(80%); }

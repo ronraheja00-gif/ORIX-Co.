@@ -148,15 +148,15 @@ const CONFIG = {
       // The scroll-lit manifesto. Wrap words in *asterisks* to make them the red accent.
       manifesto: "We build. We *teach.*",
       // kept for search engines and screen readers that skip the animation
-      statement: "We build *deep* tech as real products, and teach the skills behind them.",
-      body: "{name} is a technology company working at the hard end of the field: high tech, deep tech and products we design, ship and support ourselves. Through {institute}, we pass that craft on, so people learn real-world skills by doing real work.",
+      statement: "We build *deep* tech, and teach it.",
+      body: "Our own products, designed and shipped in-house. The craft behind them, taught through {institute}.",
       pillarsLabel: "What we focus on",
       // What we focus on. Shown as a four-column index under the statement.
       pillars: [
-        { icon: "chip", title: "High tech", text: "Modern software and systems, engineered for performance and built to last." },
-        { icon: "atom", title: "Deep tech", text: "Research-led work on hard problems, taken from first principles to a working system." },
-        { icon: "cube", title: "Product-first", text: "We build our own products end to end. Things people actually use, not slideware." },
-        { icon: "steps", title: "Real-world skills", text: "Hands-on learning drawn from live projects, so people leave able to do the work." },
+        { icon: "chip", title: "High tech", text: "Fast systems, built to last." },
+        { icon: "atom", title: "Deep tech", text: "Hard problems, first principles." },
+        { icon: "cube", title: "Product-first", text: "Our own products, end to end." },
+        { icon: "steps", title: "Real-world skills", text: "Learn on live projects." },
       ],
       // Placeholders — replace with verified figures.
       stats: [
@@ -1471,10 +1471,6 @@ const CONFIG = {
           ])
         )
       );
-      // Phone: first two cards, the rest behind "More details".
-      if (el.nextElementSibling && el.nextElementSibling.classList.contains("fold-btn")) el.nextElementSibling.remove();
-      const more = foldButton([...el.children].slice(2));
-      if (more) el.after(more);
     },
 
     stats(el) {

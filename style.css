@@ -4401,3 +4401,12 @@ body[data-page] .footer__cta-side .button:hover, body[data-page] .footer__cta-si
 .hero--home .hero__apply .arrow { color: #fff; transform: none; }
 @media (max-height: 620px) { .mobile-menu { padding: calc(var(--header-h) + 2vh) var(--gutter) 24px; } .mobile-menu__list a { padding: 16px 0; } }
 .dash__sub { margin-top: 32px; }
+
+/* The logo in front of the company name, wherever it is written */
+.orix { white-space: nowrap; }
+.orix__mark { display: inline-block; width: auto; height: 1.15em; margin-right: 0.7em; vertical-align: -0.22em; fill: #CC111A; }
+.orix__shade { fill: #A30C14; }
+.footer__giant { font-size: clamp(3.4rem, 17.6vw, 21rem); }
+.footer__giant .orix__mark { height: 0.74em; margin-right: 0.12em; vertical-align: -0.06em; fill: rgba(255, 255, 255, 0.03); stroke: rgba(255, 255, 255, 0.12); stroke-width: 1px; vector-effect: non-scaling-stroke; overflow: visible; }
+.footer__giant .orix__mark path { vector-effect: non-scaling-stroke; }
+.footer__giant .orix__shade { display: none; }

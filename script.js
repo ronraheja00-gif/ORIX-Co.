@@ -1075,6 +1075,30 @@ const CONFIG = {
     set('meta[name="twitter:description"]', desc);
   }
 
+  /* ---------- the logo in front of every "ORIX & Co." ----------
+     Runs once after the page is built. Skips the header, the footer block and the
+     landing title, which have the logo already. */
+  function addMarks() {
+    const name = C.COMPANY_NAME;
+    const walk = doc.createTreeWalker(doc.body, NodeFilter.SHOW_TEXT);
+    const found = [];
+    while (walk.nextNode()) {
+      const n = walk.currentNode;
+      if (n.data.includes(name) && !n.parentElement.closest(".brand, .footer__mark, .hero__title, .orix, svg, script, style, noscript, option, title")) found.push(n);
+    }
+    found.forEach((n) => {
+      const parts = n.data.split(name);
+      const wrap = h("span", null, parts.flatMap((t, i) => {
+        if (!i) return [t];
+        const one = h("span", { class: "orix" });
+        one.innerHTML = '<svg class="orix__mark" viewBox="0 0 370 530" aria-hidden="true" focusable="false"><path d="M0 4 43 110 184 221 327 110 369 4V144L184 287 0 144Z"/><path d="M0 170 163 293 133 330 52 267Z"/><path d="M369 166 315 266 234 333V485L184 528 134 485V331L184 307Z"/><path class="orix__shade" d="M134 331 184 307V528L134 485Z"/></svg>';
+        one.append(name);
+        return [one, t];
+      }));
+      n.replaceWith(wrap);
+    });
+  }
+
   /* ---------- simple bindings ---------- */
   function bindText() {
     doc.querySelectorAll("[data-c]").forEach((el) => {
@@ -4338,6 +4362,7 @@ const CONFIG = {
   initHero();
   initForm();
   initAccount();
+  addMarks();
   initDepth();
   initMascotSlots();
   initManifesto();

@@ -65,7 +65,7 @@ const CONFIG = {
     },
     free: {
       title: "Resources — {name}",
-      description: "Watch great programming and AI courses free, right on {name}. No account, no fee.",
+      description: "Resources from {institute}. Coming soon.",
     },
     notfound: {
       title: "Page not found — {name}",
@@ -91,9 +91,12 @@ const CONFIG = {
     paid: "We have your payment details. As soon as we've checked the payment, this page turns into your study space. Come back here any time.",
   },
 
-  // resources.html: the lectures, playing on this site, free and without an account.
+  // resources.html. When open: the lectures, playing on this site, free and without an account.
   // Courses come from institute.courses (same weeks and video).
+  // `soon: true` shows only "Coming soon". Set it to false to bring the lectures back.
   freeCourses: {
+    soon: true,
+    soonTitle: "Coming *soon.*",
     label: "Resources",
     title: "Watch and learn, *free.*",
     lede: "Great courses from great teachers, playing right here. No account and no fee.",
@@ -1508,6 +1511,9 @@ const CONFIG = {
 
     "free-courses"(el) {
       const F = C.freeCourses;
+      if (F.soon) return void el.closest("section").remove();
+      doc.querySelector("[data-free-soon]").remove();
+      el.closest("section").hidden = false;
       const hash = /^#([a-z0-9-]+)-w(\d+)$/i.exec(location.hash);
       el.replaceChildren(
         ...C.institute.courses.items.filter((c) => c.video).map((c) => {
@@ -2785,7 +2791,8 @@ const CONFIG = {
       return m >= 60 ? `${Math.floor(m / 60)}h ${pad(m % 60)}m` : `${m}m`;
     };
     const clock = (s) => (s >= 3600 ? `${Math.floor(s / 3600)}:${pad(Math.floor((s % 3600) / 60))}:${pad(s % 60)}` : `${pad(Math.floor(s / 60))}:${pad(s % 60)}`);
-    const lessonHref = (w) => c.weeks[w].url || `resources.html#${encodeURIComponent(id)}-w${w}`;
+    // The lecture opens on Harvard's own YouTube video, at this week's start.
+    const lessonHref = (w) => c.weeks[w].url || `https://www.youtube.com/watch?v=${encodeURIComponent(c.video.id)}&t=${c.weeks[w].start}s`;
     const first = (((user.user_metadata || {}).full_name || "").trim().split(/\s+/)[0] || "").slice(0, 24);
 
     /* --- small parts --- */
@@ -2993,7 +3000,7 @@ const CONFIG = {
       );
       // A real link, so no pop-up blocker can stop the lesson from opening.
       const lesson = (text, cls) => {
-        const a = h("a", { class: `st-btn ${cls || ""}`.trim(), href: lessonHref(w), target: "_blank", rel: c.weeks[w].url ? "noopener noreferrer" : null }, [h("span", { text }), h("span", { class: "st-btn__out", "aria-hidden": "true", text: "↗" })]);
+        const a = h("a", { class: `st-btn ${cls || ""}`.trim(), href: lessonHref(w), target: "_blank", rel: "noopener noreferrer" }, [h("span", { text }), h("span", { class: "st-btn__out", "aria-hidden": "true", text: "↗" })]);
         a.addEventListener("click", () => begin(w));
         return a;
       };

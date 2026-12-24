@@ -26,7 +26,7 @@ const badClaims = [...strings(code), ...visibleHtml.map(([, t]) => t.replace(/<[
 rule("No '100%' or guaranteed-outcome claims", !badClaims.length, badClaims.map((s) => `"${s.trim().slice(0, 80)}"`).join("; "));
 
 // 2. CS50 lectures are never sold (CC BY-NC-SA non-commercial; YouTube terms forbid charging
-//    for embedded videos). They play only on resources.html, free and with no account;
+//    for embedded videos). The study space links to Harvard's own public YouTube video;
 //    the paid guided track sells our own service and never gates the video.
 const course = js.slice(js.indexOf("courses: {"), js.indexOf("programs: {"));
 const paid = /\baccess:\s*{/.test(course);
@@ -39,8 +39,8 @@ const embedRe = /youtube(-nocookie)?\.com\/embed|player\.vimeo\.com/;
 rule("Video embeds live only in the Resources renderer", !embedRe.test(code.replace(code.slice(fStart, fEnd), "").replace(aiBlock, "")), "an embed URL is outside the free-courses renderer");
 rule("Resources page has no price, sign-in or payment", freeBlock && !/₹|price|backend\(|sb\.|rpc\(|has_course_access/.test(freeBlock) && !/<script[^>]*supabase/i.test(read("resources.html")), "resources.html must stay free and account-free");
 rule("Only resources.html may frame video (CSP)", pages.every((f) => (f === "resources.html" ? /frame-src https:\/\/www\.youtube-nocookie\.com;/.test(read(f)) : /frame-src 'none'/.test(read(f)))), "frame-src must be 'none' everywhere else, and only youtube-nocookie on resources.html");
-rule("Resources page (free lectures) is linked from every page's menu", pages.filter((f) => f !== "resources.html" && f !== "404.html").every((f) => /href="resources\.html"/.test(read(f))), "add the Resources link to the nav");
-rule("Watch on the paid course opens the free player", /`resources\.html#\$\{/.test(code), "Watch must open resources.html");
+rule("Resources page is linked from every page's menu", pages.filter((f) => f !== "resources.html" && f !== "404.html").every((f) => /href="resources\.html"/.test(read(f))), "add the Resources link to the nav");
+rule("Lecture buttons open the public YouTube video, not a gated embed", code.includes("`https://www.youtube.com/watch?v=${encodeURIComponent(c.video.id)}"), "lessonHref must link to youtube.com/watch");
 const accessNote = (course.match(/access:\s*{[\s\S]*?\bnote:\s*"([^"]*)"/) || [])[1] || "";
 rule("Paid track is sold as our service, not the lectures", !paid || (/covers Adore's guided track/i.test(accessNote) && !/(lecture|video|course) access/i.test(accessNote)), "access.note must say the payment covers the guided track");
 // Business rule: "free" lectures are talked about only on resources.html.

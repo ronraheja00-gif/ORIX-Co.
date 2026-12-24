@@ -160,8 +160,9 @@ All Account page text is in `account` in `CONFIG`; the home section is `home.joi
 
 ## Free courses, the guided track, quizzes and certificates
 
-**Resources page (`resources.html`, "Resources" in the menu).** Every lecture plays
-here, free, with no account: pick a week and it plays from the full-course YouTube
+**Resources page (`resources.html`, "Resources" in the menu).** For now it only says
+"Coming soon" (`CONFIG.freeCourses.soon`). Set `soon: false` to bring back what
+follows, and update the page's description. When open, every lecture plays here, free, with no account: pick a week and it plays from the full-course YouTube
 video (youtube-nocookie). Links like `resources.html#python-w3` open on week 3. The
 page is built from `CONFIG.institute.courses`; its headings and the extra playlists
 are in `CONFIG.freeCourses`. It is the only page allowed to frame video, and the
@@ -251,9 +252,9 @@ a safety net, not legal advice.
 
 | Rule | Why |
 | --- | --- |
-| The lectures play only on `resources.html`, free and with no account, linked from every page's menu; On a paid course page, Watch opens that page only for enrolled students; others are sent to sign in or pay, and the payment is described as covering the guided track, not the lectures. Only that page's CSP may frame video, and it has no price, sign-in or payment. | CS50 is licensed CC BY-NC-SA 4.0 (non-commercial). Charging ends the licence. YouTube's terms also forbid charging for access to embedded videos. |
+| The lectures are never sold or locked. The study space's lecture button opens Harvard's own public YouTube video at the right minute; the payment is described as covering the guided track. Videos may be framed only on `resources.html`, which has no price, sign-in or payment. | CS50 is licensed CC BY-NC-SA 4.0 (non-commercial). Charging ends the licence. YouTube's terms also forbid charging for access to embedded videos. |
 | The ₹1,499 guided track sells only your own services (plan, tracking, quizzes, certificate, internship), never access to the lectures; its note says so. | Same licence. |
-| The Resources link stays in every page's menu. | Keeps the free route to the lectures easy to find. |
+| The Resources link stays in every page's menu. | Ready for when the page opens. |
 | Only the Resources page mentions free courses or lectures. | Your business choice; the check enforces it. |
 | No "100%", "guaranteed" or "assured" placement/internship/job claims. | Consumer Protection Act 2019 and the CCPA guidelines on coaching advertisements (2024). |
 | No struck-out "was" price unless it is real: set `regularPrice` and `offerEnds`, and actually charge the regular price after that date. | False reference prices are misleading ads and a dark pattern (CCPA Dark Patterns Guidelines 2023). |

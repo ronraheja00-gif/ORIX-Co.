@@ -70,9 +70,9 @@ Each product row has an abstract panel drawn from the logo's geometry (`visual: 
 
 ### Enquiry form
 
-This is the short form on the Institute page, separate from accounts. The form validates in the browser and shows a thank-you message, but nothing is sent yet. See the `TODO` in `initForm()` in `script.js`. The simplest options are:
-- **Netlify Forms:** add `name="enquiry" data-netlify="true"` to the `<form>` and post the data with `fetch`.
-- **Formspree** or your own API: `fetch(endpoint, { method: "POST", body: ... })`.
+This is the short form on the Institute page, separate from accounts. It saves to the `enquiries`
+table in Supabase. Anyone can send one; only the admin can read them, on the Account page under
+"Enquiries".
 
 ## Product downloads
 
@@ -285,17 +285,19 @@ npx serve .
 
 ## Deploy
 
-**Netlify:** drag the folder into app.netlify.com/drop, or connect the repo with no build command and `.` as the publish directory.
+The host runs `bash tools/build.sh`, which copies only the public files into `dist/`, and
+publishes `dist/`. Never publish the whole folder: `supabase/` holds the quiz answers.
 
-**Vercel:** import the repo and choose Framework preset "Other", with no build command and the root as the output directory. Or run:
+**Cloudflare (recommended: free, allows business sites).** Workers & Pages → Create → import this
+repository. Build command `bash tools/build.sh`, deploy command `npx wrangler deploy`
+(`wrangler.jsonc` has the rest). Add a build variable `SITE_URL` with the live address.
+Every push then updates the site.
 
-```bash
-npx vercel
-```
+**Netlify / Vercel:** import the repository; `netlify.toml` and `vercel.json` set the build. Vercel's
+free plan is for non-commercial sites only. GitHub Pages does not allow online shops.
 
-**GitHub Pages:** in the repo settings, under Pages, choose "Deploy from a branch", select the branch and `/ (root)`.
-
-Once you know the domain, make `og:image` / `twitter:image` absolute URLs (for example `https://yourdomain.com/og-image.png`) and add `og:url` in each page's `<head>`. Most social crawlers require absolute image URLs.
+`SITE_URL` (for example `https://yourdomain.com`) makes the link-preview picture and sitemap work.
+After the first deploy, set the same address in Supabase → Authentication → URL Configuration.
 
 ## Security
 
@@ -311,7 +313,7 @@ Already in the site:
   in a private bucket and are handed out through 2-minute links to approved buyers only.
 - **Server headers** in `_headers` (Netlify, Cloudflare Pages) and `vercel.json` (Vercel):
   CSP with `frame-ancestors 'none'` (no clickjacking), HSTS, `nosniff`, a strict referrer policy and
-  a locked-down Permissions-Policy. `_redirects` keeps `supabase/`, `screenshots/` and this README off
+  a locked-down Permissions-Policy. `tools/build.sh` keeps `supabase/`, `screenshots/` and this README off
   the live site. On another host, copy the same headers into its config.
 - `/.well-known/security.txt` tells researchers where to report problems.
 

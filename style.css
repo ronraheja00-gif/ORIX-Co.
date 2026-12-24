@@ -4400,3 +4400,4 @@ body[data-page] .footer__cta-side .button:hover, body[data-page] .footer__cta-si
 .hero--home:has(.hero__apply:hover, .hero__apply:focus-visible) .hero__apply { background: var(--red); border-color: var(--red); color: #fff; }
 .hero--home .hero__apply .arrow { color: #fff; transform: none; }
 @media (max-height: 620px) { .mobile-menu { padding: calc(var(--header-h) + 2vh) var(--gutter) 24px; } .mobile-menu__list a { padding: 16px 0; } }
+.dash__sub { margin-top: 32px; }

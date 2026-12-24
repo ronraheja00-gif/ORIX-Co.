@@ -1,17 +1,9 @@
-# Keep working files off the live site (Netlify and Cloudflare Pages).
-/supabase/*     /404.html   404
-/screenshots/*  /404.html   404
-/README.md      /404.html   404
-/vercel.json    /404.html   404
-/tools/*        /404.html   404
-
 # Old name of the Resources page.
 /free-courses.html  /resources.html  301
-/free-courses       /resources.html   301
+/free-courses       /resources.html  301
 
-# Short link to share: yoursite.com/python opens the Python course page.
-/python  /python-course.html  200
-# Internship trainings
-/mcp          /mcp-internship.html          200
-/ai-frontend  /ai-frontend-internship.html  200
-/ai-backend   /ai-backend-internship.html   200
+# Short links to share, e.g. yoursite.com/python
+/python       /python-course.html           302
+/mcp          /mcp-internship.html          302
+/ai-frontend  /ai-frontend-internship.html  302
+/ai-backend   /ai-backend-internship.html   302

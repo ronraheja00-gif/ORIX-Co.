@@ -758,6 +758,8 @@ const CONFIG = {
       fields: { name: "Name", email: "Email", phone: "Phone", program: "Program", programPlaceholder: "Select a program" },
       submit: "Send enquiry",
       success: "Thank you, {first}. We will be in touch.",
+      sending: "Sending…",
+      failed: "That did not send. Please try again, or write to {email}.",
       errors: {
         name: "Please enter your name.",
         email: "Please enter a valid email.",
@@ -879,6 +881,8 @@ const CONFIG = {
       approve: "Approve",
       reject: "Reject",
       recent: "Recently checked",
+      enquiries: "Enquiries",
+      noEnquiries: "No enquiries yet.",
       check: "Check your bank app for ₹{amount} with reference {utr} before approving.",
     },
     statuses: { received: "Received", reviewing: "In review", accepted: "Accepted", declined: "Not this time" },
@@ -2333,7 +2337,7 @@ const CONFIG = {
     if (target) requestAnimationFrame(() => target.scrollIntoView({ block: "start" }));
   }
 
-  /* ---------- enquiry form (front-end only) ---------- */
+  /* ---------- enquiry form: saved to the enquiries table; the admin reads them on the Account page ---------- */
   function initForm() {
     const form = doc.querySelector("[data-enquiry]");
     if (!form) return;
@@ -2366,7 +2370,7 @@ const CONFIG = {
       });
     });
 
-    form.addEventListener("submit", (e) => {
+    form.addEventListener("submit", async (e) => {
       e.preventDefault();
       const fields = [...form.querySelectorAll("input, select")].filter((f) => rules[f.name]);
       const invalid = fields.filter((f) => !check(f));
@@ -2378,10 +2382,20 @@ const CONFIG = {
 
       const data = Object.fromEntries(new FormData(form));
 
-      // TODO: connect a backend. Options: Netlify Forms (add data-netlify="true"
-      // to the <form>), Formspree, or your own API endpoint, e.g.
-      //   await fetch("/api/enquiry", { method: "POST", body: JSON.stringify(data) });
-      // Until then, submissions are validated and acknowledged in the browser only.
+      const send = form.querySelector("button[type=submit]");
+      if (send.disabled) return;
+      send.disabled = true;
+      status.textContent = A.sending;
+      const val = (k) => String(data[k] || "").trim();
+      let failed = true;
+      try {
+        const sb = backend();
+        if (sb) failed = !!(await sb.from("enquiries").insert({ name: val("name"), email: val("email"), phone: val("phone"), program: val("program") })).error;
+      } catch (err) {
+        failed = true;
+      }
+      send.disabled = false;
+      if (failed) return void (status.textContent = tpl(A.failed));
 
       const first = (data.name || "").trim().split(/\s+/)[0];
       status.textContent = tpl(A.success, { first });
@@ -3879,6 +3893,20 @@ const CONFIG = {
               ]);
             })
           : [empty(T.none)])
+      );
+      const enq = await sb.from("enquiries").select("id, name, email, phone, program, created_at").order("created_at", { ascending: false }).limit(50);
+      if (enq.error) return void (adminStatus.textContent = A.errors.generic);
+      $("[data-admin-enquiries]").replaceChildren(
+        ...(enq.data.length
+          ? enq.data.map((q) =>
+              h("li", { class: "dash__row" }, [
+                h("div", null, [
+                  h("p", { class: "dash__title", text: `${q.name} · ${q.program}` }),
+                  h("p", { class: "dash__meta", text: `${q.email} · ${q.phone} · ${fmtDate(q.created_at)}` }),
+                ]),
+              ])
+            )
+          : [empty(T.noEnquiries)])
       );
     }
 

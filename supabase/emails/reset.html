@@ -1,9 +1,52 @@
-<div style="background:#f5f3ee;padding:32px 12px;font-family:Georgia,'Times New Roman',serif;color:#0a0a0a">
-  <div style="max-width:480px;margin:0 auto;background:#ffffff;border:1px solid #e4e0d8;padding:36px 28px">
-    <p style="margin:0 0 28px;font-size:18px;letter-spacing:2px">ORIX <span style="color:#cc111a">&amp;</span> Co.</p>
-    <h1 style="margin:0 0 14px;font-size:28px;line-height:1.2;font-weight:normal">Choose a new password</h1>
-    <p style="margin:0 0 26px;font-size:16px;line-height:1.6;color:#45413c">We got a request to reset the password for your ORIX &amp; Co. account.</p>
-    <p style="margin:0 0 26px"><a href="{{ .ConfirmationURL }}" style="display:inline-block;background:#0a0a0a;color:#ffffff;padding:15px 26px;font-size:15px;text-decoration:none">Choose a new password</a></p>
-    <p style="margin:0;font-size:13px;line-height:1.6;color:#6b665f">The link works once, for one hour. If this was not you, ignore this email. Your password stays the same.</p>
-  </div>
-</div>
+<!doctype html>
+<html lang="en" xmlns:o="urn:schemas-microsoft-com:office:office">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="x-apple-disable-message-reformatting">
+<meta name="format-detection" content="telephone=no, date=no, address=no, email=no, url=no">
+<meta name="color-scheme" content="light only">
+<meta name="supported-color-schemes" content="light only">
+<title>ORIX &amp; Co.</title>
+<!--[if mso]><xml><o:OfficeDocumentSettings><o:PixelsPerInch>96</o:PixelsPerInch></o:OfficeDocumentSettings></xml><![endif]-->
+<style>
+:root { color-scheme: light only; }
+body { margin: 0; padding: 0; -webkit-text-size-adjust: 100%; -ms-text-size-adjust: 100%; }
+table { border-collapse: collapse; mso-table-lspace: 0; mso-table-rspace: 0; }
+img { border: 0; display: block; }
+@media (max-width: 480px) {
+  .outer { padding: 0 !important; }
+  .pad { padding-left: 24px !important; padding-right: 24px !important; }
+  .head { font-size: 38px !important; line-height: 42px !important; }
+  .btn, .btn a { display: block !important; text-align: center !important; }
+  .btnwrap { width: 100% !important; }
+}
+</style>
+</head>
+<body style="margin:0;padding:0;background-color:#F1ECE5;">
+<div style="display:none;max-height:0;overflow:hidden;mso-hide:all;font-size:1px;line-height:1px;color:#F1ECE5;">Choose a new password for your account.</div>
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="#F1ECE5" style="background-color:#F1ECE5;">
+<tr><td class="outer" align="center" style="padding:32px 12px;">
+<!--[if mso]><table role="presentation" width="600" cellpadding="0" cellspacing="0" border="0" align="center"><tr><td><![endif]-->
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="#FFFFFF" style="max-width:600px;margin:0 auto;background-color:#FFFFFF;">
+<tr><td align="center" bgcolor="#FAF8F5" style="background-color:#FAF8F5;">
+<img src="https://owvkzguijogiweywhvjp.supabase.co/storage/v1/object/public/brand/banner.jpg" width="600" alt="ORIX &amp; Co." style="width:100%;max-width:600px;height:auto;display:block;font-family:'Times New Roman',Times,Georgia,serif;font-size:40px;line-height:120px;color:#0A0A0A;text-align:center;">
+</td></tr>
+<tr><td class="pad" align="left" style="padding:44px 48px 0 48px;font-family:'Times New Roman',Times,Georgia,serif;font-size:12px;line-height:18px;letter-spacing:3px;color:#6A6661;"><span style="color:#CC111A;">&mdash;</span>&nbsp; PASSWORD RESET</td></tr>
+<tr><td class="pad head" align="left" style="padding:16px 48px 0 48px;font-family:'Times New Roman',Times,Georgia,serif;font-size:46px;line-height:50px;letter-spacing:-0.5px;color:#0A0A0A;">Choose a new <span style="color:#CC111A;font-style:italic;">password.</span></td></tr>
+<tr><td class="pad" align="left" style="padding:18px 48px 0 48px;font-family:'Times New Roman',Times,Georgia,serif;font-size:18px;line-height:28px;color:#4B4844;">We got a request to reset the password for your ORIX &amp; Co. account.</td></tr>
+<tr><td class="pad" align="left" style="padding:30px 48px 0 48px;">
+<table role="presentation" class="btnwrap" cellpadding="0" cellspacing="0" border="0"><tr>
+<td class="btn" align="center" bgcolor="#0A0A0A" style="background-color:#0A0A0A;mso-padding-alt:20px 34px;"><a href="{{ .ConfirmationURL }}" target="_blank" style="display:inline-block;padding:20px 34px;font-family:'Times New Roman',Times,Georgia,serif;font-size:14px;line-height:20px;letter-spacing:2.5px;color:#FFFFFF;text-decoration:none;mso-padding-alt:0;">CHOOSE A NEW PASSWORD &nbsp;<span style="color:#FF5A61;">&rarr;</span></a></td>
+</tr></table>
+</td></tr>
+<tr><td class="pad" align="left" style="padding:30px 48px 0 48px;font-family:'Times New Roman',Times,Georgia,serif;font-size:15px;line-height:23px;color:#6A6661;">The link works once, for one hour. If this was not you, ignore this email. Your password stays the same.</td></tr>
+<tr><td class="pad" align="left" style="padding:14px 48px 0 48px;font-family:'Times New Roman',Times,Georgia,serif;font-size:15px;line-height:23px;color:#6A6661;">Button not working? <a href="{{ .ConfirmationURL }}" target="_blank" style="color:#CC111A;text-decoration:underline;">Open the link here</a>.</td></tr>
+<tr><td class="pad" align="right" valign="bottom" style="padding:20px 48px 0 48px;font-size:0;line-height:0;"><img src="https://owvkzguijogiweywhvjp.supabase.co/storage/v1/object/public/brand/mascot.png" width="50" height="75" alt="" style="width:50px;height:75px;display:inline-block;vertical-align:bottom;"></td></tr>
+<tr><td class="pad" align="left" bgcolor="#0A0A0A" style="background-color:#0A0A0A;padding:26px 48px 28px 48px;font-family:'Times New Roman',Times,Georgia,serif;font-size:14px;line-height:22px;color:#B9B5AF;"><span style="font-size:18px;line-height:26px;color:#FFFFFF;">ORIX <span style="color:#FF5A61;font-style:italic;">&amp;</span> Co.</span><br>Questions? <a href="mailto:orixandco@gmail.com" style="color:#FFFFFF;text-decoration:underline;">orixandco@gmail.com</a></td></tr>
+</table>
+<!--[if mso]></td></tr></table><![endif]-->
+</td></tr>
+</table>
+</body>
+</html>

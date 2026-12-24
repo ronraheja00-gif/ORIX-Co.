@@ -336,6 +336,9 @@ Supabase's built-in email only reaches your own Supabase team members, so studen
 Emails → Templates: `confirm.html` for "Confirm signup", `reset.html` for "Reset password". Then raise
 the emails-per-hour limit under Authentication → Rate Limits.
 
+Their pictures (`supabase/emails/images/`) are served from the public `brand` storage bucket, so they
+work in every inbox whatever the site's address is. Replace them there to change the emails.
+
 ## Accessibility and motion
 
 - Semantic landmarks, a skip link, visible red focus outlines, labelled form fields with live error messages, and `aria-current` on the current nav link.

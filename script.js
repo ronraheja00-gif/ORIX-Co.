@@ -61,7 +61,7 @@ const CONFIG = {
     },
     course: {
       title: "Internship Training: Python — {institute}",
-      description: "A ten-week Python internship training with a guided study space, weekly quizzes, a certificate and an internship at ORIX & Co. Lectures from Harvard's CS50P.",
+      description: "A ten-week Python internship training with a guided study space, weekly quizzes, a certificate and an internship. Lectures from Harvard's CS50P.",
     },
     free: {
       title: "Resources — {name}",
@@ -101,8 +101,8 @@ const CONFIG = {
     weeks: "Weeks",
     play: "Play week {week}",
     playing: "Now playing: week {week} · {title}",
-    more: "Want progress tracking, weekly quizzes, a certificate and an internship at ORIX & Co.?",
-    moreCta: "See the course",
+    more: "Want progress tracking, weekly quizzes, a certificate and an internship?",
+    moreCta: "See the internship training",
     // Generative AI: each video of CodeWithHarry's "Generative AI Series" playlist is its own
     // course card. To add one, copy an item: `video` is the part after v= in the link.
     ai: {
@@ -141,6 +141,8 @@ const CONFIG = {
       sub: "{tagline}",
       cta: "Explore our products",
       ctaHref: "products.html",
+      apply: "Apply for internship",
+      applyHref: "python-course.html",
       scroll: "Scroll",
       // Bottom bar of the hero: product names on the left (from products.items), this link on the right.
       sideLink: { label: "{institute}", href: "institute.html" },
@@ -389,6 +391,9 @@ const CONFIG = {
           num: "Open now",
           title: "Internship Training: Python",
           based: "Built on Harvard's CS50P",
+          // The Resources page plays the lectures only, so they keep the course's own name there.
+          freeTitle: "Programming with Python",
+          freeNum: "Harvard CS50P",
           // One credit for where the lectures come from. Keep it to this single mark:
           // repeating Harvard's logo across the course would imply Harvard runs or endorses it.
           // Paid access (Rs 1,499 by UPI, approved by you): unlocks the guided track on this site:
@@ -412,7 +417,7 @@ const CONFIG = {
               "Quiz after every week",
               "Cheat sheets and warm-ups",
               "Adore certificate",
-              "Internship at ORIX & Co.",
+              "Internship when you finish",
             ],
             // Describe only what the payment buys. Lectures must never be locked behind it.
             note: "One-time UPI payment, unlocked once we've checked it. All sales are final. Your payment covers Adore's guided track: the study space, progress tracking, cheat sheets, quizzes, certificate and internship.",
@@ -430,7 +435,7 @@ const CONFIG = {
             ["Length", "About 16 hours of lectures"],
             ["Pace", "10 weeks · 3 to 9 hours a week"],
             ["Price", "₹1,499 · one time"],
-            ["You get", "Certificate + internship at ORIX & Co."],
+            ["You get", "Certificate + internship"],
           ],
           video: { id: "nLRL_NcnK-4", title: "Harvard CS50's Introduction to Programming with Python, full course" },
           // Each week plays its own part of the full-course video (start and end in seconds).
@@ -453,14 +458,14 @@ const CONFIG = {
             "Lectures and materials: CS50's Introduction to Programming with Python by David J. Malan, Harvard University, licensed under CC BY-NC-SA 4.0. Adore Institute of Technology is not affiliated with or endorsed by Harvard University or CS50.",
           weeksLabel: "Ten weeks",
           // What finishing earns. Keep this true: change it if the arrangement changes.
-          reward: "Finish all ten weeks and pass every quiz to earn your {institute} certificate and an internship at ORIX & Co.",
-          rewardSmall: "The internship is with ORIX & Co. itself. Role, dates, length and terms are agreed with you when you finish. The certificate is issued by {institute}; it is not a Harvard University or CS50 certificate.",
+          reward: "Finish all ten weeks and pass every quiz to earn your {institute} certificate and an internship.",
+          rewardSmall: "Internship role, dates, length and terms are agreed with you when you finish. The certificate is issued by {institute}; it is not a Harvard University or CS50 certificate.",
           play: "Play the first lecture",
         },
         {
           // Built on AI Engineering from Scratch by Rohit Ghumare (MIT License): free to use in a paid
           // course. Keep the credit. The lessons stay free on their own site; the payment buys
-          // Adore's training track (plan, progress, quizzes, certificate, internship at ORIX & Co.).
+          // Adore's training track (plan, progress, quizzes, certificate, internship).
           id: "mcp",
           short: "Connect tools and data to AI assistants with the Model Context Protocol.",
           page: "mcp-internship.html",
@@ -469,7 +474,7 @@ const CONFIG = {
           based: "Built on AI Engineering from Scratch",
           meta: {
             title: "Internship Training: MCP — {institute}",
-            description: "Coming soon: an eight-week internship training in MCP with progress tracking, weekly quizzes, a certificate and an internship at ORIX & Co.",
+            description: "Coming soon: an eight-week internship training in MCP with progress tracking, weekly quizzes, a certificate and an internship.",
           },
           soon: true, // "Coming soon": no price, no Buy. See README, "Opening a training".
           poster: { logo: "assets/institute/mcp-logo.svg", sourceLabel: "Lessons from" },
@@ -480,13 +485,13 @@ const CONFIG = {
             ["Level", "Comfortable with Python or TypeScript"],
             ["Length", "≈ 75 min of reading, plus code to run"],
             ["Pace", "8 weeks · one lesson a week"],
-            ["You get", "Certificate + internship at ORIX & Co."],
+            ["You get", "Certificate + internship"],
           ],
           glance: [
             ["{weeks} weeks", "One written lesson a week, at your pace"],
             ["≈ 75 min", "Of reading, plus code you run yourself"],
             ["{weeks} quizzes", "Five questions after every week"],
-            ["Internship", "At ORIX & Co., once you finish"],
+            ["Internship", "Once you finish"],
           ],
           weeks: [
             { title: "MCP fundamentals", url: "https://aiengineeringfromscratch.com/learn/tools-and-protocols/mcp-fundamentals", minutes: 5 },
@@ -504,14 +509,14 @@ const CONFIG = {
             "Lessons, code and quiz questions: AI Engineering from Scratch by Rohit Ghumare, used under the MIT License (github.com/rohitg00/ai-engineering-from-scratch). Adore Institute of Technology is not affiliated with or endorsed by its author.",
           weeksLabel: "Eight weeks",
           // What finishing earns. Keep this true: change it if the arrangement changes.
-          reward: "Finish all eight weeks and pass every quiz to earn your {institute} certificate and an internship at ORIX & Co.",
-          rewardSmall: "The internship is with ORIX & Co. itself. Role, dates, length and terms are agreed with you when you finish. The certificate is issued by {institute}.",
+          reward: "Finish all eight weeks and pass every quiz to earn your {institute} certificate and an internship.",
+          rewardSmall: "Internship role, dates, length and terms are agreed with you when you finish. The certificate is issued by {institute}.",
           play: "Open the first lesson",
         },
         {
           // Built on AI Engineering from Scratch by Rohit Ghumare (MIT License): free to use in a paid
           // course. Keep the credit. The lessons stay free on their own site; the payment buys
-          // Adore's training track (plan, progress, quizzes, certificate, internship at ORIX & Co.).
+          // Adore's training track (plan, progress, quizzes, certificate, internship).
           id: "ai-frontend",
           short: "Build the screens people use to talk to AI products.",
           page: "ai-frontend-internship.html",
@@ -520,7 +525,7 @@ const CONFIG = {
           based: "Built on AI Engineering from Scratch",
           meta: {
             title: "Internship Training: Frontend in AI — {institute}",
-            description: "Coming soon: an eight-week internship training in Frontend in AI with progress tracking, weekly quizzes, a certificate and an internship at ORIX & Co.",
+            description: "Coming soon: an eight-week internship training in Frontend in AI with progress tracking, weekly quizzes, a certificate and an internship.",
           },
           soon: true, // "Coming soon": no price, no Buy. See README, "Opening a training".
           poster: { logo: "assets/institute/ai-frontend-logo.svg", sourceLabel: "Lessons from" },
@@ -531,13 +536,13 @@ const CONFIG = {
             ["Level", "Some coding experience"],
             ["Length", "≈ 70 min of reading, plus code to run"],
             ["Pace", "8 weeks · one lesson a week"],
-            ["You get", "Certificate + internship at ORIX & Co."],
+            ["You get", "Certificate + internship"],
           ],
           glance: [
             ["{weeks} weeks", "One written lesson a week, at your pace"],
             ["≈ 70 min", "Of reading, plus code you run yourself"],
             ["{weeks} quizzes", "Five questions after every week"],
-            ["Internship", "At ORIX & Co., once you finish"],
+            ["Internship", "Once you finish"],
           ],
           weeks: [
             { title: "Frame the task before code", url: "https://aiengineeringfromscratch.com/learn/agent-engineering/frame-the-task-before-code", minutes: 5 },
@@ -555,14 +560,14 @@ const CONFIG = {
             "Lessons, code and quiz questions: AI Engineering from Scratch by Rohit Ghumare, used under the MIT License (github.com/rohitg00/ai-engineering-from-scratch). Adore Institute of Technology is not affiliated with or endorsed by its author.",
           weeksLabel: "Eight weeks",
           // What finishing earns. Keep this true: change it if the arrangement changes.
-          reward: "Finish all eight weeks and pass every quiz to earn your {institute} certificate and an internship at ORIX & Co.",
-          rewardSmall: "The internship is with ORIX & Co. itself. Role, dates, length and terms are agreed with you when you finish. The certificate is issued by {institute}.",
+          reward: "Finish all eight weeks and pass every quiz to earn your {institute} certificate and an internship.",
+          rewardSmall: "Internship role, dates, length and terms are agreed with you when you finish. The certificate is issued by {institute}.",
           play: "Open the first lesson",
         },
         {
           // Built on AI Engineering from Scratch by Rohit Ghumare (MIT License): free to use in a paid
           // course. Keep the credit. The lessons stay free on their own site; the payment buys
-          // Adore's training track (plan, progress, quizzes, certificate, internship at ORIX & Co.).
+          // Adore's training track (plan, progress, quizzes, certificate, internship).
           id: "ai-backend",
           short: "Build the services that run behind AI products.",
           page: "ai-backend-internship.html",
@@ -571,7 +576,7 @@ const CONFIG = {
           based: "Built on AI Engineering from Scratch",
           meta: {
             title: "Internship Training: Backend in AI — {institute}",
-            description: "Coming soon: an eight-week internship training in Backend in AI with progress tracking, weekly quizzes, a certificate and an internship at ORIX & Co.",
+            description: "Coming soon: an eight-week internship training in Backend in AI with progress tracking, weekly quizzes, a certificate and an internship.",
           },
           soon: true, // "Coming soon": no price, no Buy. See README, "Opening a training".
           poster: { logo: "assets/institute/ai-backend-logo.svg", sourceLabel: "Lessons from" },
@@ -582,13 +587,13 @@ const CONFIG = {
             ["Level", "Comfortable with Python"],
             ["Length", "≈ 3h of reading, plus code to run"],
             ["Pace", "8 weeks · one lesson a week"],
-            ["You get", "Certificate + internship at ORIX & Co."],
+            ["You get", "Certificate + internship"],
           ],
           glance: [
             ["{weeks} weeks", "One written lesson a week, at your pace"],
             ["≈ 3h", "Of reading, plus code you run yourself"],
             ["{weeks} quizzes", "Five questions after every week"],
-            ["Internship", "At ORIX & Co., once you finish"],
+            ["Internship", "Once you finish"],
           ],
           weeks: [
             { title: "Prompt engineering", url: "https://aiengineeringfromscratch.com/learn/llm-engineering/prompt-engineering", minutes: 30 },
@@ -606,8 +611,8 @@ const CONFIG = {
             "Lessons, code and quiz questions: AI Engineering from Scratch by Rohit Ghumare, used under the MIT License (github.com/rohitg00/ai-engineering-from-scratch). Adore Institute of Technology is not affiliated with or endorsed by its author.",
           weeksLabel: "Eight weeks",
           // What finishing earns. Keep this true: change it if the arrangement changes.
-          reward: "Finish all eight weeks and pass every quiz to earn your {institute} certificate and an internship at ORIX & Co.",
-          rewardSmall: "The internship is with ORIX & Co. itself. Role, dates, length and terms are agreed with you when you finish. The certificate is issued by {institute}.",
+          reward: "Finish all eight weeks and pass every quiz to earn your {institute} certificate and an internship.",
+          rewardSmall: "Internship role, dates, length and terms are agreed with you when you finish. The certificate is issued by {institute}.",
           play: "Open the first lesson",
         },
       ],
@@ -1509,7 +1514,7 @@ const CONFIG = {
           let current = hash && hash[1] === c.id ? Math.min(Number(hash[2]), c.weeks.length - 1) : 0;
           const playText = h("span", { class: "course__play-text", text: tpl(F.play, { week: pad(current) }) });
           const playBtn = h("button", { class: "course__play", type: "button" }, [h("span", { class: "course__play-dot", "aria-hidden": "true" }), playText]);
-          const player = h("div", { class: "course__player" }, [coursePoster(c), playBtn, h("span", { class: "course__badge", text: "≈ 16h" })]);
+          const player = h("div", { class: "course__player" }, [coursePoster({ ...c, title: c.freeTitle || c.title, num: c.freeNum || c.num }), playBtn, h("span", { class: "course__badge", text: "≈ 16h" })]);
           const now = h("p", { class: "course__now eyebrow", "aria-live": "polite" });
           const chapters = [];
           const select = (w, autoplay) => {
@@ -1526,7 +1531,7 @@ const CONFIG = {
               h("iframe", {
                 class: "course__frame",
                 src: `https://www.youtube-nocookie.com/embed/${encodeURIComponent(c.video.id)}?${q}`,
-                title: `${tpl(c.title)}: week ${pad(w)}, ${tpl(wk.title)}`,
+                title: `${tpl(c.freeTitle || c.title)}: week ${pad(w)}, ${tpl(wk.title)}`,
                 allow: "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture",
                 allowfullscreen: "",
                 referrerpolicy: "strict-origin-when-cross-origin",
@@ -1557,7 +1562,7 @@ const CONFIG = {
           const art = h("article", { class: "fcourse", id: c.id, "aria-labelledby": `${c.id}-free-title` }, [
             h("div", { class: "fcourse__media" }, [player, now, peeker()]),
             h("div", { class: "fcourse__body" }, [
-              h("h2", { class: "fcourse__title", id: `${c.id}-free-title`, text: tpl(c.title) }),
+              h("h2", { class: "fcourse__title", id: `${c.id}-free-title`, text: tpl(c.freeTitle || c.title) }),
               h("p", { class: "fcourse__by", text: tpl(F.by) }),
               c.source
                 ? h("a", { class: "course__source", href: c.source.href, ...ext(c.source.href) }, [
@@ -2410,7 +2415,7 @@ const CONFIG = {
   }
   const fmtLen = (wk) => {
     if (wk.minutes) return `${wk.minutes} min read`;
-    if (!wk.end) return "";
+    if (!wk.end) return "Last lecture";
     const m = Math.round((wk.end - wk.start) / 60);
     return m >= 60 ? `${Math.floor(m / 60)}h ${pad(m % 60)}m` : `${m}m`;
   };
@@ -4319,8 +4324,6 @@ const CONFIG = {
     [".steps", ""],
     [".weeks", "right"],
     [".fcourse__more", "right sm"],
-    [".notfound .hero__content", "right"],
-    [".footer__cta-side", "right sm"],
   ];
   PEEK_SPOTS.forEach(([sel, mods]) => {
     const el = doc.querySelector(sel);

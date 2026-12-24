@@ -524,7 +524,7 @@ svg { display: block; }
 
 .hero--inst { padding-top: calc(var(--header-h) + 72px); }
 .inst-hero__title {
-  width: min(880px, 92vw);
+  width: min(880px, 100%);
   margin-inline: auto;
 }
 .hero--inst .hero__sub { margin-top: clamp(32px, 4vw, 56px); }
@@ -605,7 +605,7 @@ svg { display: block; }
   letter-spacing: 0.34em;
   margin-right: -0.34em;
 }
-.hero__cta { margin-top: clamp(48px, 6vw, 80px); }
+.hero__cta { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 20px clamp(28px, 3vw, 44px); margin-top: clamp(40px, 5vw, 68px); }
 
 .scroll-cue {
   display: flex;
@@ -4388,3 +4388,15 @@ body[data-page] .footer__cta-side .button:hover, body[data-page] .footer__cta-si
 @media (prefers-reduced-motion: reduce) {
   .st, .st *, .st-bone { animation: none !important; transition: none !important; }
 }
+
+/* Products: "Get Elements" is a light section, so its dark text stays readable */
+.flagship__get { padding-block: clamp(72px, 7.5vw, 108px) clamp(56px, 6vw, 88px); background: var(--ivory); }
+.mobile-menu__foot { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.mobile-menu__foot .mascot-hi { position: relative; inset: auto; margin: 0; }
+.mobile-menu__list a:has(.inst-logo) { align-items: center; }
+
+/* Home hero: the button and its copy inside the moving lens change together */
+.hero--home .hero__apply { transition: background-color 0.3s var(--ease-soft), border-color 0.3s var(--ease-soft); }
+.hero--home:has(.hero__apply:hover, .hero__apply:focus-visible) .hero__apply { background: var(--red); border-color: var(--red); color: #fff; }
+.hero--home .hero__apply .arrow { color: #fff; transform: none; }
+@media (max-height: 620px) { .mobile-menu { padding: calc(var(--header-h) + 2vh) var(--gutter) 24px; } .mobile-menu__list a { padding: 16px 0; } }

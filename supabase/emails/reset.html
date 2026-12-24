@@ -24,7 +24,7 @@ img { border: 0; display: block; }
 </style>
 </head>
 <body style="margin:0;padding:0;background-color:#F1ECE5;">
-<div style="display:none;max-height:0;overflow:hidden;mso-hide:all;font-size:1px;line-height:1px;color:#F1ECE5;">Choose a new password for your account.</div>
+<div style="display:none;max-height:0;overflow:hidden;mso-hide:all;font-size:1px;line-height:1px;color:#F1ECE5;">Choose a new password for your account. Ref {{ slice .TokenHash 10 16 }}</div>
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="#F1ECE5" style="background-color:#F1ECE5;">
 <tr><td class="outer" align="center" style="padding:32px 12px;">
 <!--[if mso]><table role="presentation" width="600" cellpadding="0" cellspacing="0" border="0" align="center"><tr><td><![endif]-->
@@ -43,7 +43,7 @@ img { border: 0; display: block; }
 <tr><td class="pad" align="left" style="padding:30px 48px 0 48px;font-family:'Times New Roman',Times,Georgia,serif;font-size:15px;line-height:23px;color:#6A6661;">The link works once, for one hour. If this was not you, ignore this email. Your password stays the same.</td></tr>
 <tr><td class="pad" align="left" style="padding:14px 48px 0 48px;font-family:'Times New Roman',Times,Georgia,serif;font-size:15px;line-height:23px;color:#6A6661;">Button not working? <a href="{{ .ConfirmationURL }}" target="_blank" style="color:#CC111A;text-decoration:underline;">Open the link here</a>.</td></tr>
 <tr><td class="pad" align="right" valign="bottom" style="padding:20px 48px 0 48px;font-size:0;line-height:0;"><img src="https://owvkzguijogiweywhvjp.supabase.co/storage/v1/object/public/brand/mascot.png" width="50" height="75" alt="" style="width:50px;height:75px;display:inline-block;vertical-align:bottom;"></td></tr>
-<tr><td class="pad" align="left" bgcolor="#0A0A0A" style="background-color:#0A0A0A;padding:26px 48px 28px 48px;font-family:'Times New Roman',Times,Georgia,serif;font-size:14px;line-height:22px;color:#B9B5AF;"><span style="font-size:18px;line-height:26px;color:#FFFFFF;">ORIX <span style="color:#FF5A61;font-style:italic;">&amp;</span> Co.</span><br>Questions? <a href="mailto:orixandco@gmail.com" style="color:#FFFFFF;text-decoration:underline;">orixandco@gmail.com</a></td></tr>
+<tr><td class="pad" align="left" bgcolor="#0A0A0A" style="background-color:#0A0A0A;padding:26px 48px 28px 48px;font-family:'Times New Roman',Times,Georgia,serif;font-size:14px;line-height:22px;color:#B9B5AF;"><span style="font-size:18px;line-height:26px;color:#FFFFFF;">ORIX <span style="color:#FF5A61;font-style:italic;">&amp;</span> Co.</span><br>Questions? <a href="mailto:orixandco@gmail.com" style="color:#FFFFFF;text-decoration:underline;">orixandco@gmail.com</a><br><span style="font-size:12px;color:#8E8A84;">Email ref {{ slice .TokenHash 10 16 }}</span></td></tr>
 </table>
 <!--[if mso]></td></tr></table><![endif]-->
 </td></tr>

@@ -97,7 +97,7 @@ Links, file names and notes live under `products.items` in `script.js` (`downloa
 Setup (once Supabase is connected):
 
 - Run `supabase/schema.sql` (sections 7 and 8 add products, orders and the private `products` bucket).
-- Upload the Elements zip to Storage → `products` → `elements/elements.zip`.
+- The Elements zip is in Storage → `products` → `elements/elements.zip`. To ship a new version, replace that file (keep `run.sh` executable).
 - Sign up on the site with ronitraheja01@gmail.com and confirm the email: that account becomes
   admin automatically (`grant_owner_admin` in `schema.sql`; it only fires for a confirmed email).
 - The price lives in the `products` table (that is what is charged) and in `products.items[].buy.price`
@@ -328,6 +328,13 @@ To do in the Supabase dashboard when you set it up:
    If bots start signing up, turn on **CAPTCHA** (Cloudflare Turnstile) and add its domain to the CSP.
 5. Never put the `service_role` key, database password or an access token in `script.js`.
 6. Delete personal access tokens you no longer need (Account → Access Tokens).
+
+### Sign-up and password emails
+
+Supabase's built-in email only reaches your own Supabase team members, so students need custom SMTP
+(Authentication → Emails → SMTP Settings). The designs in `supabase/emails/` go into Authentication →
+Emails → Templates: `confirm.html` for "Confirm signup", `reset.html` for "Reset password". Then raise
+the emails-per-hour limit under Authentication → Rate Limits.
 
 ## Accessibility and motion
 

@@ -61,7 +61,7 @@ const CONFIG = {
     },
     course: {
       title: "Internship Training: Python — {institute}",
-      description: "A ten-week Python internship training with a guided study space, weekly quizzes, a certificate and internship priority. Lectures from Harvard's CS50P.",
+      description: "A ten-week Python internship training with a guided study space, weekly quizzes, a certificate and an internship at ORIX & Co. Lectures from Harvard's CS50P.",
     },
     free: {
       title: "Resources — {name}",
@@ -101,7 +101,7 @@ const CONFIG = {
     weeks: "Weeks",
     play: "Play week {week}",
     playing: "Now playing: week {week} · {title}",
-    more: "Want progress tracking, weekly quizzes, a certificate and internship priority?",
+    more: "Want progress tracking, weekly quizzes, a certificate and an internship at ORIX & Co.?",
     moreCta: "See the course",
     // Generative AI: each video of CodeWithHarry's "Generative AI Series" playlist is its own
     // course card. To add one, copy an item: `video` is the part after v= in the link.
@@ -392,7 +392,7 @@ const CONFIG = {
           // One credit for where the lectures come from. Keep it to this single mark:
           // repeating Harvard's logo across the course would imply Harvard runs or endorses it.
           // Paid access (Rs 1,499 by UPI, approved by you): unlocks the guided track on this site:
-          // weekly plan, progress, quizzes, certificate, internship priority and guidance.
+          // weekly plan, progress, quizzes, certificate and internship.
           // The lectures themselves are Harvard's and open on YouTube (never embedded behind the
           // paywall: the CS50 licence and YouTube's terms forbid charging for them).
           // Keep `price` in step with products in supabase/schema.sql. Launch offer: set
@@ -412,10 +412,10 @@ const CONFIG = {
               "Quiz after every week",
               "Cheat sheets and warm-ups",
               "Adore certificate",
-              "Internship priority",
+              "Internship at ORIX & Co.",
             ],
             // Describe only what the payment buys. Lectures must never be locked behind it.
-            note: "One-time UPI payment, unlocked once we've checked it. All sales are final. Your payment covers Adore's guided track: the study space, progress tracking, cheat sheets, quizzes, certificate and internship priority.",
+            note: "One-time UPI payment, unlocked once we've checked it. All sales are final. Your payment covers Adore's guided track: the study space, progress tracking, cheat sheets, quizzes, certificate and internship.",
             cta: "Buy now · ₹{price}",
             pending: "Payment received. We're checking it. This page unlocks by itself as soon as it's approved.",
             active: "Unlocked. Your study space is ready.",
@@ -430,7 +430,7 @@ const CONFIG = {
             ["Length", "About 16 hours of lectures"],
             ["Pace", "10 weeks · 3 to 9 hours a week"],
             ["Price", "₹1,499 · one time"],
-            ["You get", "Certificate + internship priority"],
+            ["You get", "Certificate + internship at ORIX & Co."],
           ],
           video: { id: "nLRL_NcnK-4", title: "Harvard CS50's Introduction to Programming with Python, full course" },
           // Each week plays its own part of the full-course video (start and end in seconds).
@@ -453,8 +453,8 @@ const CONFIG = {
             "Lectures and materials: CS50's Introduction to Programming with Python by David J. Malan, Harvard University, licensed under CC BY-NC-SA 4.0. Adore Institute of Technology is not affiliated with or endorsed by Harvard University or CS50.",
           weeksLabel: "Ten weeks",
           // What finishing earns. Keep this true: change it if the arrangement changes.
-          reward: "Finish all ten weeks and pass every quiz to earn your {institute} certificate and an internship with one of our partner companies, with priority for your application.",
-          rewardSmall: "Internship role, dates and terms are agreed with the partner company. The certificate is issued by {institute}; it is not a Harvard University or CS50 certificate.",
+          reward: "Finish all ten weeks and pass every quiz to earn your {institute} certificate and an internship at ORIX & Co.",
+          rewardSmall: "The internship is with ORIX & Co. itself. Role, dates, length and terms are agreed with you when you finish. The certificate is issued by {institute}; it is not a Harvard University or CS50 certificate.",
           play: "Play the first lecture",
         },
         {

@@ -206,7 +206,7 @@ grant select on public.products to anon, authenticated;
 insert into public.products (id, name, price_inr, file_path, file_name, on_sale)
 values ('elements', 'Elements', 799, 'elements/elements.zip', 'Elements.zip', true),
        -- A service, not a file: an approved order unlocks the Python guided track
-       -- (progress, quizzes, certificate, internship priority). Lectures play on YouTube.
+       -- (progress, quizzes, certificate, internship at ORIX & Co.). Lectures play on YouTube.
        ('python-track', 'Internship Training: Python', 1499, '', '', true),
        -- Coming soon: on_sale false hides the price and blocks orders. Set it to true to open one.
        -- Internship trainings (services, like the Python track): an approved order unlocks

@@ -198,7 +198,8 @@ create table if not exists public.products (
 );
 alter table public.products enable row level security;
 drop policy if exists "anyone can see products" on public.products;
-create policy "anyone can see products" on public.products for select to anon, authenticated using (true);
+-- Only what is on sale is public, so the price of a training that isn't open yet stays private.
+create policy "anyone can see products" on public.products for select to anon, authenticated using (on_sale);
 revoke all on public.products from anon, authenticated;
 grant select on public.products to anon, authenticated;
 
@@ -206,12 +207,13 @@ insert into public.products (id, name, price_inr, file_path, file_name, on_sale)
 values ('elements', 'Elements', 799, 'elements/elements.zip', 'Elements.zip', true),
        -- A service, not a file: an approved order unlocks the Python guided track
        -- (progress, quizzes, certificate, internship priority). Lectures play on YouTube.
-       ('python-track', 'Python guided track', 1499, '', '', true),
+       ('python-track', 'Internship Training: Python', 1499, '', '', true),
+       -- Coming soon: on_sale false hides the price and blocks orders. Set it to true to open one.
        -- Internship trainings (services, like the Python track): an approved order unlocks
        -- the training; finishing it leads to an internship at ORIX & Co.
-       ('mcp-track', 'MCP internship training', 1499, '', '', true),
-       ('ai-frontend-track', 'Frontend in AI internship training', 1499, '', '', true),
-       ('ai-backend-track', 'Backend in AI internship training', 1499, '', '', true)
+       ('mcp-track', 'MCP internship training', 1499, '', '', false),
+       ('ai-frontend-track', 'Frontend in AI internship training', 1499, '', '', false),
+       ('ai-backend-track', 'Backend in AI internship training', 1499, '', '', false)
 on conflict (id) do update set name = excluded.name, price_inr = excluded.price_inr,
   file_path = excluded.file_path, file_name = excluded.file_name, on_sale = excluded.on_sale;
 
@@ -292,6 +294,11 @@ grant select on public.orders to authenticated;
 grant insert (product, ref, utr) on public.orders to authenticated;
 grant update (status) on public.orders to authenticated;
 
+-- Someone who bought a product can still download it after it goes off sale.
+drop policy if exists "buyers see what they ordered" on public.products;
+create policy "buyers see what they ordered" on public.products for select to authenticated
+  using (exists (select 1 from public.orders o where o.product = products.id and o.user_id = (select auth.uid())));
+
 -- The admin can see who placed an order.
 drop policy if exists "admin reads profiles" on public.profiles;
 create policy "admin reads profiles" on public.profiles
@@ -353,7 +360,7 @@ create table if not exists public.learn_courses (
 -- product: the order that unlocks this course (empty = free for every signed-in student).
 alter table public.learn_courses add column if not exists product text not null default '';
 insert into public.learn_courses (id, title, based_on, product)
-values ('python', 'Programming with Python', 'Guided track on Harvard''s CS50P lectures (CC BY-NC-SA 4.0)', 'python-track')
+values ('python', 'Internship Training: Python', 'Guided track on Harvard''s CS50P lectures (CC BY-NC-SA 4.0)', 'python-track')
 on conflict (id) do update set title = excluded.title, based_on = excluded.based_on, product = excluded.product;
 
 create table if not exists public.learn_lessons (

@@ -60,8 +60,8 @@ const CONFIG = {
       description: "Create an account or sign in to see your applications and courses at {name}",
     },
     course: {
-      title: "Programming with Python — {institute}",
-      description: "A ten-week Python course with progress tracking, weekly quizzes, a certificate and internship priority. Lectures from Harvard's CS50P.",
+      title: "Internship Training: Python — {institute}",
+      description: "A ten-week Python internship training with a guided study space, weekly quizzes, a certificate and internship priority. Lectures from Harvard's CS50P.",
     },
     free: {
       title: "Resources — {name}",
@@ -75,7 +75,7 @@ const CONFIG = {
 
   // python-course.html: a course's own page (Buy now on the institute card opens it).
   coursePage: {
-    back: "← All courses",
+    back: "← All trainings",
     syllabus: "What you'll learn",
     // "at a glance" under the course poster; {weeks} is the number of weeks
     facts: [
@@ -84,9 +84,11 @@ const CONFIG = {
       ["{weeks} quizzes", "Five questions after every week"],
       ["Certificate", "From Adore Institute of Technology"],
     ],
-    share: "Share this course",
+    soon: "This training isn't open yet. Python is open now, and it's the best place to start.",
+    soonCta: "See the Python training",
+    share: "Share this training",
     copied: "Link copied",
-    paid: "We have your payment details. As soon as we've checked the payment, this page unlocks your weekly plan, the quizzes and your certificate. Come back here any time.",
+    paid: "We have your payment details. As soon as we've checked the payment, this page turns into your study space. Come back here any time.",
   },
 
   // resources.html: the lectures, playing on this site, free and without an account.
@@ -378,14 +380,14 @@ const CONFIG = {
     // licensed CC BY-NC-SA 4.0: keep the credit line, and do not charge for this material.
     courses: {
       label: "Now open",
-      title: "Courses and internship trainings, open *now.*",
+      title: "Start with *Python.*",
       items: [
         {
           id: "python",
           // Its own shareable page. A new course needs its own copy of python-course.html.
           page: "python-course.html",
-          num: "Course 01",
-          title: "Programming with Python",
+          num: "Open now",
+          title: "Internship Training: Python",
           based: "Built on Harvard's CS50P",
           // One credit for where the lectures come from. Keep it to this single mark:
           // repeating Harvard's logo across the course would imply Harvard runs or endorses it.
@@ -397,27 +399,26 @@ const CONFIG = {
           // `offerEnds` ("YYYY-MM-DD") only if the price really becomes `regularPrice` after it.
           access: {
             id: "python-track",
-            label: "Unlock the guided track",
-            name: "Python guided track",
+            label: "Unlock the training",
+            name: "Internship Training: Python",
             price: 1499,
             regularPrice: 4000,
             offerEnds: "",
             offerNote: "Launch price until {date}",
-            blurb: "Everything you need to finish the course and get ready for internships, in one place.",
+            blurb: "Everything you need to finish the training and get ready for internships, in one place.",
             perks: [
               "10-week plan, beginner friendly",
-              "Progress tracking",
+              "Your own study space",
               "Quiz after every week",
+              "Cheat sheets and warm-ups",
               "Adore certificate",
               "Internship priority",
-              "Guidance on your next course",
             ],
             // Describe only what the payment buys. Lectures must never be locked behind it.
-            note: "One-time UPI payment, unlocked once we've checked it. All sales are final. Your payment covers Adore's guided track: tracking, quizzes, certificate, internship priority and guidance.",
+            note: "One-time UPI payment, unlocked once we've checked it. All sales are final. Your payment covers Adore's guided track: the study space, progress tracking, cheat sheets, quizzes, certificate and internship priority.",
             cta: "Buy now · ₹{price}",
-            locked: "Unlock the course to start",
-            pending: "Payment received. We're checking it, and the course unlocks soon.",
-            active: "Unlocked. Pick a week to start.",
+            pending: "Payment received. We're checking it. This page unlocks by itself as soon as it's approved.",
+            active: "Unlocked. Your study space is ready.",
           },
           // Course thumbnail: the Python logo, plus where the lecture video comes from.
           poster: { logo: "assets/institute/python-logo.svg", sourceLabel: "Lecture video" },
@@ -447,7 +448,7 @@ const CONFIG = {
             { title: "Et Cetera", start: 48527, end: 0 },
           ],
           start: "Start watching",
-          materials: { label: "Slides, notes and problem sets", href: "https://cs50.harvard.edu/python/" },
+          materials: { label: "Slides, notes and problem sets", href: "https://cs50.harvard.edu/python/", week: "https://cs50.harvard.edu/python/weeks/{n}/" },
           credit:
             "Lectures and materials: CS50's Introduction to Programming with Python by David J. Malan, Harvard University, licensed under CC BY-NC-SA 4.0. Adore Institute of Technology is not affiliated with or endorsed by Harvard University or CS50.",
           weeksLabel: "Ten weeks",
@@ -461,47 +462,24 @@ const CONFIG = {
           // course. Keep the credit. The lessons stay free on their own site; the payment buys
           // Adore's training track (plan, progress, quizzes, certificate, internship at ORIX & Co.).
           id: "mcp",
+          short: "Connect tools and data to AI assistants with the Model Context Protocol.",
           page: "mcp-internship.html",
-          num: "Internship training 01",
+          num: "Coming soon",
           title: "Internship Training: MCP",
           based: "Built on AI Engineering from Scratch",
           meta: {
             title: "Internship Training: MCP — {institute}",
-            description: "An eight-week internship training in MCP with progress tracking, weekly quizzes, a certificate and an internship at ORIX & Co.",
+            description: "Coming soon: an eight-week internship training in MCP with progress tracking, weekly quizzes, a certificate and an internship at ORIX & Co.",
           },
-          access: {
-            id: "mcp-track",
-            label: "Unlock the internship training",
-            name: "MCP internship training",
-            price: 1499,
-            regularPrice: 4000,
-            offerEnds: "",
-            offerNote: "Launch price until {date}",
-            blurb: "Everything you need to finish the training and start your internship at ORIX & Co.",
-            perks: [
-              "8-week plan, one lesson a week",
-              "Progress tracking",
-              "Quiz after every week",
-              "Adore certificate",
-              "Internship at ORIX & Co.",
-              "Guidance on your next step",
-            ],
-            note: "One-time UPI payment, unlocked once we've checked it. All sales are final. Your payment covers Adore's training track: tracking, quizzes, certificate and the internship at ORIX & Co. The lessons themselves stay open on their own site.",
-            cta: "Buy now · ₹{price}",
-            locked: "Unlock the training to start",
-            pending: "Payment received. We're checking it, and the training unlocks soon.",
-            active: "Unlocked. Pick a week to start.",
-          },
+          soon: true, // "Coming soon": no price, no Buy. See README, "Opening a training".
           poster: { logo: "assets/institute/mcp-logo.svg", sourceLabel: "Lessons from" },
           source: { label: "Lessons from", name: "AI Engineering from Scratch", href: "https://github.com/rohitg00/ai-engineering-from-scratch" },
           lede: "Learn the Model Context Protocol, the standard way to plug tools and data into AI assistants. Build an MCP server and client, move them over stdio and HTTP, design clean tool contracts, and lock them down against poisoned tools and weak authorization. One written lesson with runnable code each week.",
-          price: "₹1,499",
           badge: "8 weeks",
           facts: [
             ["Level", "Comfortable with Python or TypeScript"],
             ["Length", "≈ 75 min of reading, plus code to run"],
             ["Pace", "8 weeks · one lesson a week"],
-            ["Price", "₹1,499 · one time"],
             ["You get", "Certificate + internship at ORIX & Co."],
           ],
           glance: [
@@ -510,7 +488,6 @@ const CONFIG = {
             ["{weeks} quizzes", "Five questions after every week"],
             ["Internship", "At ORIX & Co., once you finish"],
           ],
-          learnText: {"watch": "Read ↗", "rewatch": "Read again ↗", "opened": "Week {week} · {title} opened in a new tab. Read it, run the code, then come back here to mark it read.", "markWatched": "Mark as read", "notWatched": "Finish the lesson first.", "tooSoon": "Keep reading. You can mark this week as read in {time}.", "offline": "Progress tracking, quizzes and certificates open soon. You can read every lesson now.", "states": {"started": "Reading"}},
           weeks: [
             { title: "MCP fundamentals", url: "https://aiengineeringfromscratch.com/learn/tools-and-protocols/mcp-fundamentals", minutes: 5 },
             { title: "Build an MCP server", url: "https://aiengineeringfromscratch.com/learn/tools-and-protocols/building-an-mcp-server", minutes: 5 },
@@ -536,47 +513,24 @@ const CONFIG = {
           // course. Keep the credit. The lessons stay free on their own site; the payment buys
           // Adore's training track (plan, progress, quizzes, certificate, internship at ORIX & Co.).
           id: "ai-frontend",
+          short: "Build the screens people use to talk to AI products.",
           page: "ai-frontend-internship.html",
-          num: "Internship training 02",
+          num: "Coming soon",
           title: "Internship Training: Frontend in AI",
           based: "Built on AI Engineering from Scratch",
           meta: {
             title: "Internship Training: Frontend in AI — {institute}",
-            description: "An eight-week internship training in Frontend in AI with progress tracking, weekly quizzes, a certificate and an internship at ORIX & Co.",
+            description: "Coming soon: an eight-week internship training in Frontend in AI with progress tracking, weekly quizzes, a certificate and an internship at ORIX & Co.",
           },
-          access: {
-            id: "ai-frontend-track",
-            label: "Unlock the internship training",
-            name: "Frontend in AI internship training",
-            price: 1499,
-            regularPrice: 4000,
-            offerEnds: "",
-            offerNote: "Launch price until {date}",
-            blurb: "Everything you need to finish the training and start your internship at ORIX & Co.",
-            perks: [
-              "8-week plan, one lesson a week",
-              "Progress tracking",
-              "Quiz after every week",
-              "Adore certificate",
-              "Internship at ORIX & Co.",
-              "Guidance on your next step",
-            ],
-            note: "One-time UPI payment, unlocked once we've checked it. All sales are final. Your payment covers Adore's training track: tracking, quizzes, certificate and the internship at ORIX & Co. The lessons themselves stay open on their own site.",
-            cta: "Buy now · ₹{price}",
-            locked: "Unlock the training to start",
-            pending: "Payment received. We're checking it, and the training unlocks soon.",
-            active: "Unlocked. Pick a week to start.",
-          },
+          soon: true, // "Coming soon": no price, no Buy. See README, "Opening a training".
           poster: { logo: "assets/institute/ai-frontend-logo.svg", sourceLabel: "Lessons from" },
           source: { label: "Lessons from", name: "AI Engineering from Scratch", href: "https://github.com/rohitg00/ai-engineering-from-scratch" },
           lede: "Build real interfaces with an AI coding assistant at your side, and stay in charge of the result. Frame the task before any code, plan from evidence, write instructions the assistant actually follows, check its work with feedback loops, tests and review, then turn a model into a shareable app and an interactive app inside AI chats.",
-          price: "₹1,499",
           badge: "8 weeks",
           facts: [
             ["Level", "Some coding experience"],
             ["Length", "≈ 70 min of reading, plus code to run"],
             ["Pace", "8 weeks · one lesson a week"],
-            ["Price", "₹1,499 · one time"],
             ["You get", "Certificate + internship at ORIX & Co."],
           ],
           glance: [
@@ -585,7 +539,6 @@ const CONFIG = {
             ["{weeks} quizzes", "Five questions after every week"],
             ["Internship", "At ORIX & Co., once you finish"],
           ],
-          learnText: {"watch": "Read ↗", "rewatch": "Read again ↗", "opened": "Week {week} · {title} opened in a new tab. Read it, run the code, then come back here to mark it read.", "markWatched": "Mark as read", "notWatched": "Finish the lesson first.", "tooSoon": "Keep reading. You can mark this week as read in {time}.", "offline": "Progress tracking, quizzes and certificates open soon. You can read every lesson now.", "states": {"started": "Reading"}},
           weeks: [
             { title: "Frame the task before code", url: "https://aiengineeringfromscratch.com/learn/agent-engineering/frame-the-task-before-code", minutes: 5 },
             { title: "Plan from evidence", url: "https://aiengineeringfromscratch.com/learn/agent-engineering/plan-from-evidence", minutes: 5 },
@@ -611,47 +564,24 @@ const CONFIG = {
           // course. Keep the credit. The lessons stay free on their own site; the payment buys
           // Adore's training track (plan, progress, quizzes, certificate, internship at ORIX & Co.).
           id: "ai-backend",
+          short: "Build the services that run behind AI products.",
           page: "ai-backend-internship.html",
-          num: "Internship training 03",
+          num: "Coming soon",
           title: "Internship Training: Backend in AI",
           based: "Built on AI Engineering from Scratch",
           meta: {
             title: "Internship Training: Backend in AI — {institute}",
-            description: "An eight-week internship training in Backend in AI with progress tracking, weekly quizzes, a certificate and an internship at ORIX & Co.",
+            description: "Coming soon: an eight-week internship training in Backend in AI with progress tracking, weekly quizzes, a certificate and an internship at ORIX & Co.",
           },
-          access: {
-            id: "ai-backend-track",
-            label: "Unlock the internship training",
-            name: "Backend in AI internship training",
-            price: 1499,
-            regularPrice: 4000,
-            offerEnds: "",
-            offerNote: "Launch price until {date}",
-            blurb: "Everything you need to finish the training and start your internship at ORIX & Co.",
-            perks: [
-              "8-week plan, one lesson a week",
-              "Progress tracking",
-              "Quiz after every week",
-              "Adore certificate",
-              "Internship at ORIX & Co.",
-              "Guidance on your next step",
-            ],
-            note: "One-time UPI payment, unlocked once we've checked it. All sales are final. Your payment covers Adore's training track: tracking, quizzes, certificate and the internship at ORIX & Co. The lessons themselves stay open on their own site.",
-            cta: "Buy now · ₹{price}",
-            locked: "Unlock the training to start",
-            pending: "Payment received. We're checking it, and the training unlocks soon.",
-            active: "Unlocked. Pick a week to start.",
-          },
+          soon: true, // "Coming soon": no price, no Buy. See README, "Opening a training".
           poster: { logo: "assets/institute/ai-backend-logo.svg", sourceLabel: "Lessons from" },
           source: { label: "Lessons from", name: "AI Engineering from Scratch", href: "https://github.com/rohitg00/ai-engineering-from-scratch" },
           lede: "Build the server side of AI products. Write prompts that hold up, get structured JSON back, turn text into embeddings, and answer questions from your own documents with RAG. Then measure quality, cut cost with caching, and ship a production AI app.",
-          price: "₹1,499",
           badge: "8 weeks",
           facts: [
             ["Level", "Comfortable with Python"],
             ["Length", "≈ 3h of reading, plus code to run"],
             ["Pace", "8 weeks · one lesson a week"],
-            ["Price", "₹1,499 · one time"],
             ["You get", "Certificate + internship at ORIX & Co."],
           ],
           glance: [
@@ -660,7 +590,6 @@ const CONFIG = {
             ["{weeks} quizzes", "Five questions after every week"],
             ["Internship", "At ORIX & Co., once you finish"],
           ],
-          learnText: {"watch": "Read ↗", "rewatch": "Read again ↗", "opened": "Week {week} · {title} opened in a new tab. Read it, run the code, then come back here to mark it read.", "markWatched": "Mark as read", "notWatched": "Finish the lesson first.", "tooSoon": "Keep reading. You can mark this week as read in {time}.", "offline": "Progress tracking, quizzes and certificates open soon. You can read every lesson now.", "states": {"started": "Reading"}},
           weeks: [
             { title: "Prompt engineering", url: "https://aiengineeringfromscratch.com/learn/llm-engineering/prompt-engineering", minutes: 30 },
             { title: "Structured outputs", url: "https://aiengineeringfromscratch.com/learn/llm-engineering/structured-outputs", minutes: 15 },
@@ -683,42 +612,98 @@ const CONFIG = {
         },
       ],
     },
-    // The progress, quiz and certificate panel on each course.
+    // The study space a student gets after buying. {lesson} is "lecture" or "lesson", {Verb} "Watch" or "Read".
     learn: {
-      progress: "{done} of {total} weeks passed",
-      signedOut: "Sign in to save your progress, take the quizzes and earn your certificate.",
-      signIn: "Sign in or create an account",
-      offline: "Enrolment, progress tracking, quizzes and certificates open soon.",
-      enroll: "Enroll to start",
-      enrollNote: "Lessons on this page open once you've enrolled and we've checked your payment.",
-      watch: "Watch ↗",
-      rewatch: "Watch again ↗",
-      opened: "Week {week} · {title} is playing in a new tab. Come back here to mark it watched.",
-      startWeek: "Start week {week}",
-      markWatched: "Mark as watched",
-      readyIn: "Quiz unlocks in {time}",
-      takeQuiz: "Take the quiz",
-      passed: "Passed {score}/{total}",
-      states: { new: "Not started", started: "Watching", watched: "Quiz ready", passed: "Passed" },
-      quizTitle: "Week {week} quiz: {title}",
-      quizLede: "Answer all five. You need {mark} right to pass. You can try again after 30 seconds.",
-      submit: "Check my answers",
-      close: "Close",
-      result: "{score} of {total} right.",
-      pass: "Passed. Well done.",
-      fail: "Not yet: you need {mark}. Rewatch the parts you missed and try again.",
-      wait: "Please wait {s} seconds before trying again.",
-      notWatched: "Finish the lecture first.",
-      answerAll: "Answer every question first.",
-      tooSoon: "Keep watching. You can mark this week as watched in {time}.",
-      error: "Something went wrong. Please try again.",
+      loading: "Opening your study space",
+      loadFailed: "We couldn't open your study space.",
+      loadFailedBody: "Your progress is safe. Check your connection and try again.",
+      retry: "Try again",
+      hello: "Hello, {first}.",
+      helloNoName: "Hello.",
+      lineStart: "Your first week is {title}. Press start and we'll keep track from there.",
+      lineNext: "Up next is week {week}, {title}.",
+      lineDone: "You've passed all {total} weeks. Your certificate is ready to claim.",
+      lineCert: "You've finished the training. Your certificate is below, and every week stays open.",
+      goStart: "Start week {week}",
+      goOn: "Continue week {week}",
+      goCert: "Go to my certificate",
+      statWeeks: "Weeks passed",
+      statTime: "Study time",
+      statQuiz: "Quiz average",
+      railLabel: "Weeks",
+      week: "Week {week}",
+      weekTools: "Study tools for this week",
+      states: { started: "In progress", watched: "Quiz ready", passed: "Passed · {score}/5" },
+      steps: ["{Verb} the {lesson}", "Mark it finished", "Pass the quiz"],
+      act: {
+        newTitle: "{Verb} the {lesson} · {len}",
+        newText: "It opens in a new tab while this page keeps your place. The quiz opens once you've spent at least {need} on it.",
+        newBtn: "Start the {lesson}",
+        goingTitle: "You're on it",
+        goingText: "Take your time. When the clock runs out you can mark the {lesson} finished and take the quiz. You can close this page; the clock keeps going.",
+        goingBtn: "Back to the {lesson}",
+        finishTitle: "Finished the {lesson}?",
+        finishText: "Mark it finished and this week's quiz opens.",
+        finishBtn: "Yes, I've finished",
+        quizTitle: "Five questions to go",
+        quizText: "Get four right to pass the week. If you miss, you can try again after 30 seconds.",
+        quizBtn: "Take the quiz",
+        again: "{Verb} it again",
+        doneTitle: "Week passed with {score} out of 5",
+        doneText: "Nice work. The cheat sheets and your notes stay here whenever you need them.",
+        doneBtn: "Go to week {week}",
+      },
+      tabs: { learn: "What you'll learn", sheets: "Cheat sheet", warm: "Warm-up", notes: "My notes" },
+      goalsTitle: "By the end of this week you can",
+      practiceTitle: "Then practise",
+      practiceText: "Reading code is not the same as writing it. Do at least one exercise before the quiz.",
+      copy: "Copy",
+      copied: "Copied",
+      copyFailed: "Select it to copy",
+      copyLabel: "Copy the code: {title}",
+      prints: "Prints",
+      warmText: "Read the code, decide what it does, then pick an answer. These don't count towards your quiz.",
+      warmAsk: "What does this print?",
+      right: "Right.",
+      wrong: "Not quite.",
+      notesTitle: "Notes for week {week}",
+      notesHint: "Write down anything you want to remember.",
+      notesWhere: "Notes are kept in this browser only.",
+      notesSaved: "Saved",
+      notesFailed: "Not saved: this browser is blocking storage.",
+      notesDownload: "Download all notes",
+      notesEmpty: "You haven't written any notes yet.",
+      quizTitle: "Week {week} quiz · {title}",
+      quizLoading: "Getting your questions",
+      quizCount: "Question {n} of {of}",
+      quizNext: "Next question",
+      quizBack: "Previous",
+      quizCheck: "Check my answers",
+      quizChecking: "Checking",
+      quizExit: "Leave quiz",
+      quizWait: "Please wait {s} seconds, then check again.",
+      quizReview: "Back to the week",
+      pass: "Week {week} passed.",
+      passAll: "That was the last one.",
+      passText: "It's saved. Carry on now or come back later.",
+      fail: "Not yet.",
+      failText: "You need {mark} right to pass. Look at the cheat sheet or go back to the {lesson}, then try again.",
+      again: "Try again",
+      againIn: "Try again in {s}s",
+      signedOut: "You've been signed out. Reload the page and sign in again.",
+      noAccess: "This training isn't unlocked for your account.",
+      error: "That didn't go through. Check your connection and try again.",
       certTitle: "Your certificate",
-      certLocked: "Pass all {total} weekly quizzes to unlock your certificate.",
-      certReady: "You've passed every week. Enter your name as it should appear on your certificate. It can't be changed later.",
+      certCount: "{done} of {total} weeks passed",
+      certReady: "You've earned it.",
+      certReadyText: "Enter your name as it should appear on the certificate. It can't be changed later.",
+      certHave: "Your certificate is ready.",
+      certHaveText: "Print it, save it as a PDF, or share its link. Anyone with the link can check it's real.",
+      certYour: "Your name",
       certName: "Full name",
       certClaim: "Get my certificate",
-      certView: "View your certificate",
-      certBadName: "Enter your full name (2 to 80 characters).",
+      certView: "View my certificate",
+      certBadName: "Enter your full name, between 2 and 80 characters.",
     },
     // certificate.html
     certificate: {
@@ -736,14 +721,13 @@ const CONFIG = {
         "Issued by {institute}. This certificate is not issued by, and does not represent a credential from, Harvard University, CS50 or any other organisation whose material is used in the course.",
     },
     programs: {
-      label: "Programs",
-      title: "Four paths.",
-      // Placeholders.
+      label: "Trainings",
+      title: "Our trainings.",
       items: [
-        { name: "Software Engineering", duration: "16 weeks", line: "From fundamentals to production systems." },
-        { name: "Applied AI", duration: "12 weeks", line: "Build, evaluate and deploy intelligent products." },
-        { name: "Product Design", duration: "10 weeks", line: "Interfaces made with restraint and intent." },
-        { name: "Mentorship", duration: "6 months", line: "One-to-one guidance for working engineers." },
+        { name: "Python", duration: "Open now", line: "From your first line of code to classes and tests." },
+        { name: "MCP", duration: "Coming soon", line: "Connect tools and data to AI assistants." },
+        { name: "Frontend in AI", duration: "Coming soon", line: "The screens people use to talk to AI products." },
+        { name: "Backend in AI", duration: "Coming soon", line: "The services that run behind AI products." },
       ],
     },
     steps: {
@@ -788,7 +772,7 @@ const CONFIG = {
         format: "Cohorts · Projects · Mentorship",
       },
       {
-        key: "internship", go: "mcp-internship.html", code: "INT", label: "Internship", title: "Apply for an internship", short: "Join the team for a season",
+        key: "internship", go: "python-course.html", code: "INT", label: "Internship", title: "Apply for an internship", short: "Join the team for a season",
         text: "Spend a season inside the team, working on real releases.",
         who: "Students ready for a real team",
         what: "Work inside the team on releases that actually go out",
@@ -916,12 +900,12 @@ const CONFIG = {
 
   footer: {
     title: "Join *us.*",
-    body: "Internship trainings in MCP, Frontend in AI and Backend in AI. Finish one and earn your certificate and an internship at ORIX & Co.",
-    button: "Pick your training",
+    body: "Start with our Python internship training: ten weeks, a quiz after each one, and a certificate at the end.",
+    button: "Start the training",
     about: "High tech, deep tech and real products, and the people who learn to build them.",
     company: "Company",
     institute: "Institute",
-    instLinks: { about: "About the institute", programs: "Python course", apply: "Apply for training" },
+    instLinks: { about: "About the institute", programs: "Python training", apply: "Apply for training" },
     contact: "Contact",
     rights: "All rights reserved.",
   },
@@ -1502,7 +1486,12 @@ const CONFIG = {
     // Institute: featured courses with a click-to-play video (YouTube loads only when asked).
     // Institute: one short card per course. Buy now opens the course's own page.
     courses(el) {
-      el.replaceChildren(...C.institute.courses.items.map((c) => courseArticle(c, "card")));
+      const items = C.institute.courses.items;
+      const soon = items.filter((c) => c.soon);
+      el.replaceChildren(
+        ...items.filter((c) => !c.soon).map((c) => courseArticle(c, "card")),
+        ...(soon.length ? [h("div", { class: "soons" }, soon.map(soonCard))] : [])
+      );
     },
 
     // python-course.html and friends: one course, full page, shareable link.
@@ -2486,44 +2475,32 @@ const CONFIG = {
     return sec;
   }
 
-  // One course, as a short card (institute page) or as its own page.
+  // A training that isn't open yet: a small card, no price.
+  function soonCard(c) {
+    return h("article", { class: "soon", "aria-labelledby": `course-${c.id}-title`, "data-reveal": "" }, [
+      c.poster && c.poster.logo ? h("img", { class: "soon__logo", src: c.poster.logo, alt: "", width: 64, height: 64, loading: "lazy", decoding: "async" }) : null,
+      h("p", { class: "soon__tag", text: tpl(c.num) }),
+      h("h3", { class: "soon__title", id: `course-${c.id}-title`, text: tpl(c.title) }),
+      h("p", { class: "soon__text", text: tpl(c.short || c.lede) }),
+    ]);
+  }
+
+  // One course on sale, as a short card (institute page) or as its own page.
+  // A student who has it sees the study space instead (see studio()).
   function courseArticle(c, mode) {
     const page = mode === "page";
     const P = C.coursePage;
-    const player = h("div", { class: "course__player", "data-player": "" }, [
-      coursePoster(c),
-      page
-        ? h("button", { class: "course__play", type: "button", "aria-label": `${tpl(c.play)}: ${tpl(c.title)}` }, [
-            h("span", { class: "course__play-dot", "aria-hidden": "true" }),
-            h("span", { class: "course__play-text", text: tpl(c.start) }),
-          ])
-        : null,
-      h("span", { class: "course__badge", text: c.badge || "≈ 16h" }),
-    ]);
-    const nowPlaying = h("p", { class: "course__now eyebrow", "aria-live": "polite" });
-    if (page) {
-      // Opens that week's lecture on the Resources page, in a new tab, so this page keeps track.
-      // Written lessons (wk.url) open on their own site.
-      const load = (w) => {
-        const wk = c.weeks[w || 0];
-        if (wk.url) window.open(wk.url, "_blank", "noopener");
-        else window.open(`resources.html#${encodeURIComponent(c.id)}-w${w || 0}`, "_blank");
-        nowPlaying.textContent = tpl(learnText(c).opened, { week: pad(w || 0), title: tpl(wk.title) });
-      };
-      player.querySelector(".course__play").addEventListener("click", () => player.dispatchEvent(new CustomEvent("learn:play", { detail: 0 })));
-      player.addEventListener("learn:load", (e) => load(e.detail));
-    }
+    const player = h("div", { class: "course__player" }, [coursePoster(c), h("span", { class: "course__badge", text: c.badge || "≈ 16h" })]);
     const glance = page && (c.glance || P.facts)
       ? h("dl", { class: "course__glance" }, (c.glance || P.facts).map(([n, t]) =>
           h("div", { class: "course__glance-item" }, [h("dt", { text: tpl(n, { weeks: c.weeks.length }) }), h("dd", { text: tpl(t, { weeks: c.weeks.length }) })])))
       : null;
     const media = h("div", { class: "course__media", "data-reveal": "" }, [
       page ? player : h("a", { class: "course__poster-link", href: c.page, "aria-label": tpl(c.title) }, [player]),
-      nowPlaying,
       peeker(),
       glance,
     ]);
-    const share = page
+    const share = page && !c.soon
       ? (() => {
           const label = h("span", { text: tpl(P.share) });
           const b = h("button", { class: "course__share", type: "button" }, [icon("share", "course__share-icon"), label]);
@@ -2548,31 +2525,13 @@ const CONFIG = {
             "ol",
             { class: "weeks", "data-reveal": "" },
             c.weeks.map((wk, i) =>
-              h("li", { class: "week", style: `--i:${i}`, "data-week": String(i), "data-state": "new" }, [
+              h("li", { class: "week", style: `--i:${i}` }, [
                 h("span", { class: "week__num", text: `Week ${pad(i)}` }),
                 h("span", { class: "week__name", text: tpl(wk.title) }),
-                h("span", { class: "week__meta" }, [h("span", { class: "week__len", text: fmtLen(wk) }), h("span", { class: "week__state", "data-week-state": "" })]),
-                h("span", { class: "week__actions course__owned" }, [
-                  h("button", { class: "week__btn", type: "button", "data-act": "watch", text: tpl(learnText(c).watch) }),
-                  h("button", { class: "week__btn week__btn--go", type: "button", "data-act": "next", hidden: "" }),
-                ]),
+                h("span", { class: "week__meta" }, [h("span", { class: "week__len", text: fmtLen(wk) })]),
               ])
             )
           ),
-        ])
-      : null;
-    const learn = page
-      ? h("div", { class: "learn course__owned", "data-learn": "", "data-reveal": "" }, [
-          h("div", { class: "learn__reward" }, [
-            h("p", { class: "learn__reward-text", text: tpl(c.reward) }),
-            h("p", { class: "learn__small", text: tpl(c.rewardSmall) }),
-          ]),
-          h("div", { class: "learn__panel" }, [
-            h("div", { class: "learn__bar", "aria-hidden": "true" }, [h("span", { class: "learn__fill", "data-learn-fill": "" })]),
-            h("p", { class: "learn__count eyebrow", "data-learn-count": "" }),
-            h("p", { class: "learn__msg", "data-learn-msg": "", "aria-live": "polite", text: tpl(C.institute.learn.offline) }),
-            h("div", { class: "learn__cert", "data-learn-cert": "" }),
-          ]),
         ])
       : null;
     const article = h(
@@ -2593,11 +2552,12 @@ const CONFIG = {
               ])
             : null,
           page ? h("p", { class: "course__lede", "data-reveal": "", style: "--d:170ms", text: tpl(c.lede) }) : null,
-          c.access ? addonCard(c.access, page ? "page" : "card", c.page) : null,
+          c.soon
+            ? h("div", { class: "soon__cta" }, [h("p", { text: tpl(P.soon) }), h("a", { class: "button", href: "python-course.html" }, [h("span", { text: tpl(P.soonCta) }), arrow()])])
+            : c.access ? addonCard(c.access, page ? "page" : "card", c.page) : null,
           share,
         ]),
         weeks,
-        learn,
         h("p", { class: "course__credit", text: tpl(c.credit) }),
       ]
     );
@@ -2667,339 +2627,729 @@ const CONFIG = {
     return m ? Number(m[1]) : null;
   };
 
-  // A course can reword the learning panel (e.g. "Read" instead of "Watch" for written lessons).
-  const learnText = (c) => {
-    const L = C.institute.learn, o = (c && c.learnText) || {};
-    return { ...L, ...o, states: { ...L.states, ...(o.states || {}) } };
-  };
+  // Words for the lesson type: lectures are watched, written lessons (week.url) are read.
+  const lessonWords = (c) => (c.weeks[0].url ? { lesson: "lesson", Verb: "Read" } : { lesson: "lecture", Verb: "Watch" });
 
+  // Course pages. A visitor sees the sales page; a student with the training sees the study space.
   function initLearning() {
-    const courses = [...doc.querySelectorAll("[data-course]")];
-    if (!courses.length) return;
+    const el = doc.querySelector("[data-course]");
+    if (!el) return;
+    const c = C.institute.courses.items.find((x) => x.id === el.dataset.course);
+    if (!c || c.soon || !c.access) return;
     const L = C.institute.learn;
     const sb = backend();
-    courses.forEach((el) => setupCourse(el));
+    const id = c.id;
+    const here = c.page || location.pathname.split("/").pop();
+    let user = null;
+    let access = "out"; // "out" (signed out) | "locked" | "pending" | "open"
+    let poll = 0;
+    let wait = null;
 
-    function setupCourse(el) {
-      const id = el.dataset.course;
-      const c = C.institute.courses.items.find((x) => x.id === id);
-      if (!c) return;
-      const L = learnText(c);
-      const total = c.weeks.length;
-      const player = el.querySelector("[data-player]");
-      const weekEls = [...el.querySelectorAll("[data-week]")];
-      const msg = el.querySelector("[data-learn-msg]");
-      const count = el.querySelector("[data-learn-count]");
-      const fill = el.querySelector("[data-learn-fill]");
-      const certEl = el.querySelector("[data-learn-cert]");
-      let user = null;
-      let minSec = {};
-      let prog = {};
-      let certId = null;
-      let timer = 0;
-      // Paid courses: "offline" (no backend) | "out" (signed out) | "locked" | "pending" | "open"
-      let access = c.access ? (sb ? "out" : "offline") : "open";
-      const buyUrl = c.access ? `account.html?buy=${encodeURIComponent(c.access.id)}` : "";
-      const playText = player.querySelector(".course__play-text");
-
-      const play = (w) => player.dispatchEvent(new CustomEvent("learn:load", { detail: w }));
-      const stateOf = (w) => {
-        const p = prog[w];
-        if (!p) return "new";
-        if (p.passed_at) return "passed";
-        if (p.watched_at) return "watched";
-        return p.started_at ? "started" : "new";
-      };
-      const readyIn = (w) => {
-        const p = prog[w];
-        if (!p || !p.started_at) return Infinity;
-        return Math.max(0, Math.ceil((new Date(p.started_at).getTime() + (minSec[w] || 0) * 1000 - Date.now()) / 1000));
-      };
-      const firstOpen = () => {
-        for (let w = 0; w < total; w++) if (stateOf(w) !== "passed") return w;
-        return 0;
-      };
-
-      player.addEventListener("learn:play", (e) => watch(e.detail < 0 ? firstOpen() : e.detail));
-      weekEls.forEach((li) => {
-        const w = Number(li.dataset.week);
-        li.querySelector('[data-act="watch"]').addEventListener("click", () => watch(w));
-        li.querySelector('[data-act="next"]').addEventListener("click", () => advance(w));
-      });
-
-      // On this page, lessons open only for enrolled students; anyone else is sent to sign in or pay.
-      async function watch(w) {
-        if (c.access && access !== "open") {
-          if (access === "out") location.href = `account.html?next=${encodeURIComponent(c.page || `institute.html#course-${id}`)}`;
-          else if (access === "locked") location.href = buyUrl;
-          else msg.textContent = tpl(access === "pending" ? c.access.pending : L.enrollNote);
-          return;
-        }
-        play(w);
-        if (!user || access !== "open") return;
-        const { data, error } = await sb.rpc("start_lesson", { p_course: id, p_week: w });
-        if (error) return;
-        prog[w] = { ...(prog[w] || {}), started_at: (prog[w] && prog[w].started_at) || data };
-        render();
+    // Someone signed in before: show a quiet placeholder, not the sales page, while we check.
+    const returning = () => {
+      try {
+        return Object.keys(localStorage).some((k) => /^sb-.+-auth-token$/.test(k));
+      } catch (_) {
+        return false;
       }
+    };
+    const showWait = (failed) => {
+      if (wait) wait.remove();
+      wait = failed
+        ? h("div", { class: "st-wait st-wait--failed", role: "alert" }, [h("p", { class: "st-wait__title", text: tpl(L.loadFailed) }), h("p", { text: tpl(L.loadFailedBody) }), h("button", { class: "st-btn", type: "button", text: tpl(L.retry) })])
+        : h("div", { class: "st-wait", role: "status", "aria-label": tpl(L.loading) }, [h("span", { class: "st-bone st-bone--hero" }), h("span", { class: "st-bone st-bone--rail" }), h("span", { class: "st-bone st-bone--main" })]);
+      el.hidden = true;
+      el.before(wait);
+      if (failed) wait.querySelector("button").addEventListener("click", () => (showWait(false), load()));
+    };
+    const endWait = () => {
+      if (wait) wait.remove();
+      wait = null;
+    };
 
-      async function advance(w) {
-        if (!user) return;
-        const p = prog[w] || {};
-        if (!p.watched_at) {
-          const { data, error } = await sb.rpc("finish_lesson", { p_course: id, p_week: w });
-          if (error) {
-            const s = errNum(error, "too_soon");
-            msg.textContent = s != null ? tpl(L.tooSoon, { time: fmtWait(s) }) : tpl(L.error);
-            return;
+    function saleState() {
+      endWait();
+      el.hidden = false;
+      const act = el.querySelector("[data-addon-action]");
+      if (act && access === "pending") act.replaceChildren(h("p", { class: "addon__state", "data-state": "pending", role: "status", text: tpl(c.access.pending) }));
+      // Paid and waiting: look again now and then, so the page opens by itself once approved.
+      clearInterval(poll);
+      if (access === "pending")
+        poll = setInterval(async () => {
+          if (doc.hidden) return;
+          const { data } = await sb.rpc("has_course_access", { p_course: id });
+          if (data === true) {
+            clearInterval(poll);
+            load();
           }
-          prog[w] = { ...p, watched_at: data };
-          render();
-        }
-        if (!(prog[w] || {}).passed_at) openQuiz(w);
+        }, 20000);
+    }
+
+    async function load() {
+      if (!sb) return;
+      const { data: s } = await sb.auth.getSession();
+      user = (s && s.session && s.session.user) || null;
+      if (!user) {
+        access = "out";
+        return saleState();
       }
-
-      function render() {
-        el.classList.toggle("is-owned", access === "open");
-        let done = 0;
-        weekEls.forEach((li) => {
-          const w = Number(li.dataset.week);
-          const st = user ? stateOf(w) : "new";
-          if (st === "passed") done++;
-          li.dataset.state = st;
-          const stateEl = li.querySelector("[data-week-state]");
-          const watchBtn = li.querySelector('[data-act="watch"]');
-          const nextBtn = li.querySelector('[data-act="next"]');
-          watchBtn.textContent = tpl(st === "new" ? L.watch : L.rewatch);
-          li.classList.toggle("is-locked", access !== "open");
-          stateEl.textContent = user ? (st === "passed" ? tpl(L.passed, { score: prog[w].best_score, total: 5 }) : tpl(L.states[st])) : "";
-          nextBtn.hidden = !user || st === "new" || st === "passed";
-          nextBtn.disabled = false;
-          if (st === "started") {
-            const left = readyIn(w);
-            nextBtn.textContent = left > 0 ? tpl(L.readyIn, { time: fmtWait(left) }) : tpl(L.markWatched);
-            nextBtn.disabled = left > 0;
-          } else if (st === "watched") nextBtn.textContent = tpl(L.takeQuiz);
-        });
-
-        if (playText) playText.textContent = c.access && access !== "open" ? tpl(L.enroll) : tpl(L.startWeek, { week: pad(firstOpen()) });
-        const act = el.querySelector("[data-addon-action]");
-        if (act && c.access && (access === "pending" || access === "open")) {
-          act.replaceChildren(h("p", { class: "addon__state", "data-state": access === "open" ? "approved" : "pending", text: tpl(access === "open" ? c.access.active : c.access.pending) }));
-        }
-        if (!sb) {
-          count.hidden = true;
-          fill.parentElement.hidden = true;
-          msg.textContent = tpl(L.offline);
-          certEl.replaceChildren();
-          return;
-        }
-        count.hidden = false;
-        fill.parentElement.hidden = false;
-        count.textContent = tpl(L.progress, { done, total });
-        fill.style.width = `${(done / total) * 100}%`;
-        if (!user) {
-          msg.textContent = tpl(L.signedOut);
-          certEl.replaceChildren(
-            h("a", { class: "button", href: `account.html?next=${encodeURIComponent(c.page || `institute.html#course-${id}`)}` }, [h("span", { text: tpl(L.signIn) }), arrow()])
-          );
-          return;
-        }
-        if (access === "locked" || access === "pending") {
-          msg.textContent = tpl(access === "pending" ? c.access.pending : c.access.locked);
-          certEl.replaceChildren();
-          return;
-        }
-        if (certId) {
-          msg.textContent = "";
-          certEl.replaceChildren(h("a", { class: "button", href: `certificate.html?id=${encodeURIComponent(certId)}` }, [h("span", { text: tpl(L.certView) }), arrow()]));
-        } else if (done === total) {
-          msg.textContent = tpl(L.certReady);
-          certEl.replaceChildren(certForm());
-        } else {
-          msg.textContent = tpl(L.certLocked, { total });
-          certEl.replaceChildren();
-        }
-        // Count down to "Mark as watched" while a week is in progress.
-        clearTimeout(timer);
-        if (weekEls.some((li) => li.dataset.state === "started" && readyIn(Number(li.dataset.week)) > 0)) timer = setTimeout(render, 30000);
-      }
-
-      function certForm() {
-        const input = h("input", { class: "learn__input", type: "text", name: "full_name", autocomplete: "name", maxlength: "80", required: "", id: `cert-name-${id}` });
-        input.value = ((user.user_metadata || {}).full_name || "").trim();
-        const btn = h("button", { class: "button", type: "submit" }, [h("span", { text: tpl(L.certClaim) }), arrow()]);
-        const form = h("form", { class: "learn__form", novalidate: "" }, [
-          h("label", { class: "eyebrow", for: `cert-name-${id}`, text: tpl(L.certName) }),
-          h("div", { class: "learn__row" }, [input, btn]),
-        ]);
-        form.addEventListener("submit", async (e) => {
-          e.preventDefault();
-          const name = input.value.replace(/\s+/g, " ").trim();
-          if (name.length < 2 || name.length > 80) {
-            msg.textContent = tpl(L.certBadName);
-            input.focus();
-            return;
-          }
-          btn.disabled = true;
-          const { data, error } = await sb.rpc("claim_certificate", { p_course: id, p_name: name });
-          btn.disabled = false;
-          if (error || !data) {
-            msg.textContent = tpl(L.error);
-            return;
-          }
-          certId = data;
-          render();
-        });
-        return form;
-      }
-
-      /* --- the quiz window --- */
-      let dlg = null;
-      function openQuiz(w) {
-        if (!dlg && el.classList.contains("course--page")) {
-          // On the course page the quiz opens in the page, under the weeks.
-          dlg = h("section", { class: "quiz quiz--inline", "aria-labelledby": `quiz-title-${id}`, hidden: "" });
-          dlg.showModal = () => {
-            dlg.hidden = false;
-            dlg.scrollIntoView({ behavior: reduceMotion.matches ? "auto" : "smooth", block: "start" });
-          };
-          dlg.close = () => {
-            dlg.hidden = true;
-            const wk = el.querySelector(".course__weeks");
-            if (wk) wk.scrollIntoView({ behavior: reduceMotion.matches ? "auto" : "smooth", block: "start" });
-          };
-          (el.querySelector(".course__weeks") || el).after(dlg);
-        }
-        if (!dlg) {
-          dlg = h("dialog", { class: "quiz", "aria-labelledby": `quiz-title-${id}` });
-          dlg.addEventListener("click", (e) => {
-            if (e.target === dlg) dlg.close();
-          });
-          doc.body.append(dlg);
-        }
-        const title = h("h2", { class: "quiz__title", id: `quiz-title-${id}`, text: tpl(L.quizTitle, { week: pad(w), title: tpl(c.weeks[w].title) }) });
-        const status = h("p", { class: "quiz__status", "aria-live": "polite" });
-        const list = h("ol", { class: "quiz__list" });
-        const submit = h("button", { class: "button", type: "submit" }, [h("span", { text: tpl(L.submit) }), arrow()]);
-        const close = h("button", { class: "quiz__close cta", type: "button" }, [h("span", { class: "cta__text", text: tpl(L.close) })]);
-        close.addEventListener("click", () => dlg.close());
-        const form = h("form", { class: "quiz__form", novalidate: "" }, [
-          h("p", { class: "eyebrow quiz__eyebrow", text: tpl(c.title) }),
-          title,
-          h("p", { class: "quiz__lede", text: tpl(L.quizLede, { mark: 4 }) }),
-          list,
-          status,
-          h("div", { class: "quiz__actions" }, [submit, close]),
-        ]);
-        dlg.replaceChildren(form);
-        dlg.showModal();
-
-        let rows = [];
-        submit.disabled = true;
-        sb.rpc("get_quiz", { p_course: id, p_week: w }).then(({ data, error }) => {
-          if (error) {
-            status.textContent = /not_watched/.test(error.message || "") ? tpl(L.notWatched) : tpl(L.error);
-            return;
-          }
-          rows = data || [];
-          list.replaceChildren(
-            ...rows.map((q) =>
-              h("li", { class: "quiz__q" }, [
-                h("fieldset", null, [
-                  h("legend", { class: "quiz__prompt", text: q.prompt }),
-                  ...(Array.isArray(q.options) ? q.options : []).map((opt, k) =>
-                    h("label", { class: "quiz__opt" }, [h("input", { type: "radio", name: `q${q.q_position}`, value: String(k) }), h("span", { text: String(opt) })])
-                  ),
-                ]),
-              ])
-            )
-          );
-          submit.disabled = false;
-          const first = list.querySelector("input");
-          if (first) first.focus();
-        });
-
-        form.addEventListener("submit", async (e) => {
-          e.preventDefault();
-          const answers = rows.map((q) => {
-            const picked = form.querySelector(`input[name="q${q.q_position}"]:checked`);
-            return picked ? Number(picked.value) : null;
-          });
-          if (!rows.length || answers.some((a) => a === null)) {
-            status.textContent = tpl(L.answerAll);
-            return;
-          }
-          submit.disabled = true;
-          const { data, error } = await sb.rpc("submit_quiz", { p_course: id, p_week: w, p_answers: answers });
-          submit.disabled = false;
-          if (error) {
-            const s = errNum(error, "wait");
-            status.textContent = s != null ? tpl(L.wait, { s }) : tpl(L.error);
-            return;
-          }
-          const r = Array.isArray(data) ? data[0] : data;
-          status.dataset.result = r.passed ? "pass" : "fail";
-          status.textContent = `${tpl(L.result, { score: r.score, total: r.total })} ${tpl(r.passed ? L.pass : L.fail, { mark: 4 })}`;
-          if (r.passed) {
-            prog[w] = { ...(prog[w] || {}), passed_at: new Date().toISOString(), best_score: r.score };
-            submit.hidden = true;
-            render();
-          }
-        });
-      }
-
-      async function load() {
-        render();
-        if (!sb) return;
-        const { data: s } = await sb.auth.getSession();
-        user = (s && s.session && s.session.user) || null;
-        if (!user) return render();
-        const [lessons, progress, cert] = await Promise.all([
-          sb.from("learn_lessons").select("week, min_seconds").eq("course", id),
-          sb.from("learn_progress").select("week, started_at, watched_at, passed_at, best_score").eq("course", id).eq("user_id", user.id),
-          sb.from("certificates").select("id").eq("course", id).eq("user_id", user.id).maybeSingle(),
-        ]);
-        (lessons.data || []).forEach((r) => (minSec[r.week] = r.min_seconds));
-        (progress.data || []).forEach((r) => (prog[r.week] = r));
-        certId = (cert.data && cert.data.id) || null;
-        if (c.access) {
-          const [{ data: ok }, { data: ord }] = await Promise.all([
-            sb.rpc("has_course_access", { p_course: id }),
-            sb.from("orders").select("status").eq("user_id", user.id).eq("product", c.access.id).order("created_at", { ascending: false }),
-          ]);
-          const st = ord && ord[0] && ord[0].status;
-          access = ok === true ? "open" : st === "pending" ? "pending" : "locked";
-        }
-        if (lessons.error || progress.error) msg.textContent = tpl(L.error);
-        render();
+      const ok = await sb.rpc("has_course_access", { p_course: id });
+      if (ok.error) return showWait(true);
+      if (ok.data !== true) {
+        const ord = await sb.from("orders").select("status").eq("user_id", user.id).eq("product", c.access.id).order("created_at", { ascending: false });
+        access = ord.data && ord.data[0] && ord.data[0].status === "pending" ? "pending" : "locked";
+        saleState();
         // Came back from signing in to buy: open the payment window straight away.
         if (location.hash === "#buy" && access === "locked") {
           history.replaceState(null, "", location.pathname + location.search);
           buy();
         }
+        return;
       }
-
-      // Buy now on the course page: the payment window opens right here (QR, then the UPI
-      // reference). Signed out: sign in first, then come back to this page and pay.
-      const checkout = doc.querySelector("section[data-pay]");
-      const sale = el.querySelector(".addon--sale");
-      if (checkout && sale) sale.after(checkout);
-      const openPay = c.access ? payWindow(sb, { done: C.coursePage.paid, onClose: () => load(), onPaid: () => load() }) : null;
-      const buy = () => {
-        if (!sb) return void (location.href = buyUrl);
-        if (!user) return void (location.href = `account.html?next=${encodeURIComponent(`${c.page || location.pathname.split("/").pop()}#buy`)}`);
-        openPay({ name: c.title, buy: { id: c.access.id, price: c.access.price } }, user);
-      };
-      const buyLink = el.querySelector(".addon__action a");
-      if (buyLink && openPay)
-        buyLink.addEventListener("click", (e) => {
-          if (!sb) return; // no backend yet: the account page explains
-          e.preventDefault();
-          buy();
-        });
-      load();
+      const [lessons, progress, cert] = await Promise.all([
+        sb.from("learn_lessons").select("week, min_seconds").eq("course", id),
+        sb.from("learn_progress").select("week, started_at, watched_at, passed_at, best_score").eq("course", id).eq("user_id", user.id),
+        sb.from("certificates").select("id").eq("course", id).eq("user_id", user.id).maybeSingle(),
+      ]);
+      if (lessons.error || progress.error || cert.error) return showWait(true);
+      access = "open";
+      const minSec = {};
+      const prog = {};
+      lessons.data.forEach((r) => (minSec[r.week] = r.min_seconds));
+      progress.data.forEach((r) => (prog[r.week] = r));
+      endWait();
+      const section = el.closest(".course-page");
+      if (section) section.classList.add("is-studio");
+      el.replaceWith(studio({ c, sb, user, minSec, prog, certId: (cert.data && cert.data.id) || null }));
+      window.scrollTo(0, 0);
     }
+
+    // Buy now: the payment window opens right here (QR, then the UPI reference).
+    // Signed out: sign in first, then come back to this page and pay.
+    const checkout = doc.querySelector("section[data-pay]");
+    const sale = el.querySelector(".addon--sale");
+    if (checkout && sale) sale.after(checkout);
+    const openPay = payWindow(sb, { done: C.coursePage.paid, onClose: () => load(), onPaid: () => {} });
+    const buy = () => {
+      if (!user) return void (location.href = `account.html?next=${encodeURIComponent(`${here}#buy`)}`);
+      openPay({ name: c.title, buy: { id: c.access.id, price: c.access.price } }, user);
+    };
+    const buyLink = el.querySelector(".addon__action a");
+    if (buyLink)
+      buyLink.addEventListener("click", (e) => {
+        if (!sb) return; // no backend yet: the account page explains
+        e.preventDefault();
+        buy();
+      });
+    if (sb && returning()) showWait(false);
+    load().catch(() => (returning() ? showWait(true) : saleState()));
+  }
+
+  /* ---------- the study space: week path, lesson, cheat sheets, warm-ups, notes, quiz, certificate ---------- */
+  function studio({ c, sb, user, minSec, prog, certId }) {
+    const L = C.institute.learn;
+    const id = c.id;
+    const total = c.weeks.length;
+    const words = lessonWords(c);
+    const t = (s, v) => tpl(s, { ...words, total, ...(v || {}) });
+    const study = ((window.ORIX_STUDY || {})[id] || []);
+    const calm = () => reduceMotion.matches;
+    const readyAt = {}; // week → the moment (this computer's clock) the lesson can be marked finished
+    let cur = 0;
+    let tab = "learn";
+    let ticker = 0;
+
+    /* --- state --- */
+    const stateOf = (w) => {
+      const p = prog[w];
+      return !p ? "new" : p.passed_at ? "passed" : p.watched_at ? "watched" : p.started_at ? "started" : "new";
+    };
+    const setReady = (w) => {
+      const p = prog[w];
+      if (p && p.started_at && readyAt[w] == null) readyAt[w] = new Date(p.started_at).getTime() + (minSec[w] || 0) * 1000;
+    };
+    const leftIn = (w) => (setReady(w), Math.max(0, Math.ceil(((readyAt[w] || 0) - Date.now()) / 1000)));
+    const passedCount = () => c.weeks.filter((_, w) => stateOf(w) === "passed").length;
+    const nextWeek = () => {
+      const busy = c.weeks.findIndex((_, w) => ["started", "watched"].includes(stateOf(w)));
+      return busy >= 0 ? busy : c.weeks.findIndex((_, w) => stateOf(w) !== "passed");
+    };
+    const lengthOf = (w) => (c.weeks[w].minutes ? c.weeks[w].minutes * 60 : c.weeks[w].end ? c.weeks[w].end - c.weeks[w].start : (minSec[w] || 0) * 2);
+    const fmtLong = (s) => {
+      const m = Math.round(s / 60);
+      return m >= 60 ? `${Math.floor(m / 60)}h ${pad(m % 60)}m` : `${m}m`;
+    };
+    const clock = (s) => (s >= 3600 ? `${Math.floor(s / 3600)}:${pad(Math.floor((s % 3600) / 60))}:${pad(s % 60)}` : `${pad(Math.floor(s / 60))}:${pad(s % 60)}`);
+    const lessonHref = (w) => c.weeks[w].url || `resources.html#${encodeURIComponent(id)}-w${w}`;
+    const first = (((user.user_metadata || {}).full_name || "").trim().split(/\s+/)[0] || "").slice(0, 24);
+
+    /* --- small parts --- */
+    const btn = (text, cls, fn) => {
+      const b = h("button", { class: `st-btn ${cls || ""}`.trim(), type: "button" }, [h("span", { text })]);
+      if (fn) b.addEventListener("click", fn);
+      return b;
+    };
+    const tick = () => {
+      const s = svgEl("svg", { viewBox: "0 0 24 24", class: "st-tick", "aria-hidden": "true", focusable: "false" });
+      s.append(svgEl("path", { d: "M5 12.5 10 17.5 19 7", pathLength: "1" }));
+      return s;
+    };
+    const ring = (cls) => {
+      const s = svgEl("svg", { viewBox: "0 0 120 120", class: `st-ring ${cls || ""}`, "aria-hidden": "true", focusable: "false" });
+      const arc = svgEl("circle", { cx: 60, cy: 60, r: 52, pathLength: "100", class: "st-ring__arc" });
+      s.append(svgEl("circle", { cx: 60, cy: 60, r: 52, class: "st-ring__track" }), arc);
+      s.set = (f) => (arc.style.strokeDasharray = `${Math.max(0, Math.min(1, f)) * 100} 100`);
+      s.set(0);
+      return s;
+    };
+    const live = h("p", { class: "st-toast", role: "status", "aria-live": "polite" });
+    let toastT = 0;
+    const say = (text) => {
+      live.textContent = text;
+      live.classList.add("is-on");
+      clearTimeout(toastT);
+      toastT = setTimeout(() => live.classList.remove("is-on"), 5200);
+    };
+    const explain = (error) => {
+      const m = String((error && error.message) || "");
+      if (/not_signed_in|jwt/i.test(m)) return t(L.signedOut);
+      if (/no_access/.test(m)) return t(L.noAccess);
+      return t(L.error);
+    };
+    const goTo = (node) => node.scrollIntoView({ behavior: calm() ? "auto" : "smooth", block: "start" });
+
+    // Python colouring for the code samples. Builds text nodes only.
+    const PY = /(#[^\n]*)|([rf]?"(?:\\.|[^"\\\n])*"|[rf]?'(?:\\.|[^'\\\n])*')|\b(def|return|if|elif|else|for|while|in|not|and|or|is|import|from|as|with|try|except|finally|raise|class|assert|match|case|break|continue|yield|lambda|pass|True|False|None)\b|\b(\d[\d_]*(?:\.\d+)?)\b|\b([a-zA-Z_]\w*)(?=\()/g;
+    const code = (src) => {
+      const pre = h("pre", { class: "st-code", tabindex: "0" });
+      const out = h("code");
+      let at = 0;
+      for (const m of src.matchAll(PY)) {
+        if (m.index > at) out.append(src.slice(at, m.index));
+        out.append(h("span", { class: m[1] ? "c" : m[2] ? "s" : m[3] ? "k" : m[4] ? "n" : "f", text: m[0] }));
+        at = m.index + m[0].length;
+      }
+      out.append(src.slice(at));
+      pre.append(out);
+      return pre;
+    };
+
+    /* --- top band --- */
+    const heroRing = ring("st-ring--hero");
+    const heroPct = h("span", { class: "st-hero__pct" });
+    const heroLine = h("p", { class: "st-hero__line" });
+    const heroGo = btn("", "st-btn--gold", () => {
+      const n = nextWeek();
+      if (n < 0) return goTo(certCard);
+      select(n);
+      goTo(main);
+    });
+    const stat = (label) => {
+      const v = h("dd");
+      return { v, el: h("div", null, [h("dt", { text: t(label) }), v]) };
+    };
+    const sWeeks = stat(L.statWeeks);
+    const sTime = stat(L.statTime);
+    const sQuiz = stat(L.statQuiz);
+    const hero = h("header", { class: "st-hero" }, [
+      h("div", { class: "st-hero__main" }, [
+        h("p", { class: "st-hero__course", text: t(c.title) }),
+        h("h1", { class: "st-hero__hi", text: first ? t(L.hello, { first }) : t(L.helloNoName) }),
+        heroLine,
+        heroGo,
+      ]),
+      h("div", { class: "st-hero__ring" }, [heroRing, heroPct]),
+      h("dl", { class: "st-hero__stats" }, [sWeeks.el, sTime.el, sQuiz.el]),
+    ]);
+
+    /* --- the path of weeks --- */
+    const railBtns = c.weeks.map((wk, w) => {
+      const b = h("button", { class: "st-stop", type: "button" }, [
+        h("span", { class: "st-stop__dot", "aria-hidden": "true" }, [h("span", { class: "st-stop__num", text: String(w) }), tick()]),
+        h("span", { class: "st-stop__text" }, [h("span", { class: "st-stop__name", text: t(wk.title) }), h("span", { class: "st-stop__state" })]),
+      ]);
+      b.addEventListener("click", () => {
+        select(w);
+        if (main.getBoundingClientRect().top < 0 || innerWidth <= 900) goTo(main);
+      });
+      return b;
+    });
+    const rail = h("nav", { class: "st-rail", "aria-label": t(L.railLabel) }, [h("ol", { class: "st-rail__list" }, railBtns.map((b) => h("li", null, [b])))]);
+
+    /* --- this week --- */
+    const main = h("section", { class: "st-main", "aria-live": "off" });
+    const certCard = h("section", { class: "st-cert" });
+    const root = h("div", { class: "st", "data-studio": id }, [
+      h("a", { class: "course__back eyebrow", href: "institute.html#courses", text: t(C.coursePage.back) }),
+      hero,
+      h("div", { class: "st-body" }, [rail, main]),
+      certCard,
+      h("p", { class: "course__credit", text: t(c.credit) }),
+      live,
+    ]);
+
+    function drawOverview() {
+      const done = passedCount();
+      const n = nextWeek();
+      heroRing.set(done / total);
+      heroPct.textContent = `${Math.round((done / total) * 100)}%`;
+      heroLine.textContent = n < 0 ? t(certId ? L.lineCert : L.lineDone) : t(done || stateOf(n) !== "new" ? L.lineNext : L.lineStart, { week: n, title: c.weeks[n].title });
+      heroGo.firstChild.textContent = n < 0 ? t(L.goCert) : t(stateOf(n) === "new" ? L.goStart : L.goOn, { week: n });
+      sWeeks.v.textContent = `${done}/${total}`;
+      sTime.v.textContent = fmtLong(c.weeks.reduce((s, _, w) => s + (["watched", "passed"].includes(stateOf(w)) ? lengthOf(w) : 0), 0));
+      const scores = c.weeks.map((_, w) => (stateOf(w) === "passed" ? prog[w].best_score : null)).filter((x) => x != null);
+      sQuiz.v.textContent = scores.length ? `${Math.round((scores.reduce((a, b) => a + b, 0) / (scores.length * 5)) * 100)}%` : "–";
+      railBtns.forEach((b, w) => {
+        const st = stateOf(w);
+        b.dataset.state = st;
+        b.toggleAttribute("aria-current", false);
+        if (w === cur) b.setAttribute("aria-current", "step");
+        b.querySelector(".st-stop__state").textContent = st === "new" ? fmtLong(lengthOf(w)) : st === "passed" ? t(L.states.passed, { score: prog[w].best_score }) : t(L.states[st]);
+      });
+    }
+
+    function select(w) {
+      cur = w;
+      history.replaceState(null, "", `#week-${w}`);
+      drawOverview();
+      drawWeek();
+      centreStop(calm() ? "auto" : "smooth");
+    }
+    // Phones: the weeks are a strip, so keep the open one in view.
+    function centreStop(behavior) {
+      const b = railBtns[cur];
+      const list = rail.firstChild;
+      if (list.scrollWidth > list.clientWidth) list.scrollTo({ left: b.offsetLeft - list.clientWidth / 2 + b.offsetWidth / 2, behavior });
+    }
+
+    const actionBox = h("div", { class: "st-action" });
+    function drawWeek() {
+      const w = cur;
+      const wk = c.weeks[w];
+      const s = study[w];
+      const tabs = [s && ["learn", L.tabs.learn], s && ["sheets", L.tabs.sheets], s && ["warm", L.tabs.warm], ["notes", L.tabs.notes]].filter(Boolean);
+      if (!tabs.some(([k]) => k === tab)) tab = tabs[0][0];
+      const panel = h("div", { class: "st-panel", role: "tabpanel", id: "st-panel", tabindex: "0" });
+      const tabBtns = tabs.map(([k, label]) => {
+        const b = h("button", { class: "st-tab", type: "button", role: "tab", id: `st-tab-${k}`, "aria-controls": "st-panel", text: t(label) });
+        b.addEventListener("click", () => open(k));
+        return b;
+      });
+      const open = (k) => {
+        tab = k;
+        tabBtns.forEach((b, i) => {
+          const on = tabs[i][0] === k;
+          b.setAttribute("aria-selected", String(on));
+          b.tabIndex = on ? 0 : -1;
+        });
+        panel.setAttribute("aria-labelledby", `st-tab-${k}`);
+        panel.replaceChildren(PANELS[k](w, s));
+      };
+      const bar = h("div", { class: "st-tabs", role: "tablist", "aria-label": t(L.weekTools) }, tabBtns);
+      bar.addEventListener("keydown", (e) => {
+        const step = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
+        if (!step) return;
+        e.preventDefault();
+        const i = (tabs.findIndex(([k]) => k === tab) + step + tabs.length) % tabs.length;
+        open(tabs[i][0]);
+        tabBtns[i].focus();
+      });
+      drawAction();
+      main.replaceChildren(
+        h("div", { class: "st-week" }, [
+          h("div", { class: "st-week__head" }, [
+            h("p", { class: "st-week__num", text: t(L.week, { week: w }) }),
+            h("h2", { class: "st-week__title", text: t(wk.title) }),
+          ]),
+          actionBox,
+          bar,
+          panel,
+        ])
+      );
+      open(tab);
+    }
+
+    /* --- the one thing to do next in this week --- */
+    function drawAction() {
+      clearInterval(ticker);
+      const w = cur;
+      const st = stateOf(w);
+      const left = st === "started" ? leftIn(w) : 0;
+      const at = { new: 0, started: left > 0 ? 0 : 1, watched: 2, passed: 3 }[st];
+      const steps = h(
+        "ol",
+        { class: "st-steps" },
+        L.steps.map((name, i) =>
+          h("li", { class: "st-step", "data-state": i < at ? "done" : i === at ? "now" : "later", "aria-current": i === at ? "step" : null }, [
+            h("span", { class: "st-step__dot", "aria-hidden": "true" }, [i < at ? tick() : h("span", { text: String(i + 1) })]),
+            h("span", { text: t(name) }),
+          ])
+        )
+      );
+      // A real link, so no pop-up blocker can stop the lesson from opening.
+      const lesson = (text, cls) => {
+        const a = h("a", { class: `st-btn ${cls || ""}`.trim(), href: lessonHref(w), target: "_blank", rel: c.weeks[w].url ? "noopener noreferrer" : null }, [h("span", { text }), h("span", { class: "st-btn__out", "aria-hidden": "true", text: "↗" })]);
+        a.addEventListener("click", () => begin(w));
+        return a;
+      };
+      const title = h("h3", { class: "st-action__title" });
+      const text = h("p", { class: "st-action__text" });
+      const row = h("div", { class: "st-action__row" });
+      const badge = h("div", { class: "st-action__badge" });
+      const need = fmtLong(minSec[w] || 0);
+
+      if (st === "new") {
+        badge.append(h("span", { class: "st-play", "aria-hidden": "true" }));
+        title.textContent = t(L.act.newTitle, { len: fmtLong(lengthOf(w)) });
+        text.textContent = t(L.act.newText, { need });
+        row.append(lesson(t(L.act.newBtn), "st-btn--gold"));
+      } else if (st === "started" && left > 0) {
+        const r = ring("st-ring--time");
+        const num = h("span", { class: "st-action__clock", role: "timer" });
+        badge.append(r, num);
+        const paint = () => {
+          const s = leftIn(w);
+          if (s <= 0) return drawAction();
+          num.textContent = clock(s);
+          r.set(1 - s / (minSec[w] || 1));
+        };
+        title.textContent = t(L.act.goingTitle);
+        text.textContent = t(L.act.goingText);
+        row.append(lesson(t(L.act.goingBtn), "st-btn--line"));
+        paint();
+        ticker = setInterval(paint, 1000);
+      } else if (st === "started") {
+        badge.append(h("span", { class: "st-flag", "aria-hidden": "true" }, [tick()]));
+        title.textContent = t(L.act.finishTitle);
+        text.textContent = t(L.act.finishText);
+        const b = btn(t(L.act.finishBtn), "st-btn--gold", () => finish(w, b));
+        row.append(b, lesson(t(L.act.goingBtn), "st-btn--text"));
+      } else if (st === "watched") {
+        badge.append(h("span", { class: "st-flag st-flag--quiz", "aria-hidden": "true", text: "?" }));
+        title.textContent = t(L.act.quizTitle);
+        text.textContent = t(L.act.quizText);
+        row.append(btn(t(L.act.quizBtn), "st-btn--gold", () => quiz(w)), lesson(t(L.act.again), "st-btn--text"));
+      } else {
+        badge.append(h("span", { class: "st-flag st-flag--done", "aria-hidden": "true" }, [tick()]));
+        title.textContent = t(L.act.doneTitle, { score: prog[w].best_score });
+        const n = nextWeek();
+        text.textContent = n < 0 ? t(L.lineDone) : t(L.act.doneText);
+        row.append(
+          n < 0 ? btn(t(L.goCert), "st-btn--gold", () => goTo(certCard)) : btn(t(L.act.doneBtn, { week: n }), "st-btn--gold", () => (select(n), goTo(main))),
+          lesson(t(L.act.again), "st-btn--text")
+        );
+      }
+      actionBox.dataset.state = st;
+      actionBox.replaceChildren(steps, h("div", { class: "st-action__card" }, [badge, h("div", { class: "st-action__body" }, [title, text, row])]));
+    }
+
+    async function begin(w) {
+      if (stateOf(w) !== "new") return;
+      const { data, error } = await sb.rpc("start_lesson", { p_course: id, p_week: w });
+      if (error) return say(explain(error));
+      prog[w] = { ...(prog[w] || {}), week: w, started_at: data };
+      readyAt[w] = Date.now() + (minSec[w] || 0) * 1000;
+      drawOverview();
+      if (cur === w && !main.querySelector(".st-quiz")) drawAction();
+    }
+
+    async function finish(w, b) {
+      b.disabled = true;
+      const { data, error } = await sb.rpc("finish_lesson", { p_course: id, p_week: w });
+      b.disabled = false;
+      if (error) {
+        const s = errNum(error, "too_soon");
+        if (s == null) return say(explain(error));
+        readyAt[w] = Date.now() + s * 1000; // this computer's clock was ahead: trust the server
+        return drawAction();
+      }
+      prog[w] = { ...prog[w], watched_at: data };
+      drawOverview();
+      if (cur === w) drawAction();
+    }
+
+    /* --- tabs --- */
+    const noteKey = (w) => `orix-notes:${user.id}:${id}:${w}`;
+    const readNote = (w) => {
+      try {
+        return localStorage.getItem(noteKey(w)) || "";
+      } catch (_) {
+        return "";
+      }
+    };
+    const PANELS = {
+      learn: (w, s) =>
+        h("div", { class: "st-learn" }, [
+          h("div", null, [h("h3", { class: "st-h", text: t(L.goalsTitle) }), h("ul", { class: "st-goals" }, s.goals.map((g) => h("li", null, [tick(), h("span", { text: g })])))]),
+          h("aside", { class: "st-aside" }, [
+            h("h3", { class: "st-h", text: t(L.practiceTitle) }),
+            h("p", { text: t(L.practiceText) }),
+            h("a", { class: "st-link", href: c.materials.week ? c.materials.week.replace("{n}", w) : c.materials.href, target: "_blank", rel: "noopener noreferrer", text: `${t(c.materials.label)} ↗` }),
+          ]),
+        ]),
+      sheets: (w, s) =>
+        h("div", { class: "st-sheets" }, s.sheets.map((x) => {
+          const copy = h("button", { class: "st-copy", type: "button", "aria-label": t(L.copyLabel, { title: x.t }), text: t(L.copy) });
+          copy.addEventListener("click", async () => {
+            try {
+              await navigator.clipboard.writeText(x.c);
+              copy.textContent = t(L.copied);
+            } catch (_) {
+              copy.textContent = t(L.copyFailed);
+            }
+            setTimeout(() => (copy.textContent = t(L.copy)), 1800);
+          });
+          return h("article", { class: "st-sheet" }, [
+            h("div", { class: "st-sheet__head" }, [h("h3", { text: x.t }), copy]),
+            code(x.c),
+            x.o != null ? h("div", { class: "st-out" }, [h("span", { text: t(L.prints) }), h("pre", { text: x.o })]) : null,
+          ]);
+        })),
+      warm: (w, s) =>
+        h("div", { class: "st-warm" }, [
+          h("p", { class: "st-lede", text: t(L.warmText) }),
+          ...s.warm.map((q) => {
+            const note = h("p", { class: "st-why", role: "status" });
+            const opts = q.a.map((a, i) => {
+              const b = h("button", { class: "st-opt", type: "button" }, [h("span", { text: a })]);
+              b.addEventListener("click", () => {
+                opts.forEach((o, k) => {
+                  o.disabled = true;
+                  if (k === q.i) o.dataset.mark = "right";
+                });
+                if (i !== q.i) b.dataset.mark = "wrong";
+                note.textContent = `${t(i === q.i ? L.right : L.wrong)} ${q.w}`;
+              });
+              return b;
+            });
+            return h("article", { class: "st-puzzle" }, [h("h3", { class: "st-h", text: t(L.warmAsk) }), code(q.c), h("div", { class: "st-opts" }, opts), note]);
+          }),
+        ]),
+      notes: (w) => {
+        const area = h("textarea", { class: "st-notes__area", id: "st-notes", rows: "11", placeholder: t(L.notesHint), spellcheck: "true" });
+        const state = h("span", { class: "st-notes__state", role: "status" });
+        area.value = readNote(w);
+        area.addEventListener("input", () => {
+          try {
+            if (area.value) localStorage.setItem(noteKey(w), area.value);
+            else localStorage.removeItem(noteKey(w));
+            state.textContent = t(L.notesSaved);
+          } catch (_) {
+            state.textContent = t(L.notesFailed);
+          }
+        });
+        const all = btn(t(L.notesDownload), "st-btn--line st-btn--small", () => {
+          const body = c.weeks.map((wk, i) => [wk.title, readNote(i).trim(), i]).filter((x) => x[1]).map(([title, note, i]) => `${t(L.week, { week: i })}: ${title}\n\n${note}\n`).join("\n----------\n\n");
+          if (!body) return say(t(L.notesEmpty));
+          const url = URL.createObjectURL(new Blob([body], { type: "text/plain" }));
+          const a = doc.createElement("a");
+          a.href = url;
+          a.download = `${id}-notes.txt`;
+          a.click();
+          setTimeout(() => URL.revokeObjectURL(url), 4000);
+        });
+        return h("div", { class: "st-notes" }, [
+          h("label", { class: "st-h", for: "st-notes", text: t(L.notesTitle, { week: w }) }),
+          area,
+          h("div", { class: "st-notes__foot" }, [h("p", { class: "st-notes__where" }, [h("span", { text: t(L.notesWhere) }), state]), all]),
+        ]);
+      },
+    };
+
+    /* --- the quiz: one question at a time --- */
+    async function quiz(w) {
+      clearInterval(ticker);
+      const box = h("div", { class: "st-quiz" }, [h("p", { class: "st-lede", role: "status", text: t(L.quizLoading) })]);
+      main.replaceChildren(box);
+      goTo(main);
+      const { data, error } = await sb.rpc("get_quiz", { p_course: id, p_week: w });
+      if (!box.isConnected) return; // moved to another week meanwhile
+      if (error || !data || !data.length) {
+        say(explain(error));
+        return drawWeek();
+      }
+      const rows = data;
+      const picked = rows.map(() => null);
+      let q = 0;
+      const back = () => drawWeek();
+
+      const show = (focus) => {
+        const row = rows[q];
+        const last = q === rows.length - 1;
+        const status = h("p", { class: "st-quiz__status", role: "alert" });
+        const next = btn(t(last ? L.quizCheck : L.quizNext), "st-btn--gold");
+        next.type = "submit";
+        const sync = () => {
+          next.disabled = picked[q] === null;
+          dots.querySelectorAll("li").forEach((d, i) => (d.dataset.state = i === q ? "now" : picked[i] !== null ? "done" : "later"));
+        };
+        const dots = h("ol", { class: "st-dots", "aria-hidden": "true" }, rows.map(() => h("li")));
+        const radios = (Array.isArray(row.options) ? row.options : []).map((o, k) => {
+          const r = h("input", { type: "radio", name: "st-q", value: String(k) });
+          r.checked = picked[q] === k;
+          r.addEventListener("change", () => {
+            picked[q] = k;
+            sync();
+          });
+          return { r, el: h("label", { class: "st-choice" }, [r, h("span", { class: "st-choice__key", "aria-hidden": "true", text: String(k + 1) }), h("span", { text: String(o) })]) };
+        });
+        const prev = q > 0 ? btn(t(L.quizBack), "st-btn--text", () => (q--, show(true))) : null;
+        const form = h("form", { class: "st-quiz__form", novalidate: "" }, [
+          h("fieldset", null, [h("legend", { class: "st-quiz__q", tabindex: "-1", text: row.prompt }), ...radios.map((x) => x.el)]),
+          status,
+          h("div", { class: "st-quiz__row" }, [next, prev]),
+        ]);
+        form.addEventListener("keydown", (e) => {
+          const x = /^[1-9]$/.test(e.key) && !e.ctrlKey && !e.metaKey && !e.altKey && radios[Number(e.key) - 1];
+          if (!x) return;
+          e.preventDefault();
+          x.r.checked = true;
+          x.r.dispatchEvent(new Event("change"));
+          x.r.focus();
+        });
+        form.addEventListener("submit", async (e) => {
+          e.preventDefault();
+          if (picked[q] === null) return;
+          if (!last) {
+            q++;
+            return show(true);
+          }
+          next.disabled = true;
+          if (prev) prev.disabled = true;
+          next.firstChild.textContent = t(L.quizChecking);
+          const { data: res, error: err } = await sb.rpc("submit_quiz", { p_course: id, p_week: w, p_answers: picked });
+          if (!box.isConnected) return;
+          if (err) {
+            const s = errNum(err, "wait");
+            status.textContent = s != null ? t(L.quizWait, { s }) : explain(err);
+            next.disabled = false;
+            if (prev) prev.disabled = false;
+            next.firstChild.textContent = t(L.quizCheck);
+            return;
+          }
+          result(Array.isArray(res) ? res[0] : res);
+        });
+        const exit = btn(t(L.quizExit), "st-btn--text", back);
+        box.replaceChildren(h("div", { class: "st-quiz__top" }, [h("p", { class: "st-week__num", text: t(L.quizTitle, { week: w, title: c.weeks[w].title }) }), exit]), h("p", { class: "st-quiz__count", text: t(L.quizCount, { n: q + 1, of: rows.length }) }), dots, form);
+        sync();
+        if (focus) form.querySelector("legend").focus({ preventScroll: true });
+      };
+
+      const result = (r) => {
+        if (r.passed) prog[w] = { ...prog[w], passed_at: new Date().toISOString(), best_score: r.score };
+        const n = nextWeek();
+        const rg = ring("st-ring--score");
+        const again = r.passed ? null : btn("", "st-btn--gold", () => quiz(w));
+        const card = h("div", { class: "st-result", "data-result": r.passed ? "pass" : "fail" }, [
+          h("div", { class: "st-result__ring" }, [rg, h("span", { text: `${r.score}/${r.total}` })]),
+          h("h2", { class: "st-result__title", tabindex: "-1", text: t(r.passed ? (n < 0 ? L.passAll : L.pass) : L.fail, { week: w }) }),
+          h("p", { class: "st-lede", text: t(r.passed ? (n < 0 ? L.lineDone : L.passText) : L.failText, { mark: 4 }) }),
+          h("div", { class: "st-quiz__row" }, [
+            r.passed ? (n < 0 ? btn(t(L.goCert), "st-btn--gold", () => (drawWeek(), goTo(certCard))) : btn(t(L.act.doneBtn, { week: n }), "st-btn--gold", () => (select(n), goTo(main)))) : again,
+            btn(t(L.quizReview), "st-btn--text", back),
+          ]),
+        ]);
+        box.replaceChildren(card);
+        requestAnimationFrame(() => requestAnimationFrame(() => rg.set(r.score / r.total)));
+        card.querySelector("h2").focus({ preventScroll: true });
+        drawOverview();
+        if (r.passed) {
+          drawCert();
+          confetti(card);
+        } else {
+          // The database allows one try every 30 seconds: count down instead of failing.
+          const until = Date.now() + 30000;
+          const paint = () => {
+            const s = Math.ceil((until - Date.now()) / 1000);
+            again.disabled = s > 0;
+            again.firstChild.textContent = s > 0 ? t(L.againIn, { s }) : t(L.again);
+            if (s <= 0 || !again.isConnected) clearInterval(iv);
+          };
+          const iv = setInterval(paint, 500);
+          paint();
+        }
+      };
+      show(false);
+    }
+
+    function confetti(card) {
+      if (calm()) return;
+      const bits = h("div", { class: "st-confetti", "aria-hidden": "true" }, Array.from({ length: 44 }, (_, i) => {
+        const r = (a, b) => (a + Math.random() * (b - a)).toFixed(2);
+        return h("i", { style: `--x:${r(-46, 46)}vw;--y:${r(-46, -12)}vh;--r:${r(-720, 720)}deg;--d:${r(0, 0.18)}s;--c:var(--st-c${i % 4})` });
+      }));
+      card.append(bits);
+      setTimeout(() => bits.remove(), 3600);
+    }
+
+    /* --- certificate --- */
+    function drawCert() {
+      const done = passedCount();
+      const ready = done === total;
+      const full = ((user.user_metadata || {}).full_name || "").trim();
+      const name = h("p", { class: "st-paper__name", text: full || t(L.certYour) });
+      const paper = h("div", { class: "st-paper", "aria-hidden": "true", "data-locked": ready || certId ? null : "" }, [
+        h("p", { class: "st-paper__inst", text: t("{institute}") }),
+        h("p", { class: "st-paper__kind", text: t(C.institute.certificate.title) }),
+        name,
+        h("p", { class: "st-paper__course", text: t(c.title) }),
+      ]);
+      const side = h("div", { class: "st-cert__side" }, [
+        h("h2", { class: "st-cert__title", text: t(certId ? L.certHave : ready ? L.certReady : L.certTitle) }),
+        h("p", { class: "st-cert__text", text: t(certId ? L.certHaveText : ready ? L.certReadyText : c.reward) }),
+      ]);
+      if (certId) side.append(h("a", { class: "st-btn st-btn--gold", href: `certificate.html?id=${encodeURIComponent(certId)}` }, [h("span", { text: t(L.certView) })]));
+      else if (ready) side.append(claimForm(name));
+      else
+        side.append(
+          h("ol", { class: "st-pips", role: "img", "aria-label": t(L.certCount, { done }) }, c.weeks.map((_, w) => h("li", { "data-on": stateOf(w) === "passed" ? "" : null }))),
+          h("p", { class: "st-cert__count", text: t(L.certCount, { done }) })
+        );
+      side.append(h("p", { class: "st-cert__small", text: t(c.rewardSmall) }));
+      certCard.replaceChildren(paper, side);
+    }
+
+    function claimForm(preview) {
+      const input = h("input", { class: "st-input", type: "text", id: "st-cert-name", name: "full_name", autocomplete: "name", maxlength: "80", "aria-describedby": "st-cert-error" });
+      input.value = ((user.user_metadata || {}).full_name || "").trim();
+      input.addEventListener("input", () => (preview.textContent = input.value.trim() || t(L.certYour)));
+      const err = h("p", { class: "st-cert__error", id: "st-cert-error", role: "alert" });
+      const b = btn(t(L.certClaim), "st-btn--gold");
+      b.type = "submit";
+      const form = h("form", { class: "st-claim", novalidate: "" }, [h("label", { for: "st-cert-name", text: t(L.certName) }), h("div", { class: "st-claim__row" }, [input, b]), err]);
+      form.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const name = input.value.replace(/\s+/g, " ").trim();
+        if (name.length < 2 || name.length > 80) {
+          err.textContent = t(L.certBadName);
+          return input.focus();
+        }
+        b.disabled = true;
+        const { data, error } = await sb.rpc("claim_certificate", { p_course: id, p_name: name });
+        b.disabled = false;
+        if (error || !data) return void (err.textContent = explain(error));
+        certId = data;
+        drawOverview();
+        drawCert();
+        drawWeek();
+        preview.textContent = name;
+        certCard.querySelector(".st-paper__name").textContent = name;
+      });
+      return form;
+    }
+
+    // Coming back from the lecture tab: the countdown moved on while this tab slept.
+    doc.addEventListener("visibilitychange", () => {
+      if (!doc.hidden && main.contains(actionBox) && stateOf(cur) === "started") drawAction();
+    });
+
+    const hash = /^#week-(\d+)$/.exec(location.hash);
+    cur = hash && Number(hash[1]) < total ? Number(hash[1]) : Math.max(0, nextWeek());
+    drawOverview();
+    drawWeek();
+    drawCert();
+    requestAnimationFrame(() => centreStop("auto"));
+    return root;
   }
 
   /* ---------- certificate.html: show and verify one certificate ---------- */
@@ -3210,7 +3560,7 @@ const CONFIG = {
     const shopItems = [
       ...C.products.items.filter((p) => p.buy),
       ...C.institute.courses.items
-        .filter((c) => c.access)
+        .filter((c) => c.access && !c.soon)
         .map((c) => ({ name: c.access.name, description: c.access.blurb, buy: { id: c.access.id, price: c.access.price }, service: c.access, page: c.page })),
     ];
     let buying = shopItems.find((p) => p.buy.id === params.get("buy")) || null;

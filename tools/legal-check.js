@@ -40,7 +40,7 @@ rule("Video embeds live only in the Resources renderer", !embedRe.test(code.repl
 rule("Resources page has no price, sign-in or payment", freeBlock && !/₹|price|backend\(|sb\.|rpc\(|has_course_access/.test(freeBlock) && !/<script[^>]*supabase/i.test(read("resources.html")), "resources.html must stay free and account-free");
 rule("Only resources.html may frame video (CSP)", pages.every((f) => (f === "resources.html" ? /frame-src https:\/\/www\.youtube-nocookie\.com;/.test(read(f)) : /frame-src 'none'/.test(read(f)))), "frame-src must be 'none' everywhere else, and only youtube-nocookie on resources.html");
 rule("Resources page (free lectures) is linked from every page's menu", pages.filter((f) => f !== "resources.html" && f !== "404.html").every((f) => /href="resources\.html"/.test(read(f))), "add the Resources link to the nav");
-rule("Watch on the paid course opens the free player", /window\.open\(`resources\.html#/.test(code), "Watch must open resources.html");
+rule("Watch on the paid course opens the free player", /`resources\.html#\$\{/.test(code), "Watch must open resources.html");
 const accessNote = (course.match(/access:\s*{[\s\S]*?\bnote:\s*"([^"]*)"/) || [])[1] || "";
 rule("Paid track is sold as our service, not the lectures", !paid || (/covers Adore's guided track/i.test(accessNote) && !/(lecture|video|course) access/i.test(accessNote)), "access.note must say the payment covers the guided track");
 // Business rule: "free" lectures are talked about only on resources.html.

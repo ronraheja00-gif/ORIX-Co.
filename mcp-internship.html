@@ -6,20 +6,20 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://*.supabase.co; font-src 'self'; connect-src 'self' https://*.supabase.co wss://*.supabase.co; object-src 'none'; base-uri 'self'; form-action 'self'; frame-src 'none'; worker-src 'self'; manifest-src 'self'">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <title>Internship Training: MCP — Adore Institute of Technology</title>
-  <meta name="description" content="An eight-week internship training in MCP with progress tracking, weekly quizzes, a certificate and an internship at ORIX &amp; Co.">
+  <meta name="description" content="Coming soon: an eight-week internship training in MCP with progress tracking, weekly quizzes, a certificate and an internship at ORIX &amp; Co.">
   <meta name="theme-color" content="#FAF8F5">
 
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="ORIX &amp; Co.">
   <meta property="og:title" content="Internship Training: MCP — Adore Institute of Technology">
-  <meta property="og:description" content="An eight-week internship training in MCP with progress tracking, weekly quizzes, a certificate and an internship at ORIX &amp; Co.">
+  <meta property="og:description" content="Coming soon: an eight-week internship training in MCP with progress tracking, weekly quizzes, a certificate and an internship at ORIX &amp; Co.">
   <meta property="og:url" content="/mcp-internship.html">
   <meta property="og:image" content="og-image.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Internship Training: MCP — Adore Institute of Technology">
-  <meta name="twitter:description" content="An eight-week internship training in MCP with progress tracking, weekly quizzes, a certificate and an internship at ORIX &amp; Co.">
+  <meta name="twitter:description" content="Coming soon: an eight-week internship training in MCP with progress tracking, weekly quizzes, a certificate and an internship at ORIX &amp; Co.">
   <meta name="twitter:image" content="og-image.png">
 
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -28,7 +28,6 @@
   <link rel="preload" href="assets/fonts/tinos-regular-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="style.css">
   <script src="assets/vendor/supabase.js" defer></script>
-  <script src="assets/vendor/qrcode.js" defer></script>
   <script src="script.js" defer></script>
 </head>
 <body data-page="course">
@@ -71,50 +70,12 @@
         <div data-render="course-page" data-course-id="mcp">
           <noscript>
             <h1 class="display">Internship Training: MCP</h1>
-            <p class="lede">An eight-week internship training in MCP from the Adore Institute of Technology, with progress tracking, weekly quizzes, a certificate and an internship at ORIX &amp; Co. ₹1,499, one time. Turn on JavaScript to buy it.</p>
+            <p class="lede">Coming soon: an eight-week internship training in MCP from the Adore Institute of Technology, with progress tracking, weekly quizzes, a certificate and an internship at ORIX &amp; Co.</p>
           </noscript>
         </div>
       </div>
     </section>
 
-    <section class="pay pay--inline" id="checkout" data-pay aria-labelledby="pay-title" hidden>
-      <div class="pay__x"><button class="pay__close" type="button" data-pay-close aria-label="Cancel">&times;</button></div>
-      <h2 class="pay__title" id="pay-title" data-pay-title>Buy</h2>
-
-      <div class="pay__step" data-step="terms">
-        <div class="pay__sum"><span class="eyebrow" data-c="account.shop.payTotal">Total</span><span class="pay__price" data-pay-price></span></div>
-        <p class="pay__small" data-c="account.shop.payOnce">One-time payment. All sales are final: no refunds.</p>
-        <label class="pay__agree"><input type="checkbox" data-pay-agree> <span data-c="account.shop.agree">I understand that all sales are final and there are no refunds.</span></label>
-        <button class="button pay__next" type="button" data-pay-next disabled><span data-c="account.shop.next">Continue to payment</span><svg class="arrow" viewBox="0 0 32 10" aria-hidden="true" focusable="false"><path d="M0 5h31M26.5 1 31 5l-4.5 4"/></svg></button>
-      </div>
-
-      <div class="pay__step" data-step="pay" hidden>
-        <p class="eyebrow" data-c="account.shop.scan">Scan with any UPI app</p>
-        <div class="pay__qr" data-pay-qr></div>
-        <p class="pay__to"><span class="eyebrow" data-c="account.shop.upiTo">Paying</span> <span data-pay-payee></span></p>
-        <p class="pay__small" data-pay-note></p>
-        <a class="button button--ghost pay__app" data-pay-app href="#"><span data-c="account.shop.openApp">Open UPI app</span></a>
-        <form class="form pay__form" data-pay-form novalidate>
-          <div class="field">
-            <label class="eyebrow" for="p-utr" data-c="account.shop.utrLabel">UPI reference (UTR)</label>
-            <input id="p-utr" name="utr" type="text" inputmode="numeric" autocomplete="off" maxlength="16" aria-describedby="p-utr-help p-utr-error">
-            <span class="pay__small" id="p-utr-help" data-c="account.shop.utrHelp">The 12-digit number on the payment receipt in your UPI app.</span>
-            <span class="field__error" id="p-utr-error" aria-live="polite"></span>
-          </div>
-          <div class="form__foot">
-            <button class="button" type="submit"><span data-c="account.shop.submit">I have paid</span><svg class="arrow" viewBox="0 0 32 10" aria-hidden="true" focusable="false"><path d="M0 5h31M26.5 1 31 5l-4.5 4"/></svg></button>
-            <p class="form__status" data-pay-status role="status" aria-live="polite"></p>
-          </div>
-        </form>
-      </div>
-
-      <div class="pay__step" data-step="done" hidden>
-        <div class="mascot-hi mascot-hi--pay" data-mascot-slot data-mascot-say="thank you"></div>
-        <p class="statement" data-c="account.shop.doneTitle">Thank you.</p>
-        <p class="lede" data-pay-done></p>
-        <button class="button" type="button" data-pay-close><span data-c="account.shop.close">Close</span></button>
-      </div>
-    </section>
   </main>
 
   <footer class="site-footer">
@@ -122,8 +83,8 @@
       <div class="footer__cta">
         <h2 class="footer__title" data-c="footer.title" data-rich>Join <span class="accent">us.</span></h2>
         <div class="footer__cta-side">
-          <p class="lede" data-c="footer.body">Internship trainings in MCP, Frontend in AI and Backend in AI. Finish one and earn your certificate and an internship at ORIX &amp; Co.</p>
-          <a class="button footer__join" href="institute.html#courses"><span data-c="footer.button">Pick your training</span><svg class="arrow" viewBox="0 0 32 10" aria-hidden="true" focusable="false"><path d="M0 5h31M26.5 1 31 5l-4.5 4"/></svg></a>
+          <p class="lede" data-c="footer.body">Start with our Python internship training: ten weeks, a quiz after each one, and a certificate at the end.</p>
+          <a class="button footer__join" href="python-course.html"><span data-c="footer.button">Start the training</span><svg class="arrow" viewBox="0 0 32 10" aria-hidden="true" focusable="false"><path d="M0 5h31M26.5 1 31 5l-4.5 4"/></svg></a>
         </div>
       </div>
 
@@ -145,7 +106,7 @@
           <ul class="footer__links">
             <li><a class="link" href="institute.html" data-c="footer.instLinks.about">About the institute</a></li>
             <li><a class="link" href="resources.html" data-c="nav.free">Resources</a></li>
-            <li><a class="link" href="python-course.html" data-c="footer.instLinks.programs">Python course</a></li>
+            <li><a class="link" href="python-course.html" data-c="footer.instLinks.programs">Python training</a></li>
             <li><a class="link" href="account.html?apply=training" data-c="footer.instLinks.apply">Apply for training</a></li>
           </ul>
         </nav>

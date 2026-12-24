@@ -188,29 +188,33 @@ the course is a short card whose **Buy now** opens this page. For a new course,
 copy `python-course.html`, change `data-course-id`, the title and description, and
 add a `/name` line to `_redirects` and `vercel.json`.
 
-**Internship trainings (₹1,499 each).** Three more courses work exactly like the
-Python one (same page, price, UPI checkout, approval, weekly quizzes and
-certificate): **Internship Training: MCP** (`mcp-internship.html`, `/mcp`),
-**Frontend in AI** (`ai-frontend-internship.html`, `/ai-frontend`) and **Backend in
-AI** (`ai-backend-internship.html`, `/ai-backend`). Products `mcp-track`,
-`ai-frontend-track` and `ai-backend-track`; finishing leads to an internship at
-ORIX & Co. itself. They are built on *AI Engineering from Scratch* by Rohit Ghumare
-(MIT License, notice in `assets/licenses/`): eight written lessons each, which open
-on aiengineeringfromscratch.com (so the week buttons say **Read**, and `min_seconds`
-is half the reading time), and the quiz questions come from each lesson's
-`quiz.json` in that repository. Keep the credit line on each course.
+**What is on sale.** Only **Internship Training: Python** (`python-course.html`,
+product `python-track`, ₹1,499). MCP, Frontend in AI and Backend in AI are **Coming
+soon** (`soon: true` in `CONFIG.institute.courses.items`): small cards and a syllabus
+page, with no price and no Buy, on the site or in the database.
 
-**Guided track (₹1,499).** It sells Adore's own service: the week-by-week plan,
-progress tracking, quizzes, the certificate, internship priority and guidance
-(`CONFIG.institute.courses.items[].access`, product `python-track` in the
-database). Once you approve the order, the course page shows the student's weeks
-with **Watch** buttons (which open the week on the Resources page) and their
-progress.
+**Opening a training.** In `script.js`, replace `soon: true` with an `access` block
+like Python's, with its price and the product id (`mcp-track`, `ai-frontend-track` or
+`ai-backend-track`). Copy the `data-pay` section, the `qrcode.js` script tag and the
+page text from `python-course.html` into its page. In Supabase, set `on_sale` to true
+for that product (and change `supabase/schema.sql` to match). These three are built on
+*AI Engineering from Scratch* by Rohit Ghumare (MIT License, notice in
+`assets/licenses/`): eight written lessons each, opened on
+aiengineeringfromscratch.com. Keep the credit line on each course.
+
+**Study space.** Once an order is approved, `python-course.html` shows the student
+their study space instead of the sales page (`studio()` in `script.js`, words in
+`CONFIG.institute.learn`): the path of weeks, the next step, a quiz with one question
+at a time, notes (kept in the student's own browser) and the certificate. While an
+order waits for approval the page checks every 20 seconds and opens by itself. The
+goals, cheat sheets and warm-ups are in `assets/learn/python.js`. They are our own,
+not CS50's. After changing one, run `node tools/study-check.js`: it runs every sample
+with Python and compares what it prints.
 
 Students with the track:
 
-1. press **Watch** on a week (the database notes the time);
-2. after at least half that lecture's length, press **Mark as watched**;
+1. press **Start the lecture** on a week (the database notes the time);
+2. after at least half that lecture's length, press **Yes, I've finished**;
 3. take that week's 5-question quiz (4 right to pass, 30 s between attempts);
 4. once all 10 weeks are passed, enter their name and get a certificate at
    `certificate.html?id=…`, which anyone can open to check it is real.

@@ -13,7 +13,7 @@ const CONFIG = {
   COMPANY_NAME: "ORIX & Co.",
   INSTITUTE_NAME: "Adore Institute of Technology",
   TAGLINE: "Built by the team behind SuperOrix",
-  EMAIL: "ronitraheja01@gmail.com",
+  EMAIL: "orixandco@gmail.com",
 
   // Do NOT change to a "guaranteed placement" claim without legal advice.
   PLACEMENT_CLAIM: "Dedicated placement support",

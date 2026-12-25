@@ -290,14 +290,14 @@ publishes `dist/`. Never publish the whole folder: `supabase/` holds the quiz an
 
 **Cloudflare (recommended: free, allows business sites).** Workers & Pages → Create → import this
 repository. Build command `bash tools/build.sh`, deploy command `npx wrangler deploy`
-(`wrangler.jsonc` has the rest). Add a build variable `SITE_URL` with the live address.
+(`wrangler.jsonc` has the rest). Live address: https://orix-co.orixandco.workers.dev
 Every push then updates the site.
 
 **Netlify / Vercel:** import the repository; `netlify.toml` and `vercel.json` set the build. Vercel's
 free plan is for non-commercial sites only. GitHub Pages does not allow online shops.
 
-`SITE_URL` (for example `https://yourdomain.com`) makes the link-preview picture and sitemap work.
-After the first deploy, set the same address in Supabase → Authentication → URL Configuration.
+`SITE_URL` in `tools/build.sh` makes the link-preview picture and sitemap work. When you get your own
+domain, change it there and set the same address in Supabase → Authentication → URL Configuration.
 
 ## Security
 

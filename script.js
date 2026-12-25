@@ -365,9 +365,9 @@ const CONFIG = {
       label: "Find courses from",
       layers: 1,
       items: [
-        { name: "Harvard University", note: "CS50P", logo: "assets/sources/harvard.png", width: 442, height: 124, size: 1.15, href: "python-course.html" },
-        { name: "Stanford University", note: "Code in Place", logo: "assets/sources/stanford.png", width: 336, height: 160, size: 1.35, href: "https://codeinplace.stanford.edu/" },
-        { name: "Anthropic", note: "Claude Academy", logo: "assets/sources/anthropic.png", width: 420, height: 55, size: 0.5, href: "https://www.anthropic.com/learn" },
+        { name: "Harvard University", note: "CS50P", logo: "assets/sources/harvard-clear.png", width: 442, height: 124, size: 1.15, href: "python-course.html" },
+        { name: "Stanford University", note: "Code in Place", logo: "assets/sources/stanford-clear.png", width: 336, height: 160, size: 1.35, href: "https://codeinplace.stanford.edu/" },
+        { name: "Anthropic", note: "Claude Academy", logo: "assets/sources/anthropic-clear.png", width: 420, height: 55, size: 0.5, href: "https://www.anthropic.com/learn" },
       ],
       speed: 40,
       note:
@@ -432,7 +432,7 @@ const CONFIG = {
           },
           // Course thumbnail: the Python logo, plus where the lecture video comes from.
           poster: { logo: "assets/institute/python-logo.svg", sourceLabel: "Lecture video" },
-          source: { label: "Lectures from", name: "Harvard University", logo: "assets/sources/harvard.png", width: 442, height: 124, href: "https://cs50.harvard.edu/python/" },
+          source: { label: "Lectures from", name: "Harvard University", logo: "assets/sources/harvard-clear.png", width: 442, height: 124, href: "https://cs50.harvard.edu/python/" },
           lede: "Learn to read and write real Python, from your first line of code to tests, files, regular expressions and classes. Ten lectures by David J. Malan, with a problem set after each one.",
           price: "₹1,499",
           facts: [

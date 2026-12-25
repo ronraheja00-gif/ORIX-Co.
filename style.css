@@ -4406,7 +4406,7 @@ html[data-theme="dark"] {
   --shade: rgba(244, 240, 233, 0.03); --flow-fill: rgba(244, 240, 233, 0.03); --flow-line: rgba(244, 240, 233, 0.1);
   background: #141311;
 }
-[data-theme="dark"] :is(.section--dark, .is-ink, .join, .site-footer, .flagship__dark, .visual, .os-card__panel, .inst-feature__panel, .inst-feature__plate, .course__player, .course__poster, .aicard__poster, .cert, .win, .ticker__band--ink, .pass, .pay__qr, .st-paper, .mascot-hi__bubble, .nav__inst) {
+[data-theme="dark"] :is(.section--dark, .is-ink, .join, .site-footer, .flagship__dark, .visual, .os-card__panel, .inst-feature__panel, .inst-feature__plate, .course__player, .course__poster, .aicard__poster, .cert, .win, .ticker__band--ink, .pass, .pay__qr, .st-paper, .mascot-hi__bubble) {
   color-scheme: light;
   --white: #FFFFFF; --ivory: #FAF8F5; --stone: #F1ECE5; --ink: #0A0A0A; --ink-soft: #4B4844; --ink-mute: #6A6661;
   --hair: rgba(10, 10, 10, 0.12); --hair-strong: rgba(10, 10, 10, 0.28);
@@ -4425,13 +4425,12 @@ html[data-theme="dark"] {
 [data-theme="dark"] .ticker__band--red { --red: #CC111A; color: #FFFFFF; }
 [data-theme="dark"] .pass, [data-theme="dark"] .mascot-hi__bubble { --red: #CC111A; }
 [data-theme="dark"] .showcase::before { background: radial-gradient(50% 60% at 85% 20%, rgba(244, 240, 233, 0.045), transparent 70%); }
-/* partner logos turn white; logos that come on a white tile become neat plates */
-[data-theme="dark"] .band:not(.band--sources) .marquee__logo { filter: brightness(0) invert(1); opacity: 0.8; }
-[data-theme="dark"] .band--sources .marquee__logo, [data-theme="dark"] .course__source img { box-sizing: content-box; padding: 8px 12px; border-radius: 8px; background: #FFFFFF; mix-blend-mode: normal; }
+/* logos in the strips and next to the lectures turn white */
+[data-theme="dark"] .marquee__logo, [data-theme="dark"] .course__source img { filter: brightness(0) invert(1); opacity: 0.85; mix-blend-mode: normal; }
 [data-theme="dark"] .course__source { mix-blend-mode: normal; }
-[data-theme="dark"] :is(.nav__inst, .mobile-menu .inst-logo) { background: #FAF8F5; }
-[data-theme="dark"] .mobile-menu .inst-logo { padding: 8px 12px; border-radius: 8px; }
-[data-theme="dark"] .inst-hero__title .inst-logo { padding: clamp(18px, 3vw, 44px) clamp(20px, 3.6vw, 56px); border-radius: 14px; background: #FAF8F5; }
+/* the Adore logo flips on dark: navy turns pale, gold stays gold (its own white card on Home keeps the original) */
+[data-theme="dark"] :is(.site-header, .mobile-menu, .inst-hero__title) .inst-logo { filter: invert(1) hue-rotate(180deg) brightness(1.15); }
+[data-theme="dark"] .site-header .nav__inst { border-color: var(--hair-strong) !important; background: transparent !important; }
 [data-theme="dark"] .account__panel { background: var(--ivory); }
 [data-theme="dark"] .soon { background: rgba(244, 240, 233, 0.04); }
 [data-theme="dark"] .soon__tag { color: #C9A96E; }

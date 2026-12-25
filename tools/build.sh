@@ -6,7 +6,7 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 rm -rf dist && mkdir dist
-cp -r ./*.html style.css script.js favicon.svg apple-touch-icon.png og-image.png robots.txt _headers _redirects .well-known assets dist/
+cp -r ./*.html style.css script.js theme.js favicon.svg apple-touch-icon.png og-image.png robots.txt _headers _redirects .well-known assets dist/
 SITE="${SITE_URL:-https://orix-co.orixandco.workers.dev}"; SITE="${SITE%/}"
 [[ "$SITE" =~ ^https://[A-Za-z0-9.-]+$ ]] || { echo "SITE_URL must look like https://yourdomain.com"; exit 1; }
 sed -i.bak -E "s#(property=\"og:url\" content=\")/#\1$SITE/#; s#((og|twitter):image\" content=\")(og-image|assets/)#\1$SITE/\3#" dist/*.html

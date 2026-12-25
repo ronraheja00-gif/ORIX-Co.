@@ -136,6 +136,7 @@ const CONFIG = {
     free: "Resources",
     account: "Account",
     menu: "Menu",
+    darkMode: "Dark mode",
   },
 
   home: {
@@ -1789,6 +1790,40 @@ const CONFIG = {
     });
   }
 
+  /* ---------- light / dark switch in the header corner ----------
+     theme.js sets the saved choice before the page paints; this adds the switch and remembers changes. */
+  function initTheme() {
+    const root = doc.documentElement;
+    const menu = doc.querySelector("[data-menu-toggle]");
+    if (!menu) return;
+    const btn = h("button", { class: "theme", type: "button", role: "switch", "aria-label": C.nav.darkMode, title: C.nav.darkMode },
+      [h("span", { class: "theme__track", "aria-hidden": "true" }, [h("span", { class: "theme__disc" })])]);
+    const meta = doc.querySelector('meta[name="theme-color"]');
+    const show = (dark) => {
+      if (dark) root.dataset.theme = "dark";
+      else delete root.dataset.theme;
+      btn.setAttribute("aria-checked", String(dark));
+      if (meta) meta.content = dark ? "#141311" : "#FAF8F5";
+      doc.dispatchEvent(new Event("orix:theme"));
+    };
+    const save = (dark) => {
+      try {
+        localStorage.setItem("orix-theme", dark ? "dark" : "light");
+      } catch (e) { /* private mode: the choice lasts for this page only */ }
+    };
+    show(root.dataset.theme === "dark");
+    btn.addEventListener("click", () => {
+      const dark = root.dataset.theme !== "dark";
+      save(dark);
+      if (doc.startViewTransition && !reduceMotion.matches) doc.startViewTransition(() => show(dark));
+      else show(dark);
+    });
+    window.addEventListener("storage", (e) => {
+      if (e.key === "orix-theme") show(e.newValue === "dark");
+    });
+    menu.before(btn);
+  }
+
   /* ---------- header ---------- */
   function initHeader() {
     const header = doc.querySelector("[data-header]");
@@ -2067,7 +2102,7 @@ const CONFIG = {
     });
   }
 
-  /* ---------- hero: title letters rise in, soft light follows the pointer ---------- */
+  /* ---------- hero: title letters rise in ---------- */
   function initHero() {
     const title = doc.querySelector("[data-split]");
     if (title && !reduceMotion.matches) {
@@ -2094,15 +2129,13 @@ const CONFIG = {
     }
 
     initFlow();
-    initLiquid();
   }
 
   /* ---------- hero: flowing background ----------
      Soft organic shapes and thin contour lines that drift and change shape all the time,
      drawn on a canvas behind the title. Each shape is a closed smooth curve whose radius is
      modulated by a few slow sine waves, so it never repeats exactly and never jumps.
-     addLayer() lets the night layer draw the same shapes in its own colours. */
-  let flow = null;
+     It moves slowly, so 30 frames a second is plenty and keeps the page light. */
   function initFlow() {
     const hero = doc.querySelector("[data-spot]");
     if (!hero) return;
@@ -2138,216 +2171,57 @@ const CONFIG = {
       ctx.closePath();
     };
 
-    const layers = [];
-    let W = 0, H = 0, dpr = 1, raf = 0, visible = true;
-    const draw = (now) => {
+    const canvas = h("canvas", { class: "hero__flow", "aria-hidden": "true" });
+    (hero.querySelector(".hero__spot") || hero.firstElementChild).after(canvas);
+    const ctx = canvas.getContext("2d");
+    let W = 0, H = 0, dpr = 1, raf = 0, last = 0, visible = true, fill = "", line = "";
+    const paint = (now) => {
       const t = now / 1000;
       const unit = Math.sqrt(W * H);
-      layers.forEach((L) => {
-        if (L.active && !L.active()) return;
-        const ctx = L.ctx;
-        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-        ctx.clearRect(0, 0, W, H);
-        ctx.lineWidth = 1;
-        SHAPES.forEach((s) => {
-          // each shape also wanders slowly around its home position
-          const cx = (s.x + 0.045 * Math.sin(t * 0.13 + s.seed)) * W;
-          const cy = (s.y + 0.06 * Math.cos(t * 0.11 + s.seed * 1.7)) * H;
-          if (s.fill) {
-            outline(ctx, cx, cy, s.r * unit, t, s.seed);
-            ctx.fillStyle = L.fill;
-            ctx.fill();
-          } else {
-            ctx.strokeStyle = L.line;
-            outline(ctx, cx, cy, s.r * unit, t, s.seed);
-            ctx.stroke();
-            outline(ctx, cx, cy, s.r * unit * 0.8, t * 1.15 + 2, s.seed + 0.6);
-            ctx.stroke();
-          }
-        });
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.clearRect(0, 0, W, H);
+      ctx.lineWidth = 1;
+      ctx.fillStyle = fill;
+      ctx.strokeStyle = line;
+      SHAPES.forEach((s) => {
+        // each shape also wanders slowly around its home position
+        const cx = (s.x + 0.045 * Math.sin(t * 0.13 + s.seed)) * W;
+        const cy = (s.y + 0.06 * Math.cos(t * 0.11 + s.seed * 1.7)) * H;
+        outline(ctx, cx, cy, s.r * unit, t, s.seed);
+        if (s.fill) return ctx.fill();
+        ctx.stroke();
+        outline(ctx, cx, cy, s.r * unit * 0.8, t * 1.15 + 2, s.seed + 0.6);
+        ctx.stroke();
       });
+    };
+    const draw = (now) => {
+      if (now - last > 30) {
+        last = now;
+        paint(now);
+      }
       raf = visible && !reduceMotion.matches ? requestAnimationFrame(draw) : 0;
     };
     const kick = () => {
+      last = 0;
       if (!raf) raf = requestAnimationFrame(draw);
     };
-    const resize = () => {
+    const colours = () => {
+      const css = getComputedStyle(doc.documentElement);
+      fill = css.getPropertyValue("--flow-fill").trim();
+      line = css.getPropertyValue("--flow-line").trim();
+      kick();
+    };
+    colours();
+    doc.addEventListener("orix:theme", colours);
+
+    new ResizeObserver(() => {
       W = hero.clientWidth;
       H = hero.clientHeight;
       dpr = Math.min(window.devicePixelRatio || 1, 1.5);
-      layers.forEach((L) => {
-        L.canvas.width = Math.round(W * dpr);
-        L.canvas.height = Math.round(H * dpr);
-      });
+      canvas.width = Math.round(W * dpr);
+      canvas.height = Math.round(H * dpr);
       kick();
-    };
-    const addLayer = (canvas, fill, line, active) => {
-      layers.push({ canvas, ctx: canvas.getContext("2d"), fill, line, active });
-      resize();
-    };
-
-    const canvas = h("canvas", { class: "hero__flow", "aria-hidden": "true" });
-    (hero.querySelector(".hero__spot") || hero.firstElementChild).after(canvas);
-    addLayer(canvas, "rgba(96, 84, 70, 0.065)", "rgba(10, 10, 10, 0.1)");
-
-    new ResizeObserver(resize).observe(hero);
-    new IntersectionObserver(([entry]) => {
-      visible = entry.isIntersecting;
-      if (visible) kick();
     }).observe(hero);
-    flow = { addLayer };
-  }
-
-  /* ---------- hero: lens reveal ----------
-     A dark "night" copy of the hero sits on top, clipped to an organic lens that glides after the cursor.
-     The lens is a short spring chain of circles joined by tangent bridges, so its outline stays
-     smooth and in one piece: it draws out into a soft taper when moving and settles when still.
-     Motion is slow and heavily eased: the shape morphs all the time but never bounces or jitters. */
-  function initLiquid() {
-    const hero = doc.querySelector("[data-spot]");
-    if (!hero || reduceMotion.matches) return;
-
-    // Build the night layer from the hero itself so the two always line up.
-    const ink = hero.cloneNode(true);
-    ink.className = "hero hero--home hero--ink";
-    ["data-spot", "aria-labelledby"].forEach((a) => ink.removeAttribute(a));
-    ink.setAttribute("aria-hidden", "true");
-    ink.setAttribute("inert", "");
-    ink.querySelectorAll(".hero__light, .hero__spot").forEach((el) => el.remove());
-    ink.querySelectorAll("[id], [aria-label], [data-parallax], [data-torch], [data-split]").forEach((el) => {
-      ["id", "aria-label", "data-parallax", "data-torch", "data-split"].forEach((a) => el.removeAttribute(a));
-    });
-    ink.querySelectorAll(".hero__trace--torch").forEach((el) => el.classList.remove("hero__trace--torch"));
-    hero.append(ink);
-    // the night layer draws the same flowing shapes in its own colours, only while the lens is open
-    const inkFlow = ink.querySelector(".hero__flow");
-    if (flow && inkFlow) flow.addLayer(inkFlow, "rgba(255, 255, 255, 0.045)", "rgba(255, 255, 255, 0.16)", () => size > 0.01);
-
-    const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)");
-    // A short spring "rope": node 0 chases the cursor, every other node chases the one before it.
-    // Radii shrink smoothly towards the tail, so moving stretches the blob into a tight teardrop
-    // and stopping pulls it back into one round shape.
-    const N = 10;
-    const nodes = Array.from({ length: N }, () => ({ x: 0, y: 0 }));
-    let cx = 0, cy = 0, inside = false, size = 0, sizeV = 0, placed = false, raf = 0, visible = true;
-    // The head is an organic shape that changes slowly and continuously, like the background.
-    // Low frequencies and slow speeds only: it morphs, it never jitters.
-    const RIPPLE = [
-      { k: 2, a: 0.085, w: 0.55 },
-      { k: 3, a: 0.06, w: -0.42 },
-      { k: 4, a: 0.03, w: 0.7 },
-    ];
-    // direction and amount of stretch along the line of travel
-    let stretch = 0, dir = 0, lastX = 0, lastY = 0;
-    const RIPPLE_MAX = RIPPLE.reduce((m, h) => m + h.a, 0);
-    const pool = (x, y, r, t) => {
-      const n = 48, p = [];
-      for (let i = 0; i < n; i++) {
-        const th = (i / n) * Math.PI * 2;
-        let f = 1;
-        RIPPLE.forEach((h) => (f += h.a * Math.sin(h.k * th + t * h.w + h.k)));
-        // lean slightly along the direction of travel
-        f *= 1 + stretch * Math.cos(2 * (th - dir));
-        p.push([x + Math.cos(th) * r * f, y + Math.sin(th) * r * f]);
-      }
-      // closed Catmull-Rom curve through the points, written as cubic Béziers
-      let d = `M${p[0][0].toFixed(1)} ${p[0][1].toFixed(1)}`;
-      for (let i = 0; i < n; i++) {
-        const p0 = p[(i - 1 + n) % n], p1 = p[i], p2 = p[(i + 1) % n], p3 = p[(i + 2) % n];
-        const c1x = p1[0] + (p2[0] - p0[0]) / 6, c1y = p1[1] + (p2[1] - p0[1]) / 6;
-        const c2x = p2[0] - (p3[0] - p1[0]) / 6, c2y = p2[1] - (p3[1] - p1[1]) / 6;
-        d += `C${c1x.toFixed(1)} ${c1y.toFixed(1)} ${c2x.toFixed(1)} ${c2y.toFixed(1)} ${p2[0].toFixed(1)} ${p2[1].toFixed(1)}`;
-      }
-      return d + "Z";
-    };
-    const baseR = () => Math.max(90, Math.min(160, hero.clientWidth * 0.1));
-
-    hero.addEventListener("pointermove", (e) => {
-      if (!finePointer.matches) return;
-      const r = hero.getBoundingClientRect();
-      cx = e.clientX - r.left;
-      cy = e.clientY - r.top;
-      if (!inside && size < 0.05) placed = false;
-      inside = true;
-      if (!placed) {
-        nodes.forEach((n) => ((n.x = cx), (n.y = cy)));
-        placed = true;
-      }
-      kick();
-    });
-    hero.addEventListener("pointerleave", () => (inside = false));
-
-    const circle = (x, y, r) =>
-      `M${(x + r).toFixed(1)} ${y.toFixed(1)}A${r.toFixed(1)} ${r.toFixed(1)} 0 1 1 ${(x - r).toFixed(1)} ${y.toFixed(1)}A${r.toFixed(1)} ${r.toFixed(1)} 0 1 1 ${(x + r).toFixed(1)} ${y.toFixed(1)}Z`;
-    const bridge = (a, b) => {
-      const dx = b.x - a.x, dy = b.y - a.y, d = Math.hypot(dx, dy);
-      if (d < 0.5 || d <= Math.abs(a.r - b.r)) return "";
-      const base = Math.atan2(dy, dx), phi = Math.acos((a.r - b.r) / d);
-      const p = [
-        [a.x + a.r * Math.cos(base + phi), a.y + a.r * Math.sin(base + phi)],
-        [b.x + b.r * Math.cos(base + phi), b.y + b.r * Math.sin(base + phi)],
-        [b.x + b.r * Math.cos(base - phi), b.y + b.r * Math.sin(base - phi)],
-        [a.x + a.r * Math.cos(base - phi), a.y + a.r * Math.sin(base - phi)],
-      ];
-      // keep every sub-path wound the same way as the circles so the union fills cleanly
-      let area = 0;
-      for (let i = 0; i < 4; i++) area += p[i][0] * p[(i + 1) % 4][1] - p[(i + 1) % 4][0] * p[i][1];
-      if (area < 0) p.reverse();
-      return "M" + p.map((q) => q[0].toFixed(1) + " " + q[1].toFixed(1)).join("L") + "Z";
-    };
-
-    const frame = (now) => {
-      const R = baseR();
-      const t = now / 1000;
-      // the lens opens and closes on a plain ease: no overshoot, no bounce
-      const before = size;
-      size += ((inside ? 1 : 0) - size) * (inside ? 0.075 : 0.06);
-      sizeV = size - before;
-
-      // the head glides after the cursor; each node behind it follows the one in front
-      nodes[0].x += (cx - nodes[0].x) * 0.15;
-      nodes[0].y += (cy - nodes[0].y) * 0.15;
-      for (let i = 1; i < N; i++) {
-        nodes[i].x += (nodes[i - 1].x - nodes[i].x) * 0.44;
-        nodes[i].y += (nodes[i - 1].y - nodes[i].y) * 0.44;
-      }
-      // velocity of the head drives the flow
-      const vx = nodes[0].x - lastX, vy = nodes[0].y - lastY;
-      lastX = nodes[0].x;
-      lastY = nodes[0].y;
-      const speed = Math.hypot(vx, vy);
-      if (speed > 0.5) dir = Math.atan2(vy, vx);
-      stretch += (Math.min(0.1, speed / 220) - stretch) * 0.08;
-
-      // the tail stays inside the pool's innermost edge, so at rest only the pool's outline shows
-      const inner = 1 - RIPPLE_MAX;
-      const pts = nodes.map((n, i) => {
-        const k = i / (N - 1);
-        return { x: n.x, y: n.y, r: R * size * inner * (1 - 0.62 * Math.pow(k, 1.3)) };
-      });
-
-      let d = "";
-      if (pts[0].r >= 0.8) d += pool(pts[0].x, pts[0].y, R * size, t);
-      for (let i = 1; i < pts.length; i++) {
-        if (pts[i].r < 0.8) continue;
-        d += circle(pts[i].x, pts[i].y, pts[i].r);
-        if (pts[i - 1].r >= 0.8) d += bridge(pts[i - 1], pts[i]);
-      }
-      ink.style.clipPath = d ? `path("${d}")` : "inset(50%)";
-
-      if (inside) {
-        hero.style.setProperty("--mx", ((cx / hero.clientWidth) * 100).toFixed(2) + "%");
-        hero.style.setProperty("--my", ((cy / hero.clientHeight) * 100).toFixed(2) + "%");
-      }
-      const tail = nodes[N - 1];
-      const moving = Math.abs(cx - tail.x) + Math.abs(cy - tail.y) > 0.3;
-      const busy = visible && (inside || size > 0.004 || Math.abs(sizeV) > 0.0005 || moving);
-      raf = busy ? requestAnimationFrame(frame) : 0;
-    };
-    const kick = () => {
-      if (!raf && visible) raf = requestAnimationFrame(frame);
-    };
-
     new IntersectionObserver(([entry]) => {
       visible = entry.isIntersecting;
       if (visible) kick();
@@ -4353,6 +4227,7 @@ const CONFIG = {
   bindText();
   renderLists();
   initWatermarks();
+  initTheme();
   initHeader();
   initMenu();
   initReveal();

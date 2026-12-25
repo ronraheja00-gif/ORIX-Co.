@@ -343,7 +343,7 @@ work in every inbox whatever the site's address is. Replace them there to change
 
 - Semantic landmarks, a skip link, visible red focus outlines, labelled form fields with live error messages, and `aria-current` on the current nav link.
 - The mobile menu closes on Escape and makes the page behind it inert.
-- `prefers-reduced-motion` turns off the reveal animations, the parallax and the marquee scrolling (the partners are shown as a static centred list instead). With reduced motion, the hero's liquid reveal is switched off.
+- `prefers-reduced-motion` turns off the reveal animations, the parallax and the marquee scrolling (the partners are shown as a static centred list instead).
 
 ### Mascot peeks
 
@@ -354,3 +354,7 @@ product rows, facts, steps, the syllabus, the contact block in every footer, and
 more); course, product and Resources cards, the forms and the certificate have
 their own. Each one keeps its own rhythm, they pause while off screen, and with
 reduced motion they simply sit there.
+
+## Dark mode
+
+The switch sits in the top right corner of every page (`initTheme()` in script.js). The visitor's choice is saved in their browser; everyone starts in light mode. `theme.js` applies the saved choice before the page paints. The dark colours are at the end of `style.css` ("Dark mode"): the page colours flip, while blocks that are always dark (footer, "Join us") or always paper (certificate, pass) keep their own.

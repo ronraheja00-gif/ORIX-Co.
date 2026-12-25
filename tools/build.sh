@@ -9,7 +9,7 @@ rm -rf dist && mkdir dist
 cp -r ./*.html style.css script.js favicon.svg apple-touch-icon.png og-image.png robots.txt _headers _redirects .well-known assets dist/
 SITE="${SITE_URL:-https://orix-co.orixandco.workers.dev}"; SITE="${SITE%/}"
 [[ "$SITE" =~ ^https://[A-Za-z0-9.-]+$ ]] || { echo "SITE_URL must look like https://yourdomain.com"; exit 1; }
-sed -i.bak -E "s#(property=\"og:url\" content=\")/#\1$SITE/#; s#((og|twitter):image\" content=\")og-image#\1$SITE/og-image#" dist/*.html
+sed -i.bak -E "s#(property=\"og:url\" content=\")/#\1$SITE/#; s#((og|twitter):image\" content=\")(og-image|assets/)#\1$SITE/\3#" dist/*.html
 rm -f dist/*.bak
 { echo '<?xml version="1.0" encoding="UTF-8"?>'; echo '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
   for p in "" products institute python-course; do echo "  <url><loc>$SITE/$p</loc></url>"; done; echo '</urlset>'; } > dist/sitemap.xml

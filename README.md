@@ -238,7 +238,7 @@ certificate.
 
 **"Find courses from" bar:** edit `CONFIG.institute.sources`. Logos go in
 `assets/sources/` (`harvard-clear.png`, `stanford-clear.png`, `anthropic-clear.png`, on a
-white background, up to 160 px tall); if a file is missing, the name is shown. The
+transparent background, up to 160 px tall); if a file is missing, the name is shown. The
 small print under the bar (`sources.note`) must stay.
 
 ## Legal checklist (run before every publish)

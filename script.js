@@ -225,13 +225,14 @@ const CONFIG = {
         { name: "Jio Institute", logo: "assets/partners/jio-institute.png", width: 733, height: 160 },
         { name: "MIT Institute of Design", logo: "assets/partners/mit-institute-of-design.png", width: 500, height: 160 },
         { name: "AIMA Index 2025 — Investment Maha Kumbh", logo: "assets/partners/aima-index-2025.png", width: 463, height: 160 },
-        { name: "Avantika University", logo: "assets/partners/avantika-university.png", width: 696, height: 160 },
+        { name: "Avantika University", logo: "assets/partners/avantika-university-v2.png", width: 620, height: 160 },
         { name: "MIT University, Shillong", logo: "assets/partners/mit-university-shillong.png", width: 197, height: 160 },
-        { name: "MIT Academy of Engineering", logo: "assets/partners/mit-academy-of-engineering.png", width: 699, height: 160 },
-        { name: "Edugild", logo: "assets/partners/edugild.png", width: 545, height: 160 },
-        { name: "MIT Arts, Commerce & Science College", logo: "assets/partners/mit-acs-college.png", width: 983, height: 160 },
-        { name: "Vishwashanti Gurukul World School", logo: "assets/partners/vishwashanti-gurukul.png", width: 784, height: 160 },
-        { name: "MIT School of Distance Education", logo: "assets/partners/mit-school-of-distance-education.png", width: 654, height: 160 },
+        { name: "MIT Academy of Engineering", logo: "assets/partners/mit-academy-of-engineering-v2.png", width: 825, height: 160, size: 0.85 },
+        { name: "Edugild", logo: "assets/partners/edugild-v2.png", width: 546, height: 160, size: 0.9 },
+        { name: "MIT Arts, Commerce & Science College", logo: "assets/partners/mit-acs-college-v2.png", width: 584, height: 200, size: 1.35 },
+        { name: "Delta Exchange India", logo: "assets/partners/delta-exchange-india.png", width: 719, height: 160, size: 1.05 },
+        { name: "MIT School of Distance Education", logo: "assets/partners/mit-school-of-distance-education-v2.png", width: 1124, height: 160, size: 0.75 },
+        { name: "Adore Institute of Technology", logo: "assets/institute/adore-logo-640.webp", width: 640, height: 163, size: 1.15 },
       ],
       speed: 36, // pixels per second — lower is slower
     },
@@ -2183,13 +2184,17 @@ const CONFIG = {
       ctx.lineWidth = 1;
       ctx.fillStyle = fill;
       ctx.strokeStyle = line;
-      SHAPES.forEach((s) => {
+      // phones get the soft shapes and a single line, so the title stays calm
+      const small = W < 700;
+      SHAPES.forEach((s, i) => {
+        if (small && !s.fill && i < SHAPES.length - 1) return;
         // each shape also wanders slowly around its home position
         const cx = (s.x + 0.045 * Math.sin(t * 0.13 + s.seed)) * W;
         const cy = (s.y + 0.06 * Math.cos(t * 0.11 + s.seed * 1.7)) * H;
         outline(ctx, cx, cy, s.r * unit, t, s.seed);
         if (s.fill) return ctx.fill();
         ctx.stroke();
+        if (small) return;
         outline(ctx, cx, cy, s.r * unit * 0.8, t * 1.15 + 2, s.seed + 0.6);
         ctx.stroke();
       });

@@ -4261,32 +4261,50 @@ body[data-page] .footer__cta-side .button:hover, body[data-page] .footer__cta-si
 /* phones: no outline around the big logo behind the title */
 @media (max-width: 700px) { .hero--home .hero__trace--wide path, html[data-theme="dark"] .hero--home:not(.is-ink) .hero__trace--wide path { stroke: none; } }
 
-/* ---------- 01 About: two halves, one mark ---------- */
-.halves { --apart: 0; position: relative; padding-block: clamp(36px, 3.6vw, 56px); overflow: hidden; }
+/* ---------- 01 About: four pieces, one mark ---------- */
+.halves { position: relative; padding-block: clamp(36px, 3.6vw, 56px); overflow: hidden; }
 .halves__stage { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: clamp(28px, 4.4vw, 72px); }
 @media (min-width: 1161px) { .halves__label { position: absolute; top: clamp(24px, 2.4vw, 36px); } }
 .halves__mark { height: clamp(190px, 17vw, 250px); width: auto; overflow: visible; }
-.halves__ghost path { fill: none; stroke: rgba(255, 255, 255, 0.16); stroke-width: 1; vector-effect: non-scaling-stroke; }
-.halves__half { transition: opacity 0.5s var(--ease-soft); }
-.halves__half--build { transform: translateX(calc(var(--apart) * -420px)); }
-.halves__half--teach { transform: translateX(calc(var(--apart) * 420px)); }
-.halves__side { transition: opacity 0.5s var(--ease-soft); }
+.halves__ghost path { fill: none; stroke: rgba(220, 37, 40, 0.8); stroke-width: 1.5; vector-effect: non-scaling-stroke; }
+/* where each piece flies in from, in logo units (the logo is 370 x 530) */
+.halves__piece { transform-box: fill-box; transform-origin: center; transition: opacity 0.5s var(--ease-soft); }
+.halves__piece--top { --x: 0px; --y: -330px; --r: 0deg; }
+.halves__piece--left { --x: -460px; --y: 90px; --r: -38deg; }
+.halves__piece--right { --x: 460px; --y: 90px; --r: 30deg; }
+.halves__piece--stem { --x: -40px; --y: 400px; --r: 14deg; }
+.is-apart .halves__piece { opacity: 0; }
+.is-joined .halves__piece { animation: piece-in 1.1s backwards; }
+@keyframes piece-in {
+  0% { opacity: 0; transform: translate(var(--x), var(--y)) rotate(var(--r)); animation-timing-function: cubic-bezier(0.6, 0, 0.9, 0.5); }
+  22% { opacity: 1; }
+  55% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(0.1, 0.8, 0.3, 1); }
+  68% { transform: translate(calc(var(--x) * 0.055), calc(var(--y) * 0.055)) rotate(calc(var(--r) * 0.08)); animation-timing-function: cubic-bezier(0.5, 0, 0.3, 1); }
+  100% { transform: none; }
+}
+/* the hit: an outline of the logo rings outward, and the words give a little */
+.halves__ghost { opacity: 0; transform-box: fill-box; transform-origin: center; }
+.is-joined .halves__ghost { animation: mark-ring 0.9s 0.6s both cubic-bezier(0.1, 0.7, 0.3, 1); }
+@keyframes mark-ring { 0% { opacity: 0; transform: none; } 1% { opacity: 1; } 100% { opacity: 0; transform: scale(1.5); } }
+.is-joined .halves__title { animation: title-give 0.6s 0.6s var(--ease); }
+.halves__side--build { --give: -10px; }
+.halves__side--teach { --give: 10px; }
+@keyframes title-give { 25% { transform: translateX(var(--give)); } }
+.halves__side, .halves__label { z-index: 1; }
+.halves__side { position: relative; transition: opacity 0.5s var(--ease-soft); }
 .halves__side--build { text-align: right; }
 .halves__title { font-size: clamp(32px, 4.2vw, 64px); line-height: 1; letter-spacing: -0.025em; white-space: nowrap; color: var(--ivory); }
 .halves__title .accent { font-style: italic; color: var(--red); }
 .halves__text { max-width: 19em; min-height: 2lh; margin-top: 12px; font-size: 17px; line-height: 1.5; color: var(--on-dark-mute); text-wrap: balance; }
 .halves__side--build .halves__text { margin-left: auto; }
 .halves .cta { margin-top: 18px; color: var(--on-dark); }
-/* a small settle when the halves meet */
-.halves.is-joined .halves__mark { animation: halves-meet 0.6s var(--ease); }
-@keyframes halves-meet { 0% { transform: none; } 35% { transform: scale(0.975); } 100% { transform: none; } }
 .halves .label-num { color: var(--on-dark); }
-/* pointing at one side lights its half of the logo */
+/* pointing at one side lights its pieces of the logo; the top piece belongs to both */
 @media (hover: hover) {
-  .halves:has(.halves__side--build:hover, .halves__half--build:hover) .halves__half--teach,
-  .halves:has(.halves__side--teach:hover, .halves__half--teach:hover) .halves__half--build { opacity: 0.14; }
-  .halves:has(.halves__side--build:hover, .halves__half--build:hover) .halves__side--teach,
-  .halves:has(.halves__side--teach:hover, .halves__half--teach:hover) .halves__side--build { opacity: 0.35; }
+  .halves:has(.halves__side--build:hover) .halves__piece--right,
+  .halves:has(.halves__side--teach:hover) :is(.halves__piece--left, .halves__piece--stem) { opacity: 0.16; }
+  .halves:has(.halves__side--build:hover) .halves__side--teach,
+  .halves:has(.halves__side--teach:hover) .halves__side--build { opacity: 0.35; }
 }
 @media (max-width: 860px) {
   .halves__stage { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; gap: 22px 28px; margin-top: 16px; }
@@ -4295,7 +4313,7 @@ body[data-page] .footer__cta-side .button:hover, body[data-page] .footer__cta-si
   .halves .cta { min-height: 44px; margin-top: 4px; }
 }
 
-@media (prefers-reduced-motion: reduce) { .halves.is-joined .halves__mark { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .halves__ghost { display: none; } }
 
 /* ---------- Light / dark switch: a hairline pill whose sun slides across and becomes a moon ---------- */
 .theme { display: grid; place-items: center; flex: none; width: 52px; height: 44px; margin-left: clamp(18px, 2vw, 32px); padding: 0; border: 0; background: none; color: var(--ink); cursor: pointer; }

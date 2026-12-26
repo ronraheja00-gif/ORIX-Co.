@@ -4242,14 +4242,16 @@ body[data-page] .footer__cta-side .button:hover, body[data-page] .footer__cta-si
 @media (max-width: 560px) {
   .showcase__head .cta { gap: 10px; white-space: nowrap; font-size: 11px; letter-spacing: 0.1em; }
   .showcase__head .cta .arrow { width: 24px; }
-  .showcase .showcase__head { margin-bottom: 4px; }
-  .showcase__names { grid-template-columns: minmax(0, 1fr); }
-  .showcase__names > li + li { border-left: 0; border-top: 1px solid var(--hair); }
-  .product-row { grid-template-columns: 1fr auto; padding: 5px 0; }
-  .product-row__name { grid-column: auto; font-size: 38px; line-height: 1.16; }
-  .product-row__status { font-size: 11px; letter-spacing: 0.14em; }
+  .showcase { padding-block: 20px 30px; }
+  .showcase .showcase__head { margin-bottom: 6px; }
+  .showcase__names { grid-template-columns: repeat(3, auto); justify-content: space-between; }
+  .showcase__names > li + li { padding-left: clamp(8px, 3.2vw, 14px); }
+  .product-row { gap: 6px; padding: 6px 0 8px; }
+  .product-row__name { font-size: clamp(23px, 7.7vw, 40px); }
+  .product-row__status { font-size: 11px; letter-spacing: 0.06em; white-space: nowrap; }
   .product-row .arrow { display: none; }
 }
+@media (max-width: 370px) { .showcase__head .cta .arrow { display: none; } }
 
 /* ---------- Light / dark switch: a hairline pill whose sun slides across and becomes a moon ---------- */
 .theme { display: grid; place-items: center; flex: none; width: 52px; height: 44px; margin-left: clamp(18px, 2vw, 32px); padding: 0; border: 0; background: none; color: var(--ink); cursor: pointer; }

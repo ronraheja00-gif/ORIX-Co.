@@ -204,7 +204,7 @@ const CONFIG = {
       title: "Three products. Meet the mascot.",
       cta: "View all products",
       href: "products.html",
-      intro: "Each one built end to end by the same small team, from the first line of research to the release.",
+      intro: "Each one keeps something private. Slide the red line to see how.",
     },
     // The institute panel on the home page. Its statement and programs come from `institute`.
     institute: {
@@ -280,6 +280,20 @@ const CONFIG = {
       {
         name: "Elements",
         blurb: "Search your documents without exposing them.", // short line for the home page list
+        // The home page panel: what you see on the left of the red line, what the other side gets on the right.
+        // Made-up examples. The right side is scrambled automatically. { hit: true } marks a search result.
+        demo: {
+          kind: "files",
+          before: "You see",
+          after: "The server sees",
+          query: "deposit",
+          rows: [
+            { name: "Lease agreement.pdf", text: "The deposit is returned within thirty days.", hit: true },
+            { name: "Blood report.pdf", text: "Iron is low. Repeat the test in six weeks." },
+            { name: "Bank letter.pdf", text: "Your fixed deposit matures in April.", hit: true },
+            { name: "Passport scan.pdf", text: "Valid until March 2031." },
+          ],
+        },
         flagship: true,
         description: "Verifiable searchable encryption. Search your documents without ever showing them to the server that stores and searches them.",
         headline: "Search everything. *Expose nothing.*",
@@ -334,6 +348,18 @@ const CONFIG = {
       {
         name: "Netherite",
         blurb: "A security scanner that never leaves your machine.", // short line for the home page list
+        demo: {
+          kind: "code",
+          before: "Your code",
+          after: "The fixed copy",
+          // { mark: true } is a line with a problem on the left, and a corrected line on the right
+          rows: [
+            { text: "def find(name):", fixed: "def find(name):" },
+            { text: '  q = "SELECT * FROM users"', fixed: '  q = "SELECT * FROM users"' },
+            { text: "  q += \" WHERE name='\" + name + \"'\"", fixed: '  q += " WHERE name = ?"', mark: true },
+            { text: "  return db.run(q)", fixed: "  return db.run(q, [name])", mark: true },
+          ],
+        },
         description: "A security scanner that runs on your own machine. It reads your project, flags vulnerabilities and writes a fixed copy of every file, using a local AI model, so your code never leaves your computer.",
         tags: ["Security", "Local AI", "Command line"],
         status: "Coming soon",
@@ -347,6 +373,18 @@ const CONFIG = {
       {
         name: "Phantom",
         blurb: "Hides personal data from AI browser agents.", // short line for the home page list
+        demo: {
+          kind: "form",
+          before: "Your page",
+          after: "The AI sees",
+          // { hide: true } is blacked out on the right
+          rows: [
+            { name: "Task", text: "Book the 9:40 to Pune" },
+            { name: "Name", text: "Asha Rao", hide: true },
+            { name: "Email", text: "asha@example.com", hide: true },
+            { name: "Password", text: "monsoon-42", hide: true },
+          ],
+        },
         description: "An on-device privacy filter for AI browser agents. It finds and hides personal data, passwords and faces on the page before anything is sent to a cloud model.",
         tags: ["Privacy", "Browser extension", "On-device AI"],
         status: "Coming soon",
@@ -1662,23 +1700,66 @@ const CONFIG = {
     showcase(el) {
       const P = C.products;
       const S = C.home.showcase;
+      // stands in for encrypted text: same length, always the same for the same words
+      const ABC = "abcdefghijkmnpqrstuvwxyzABCDEFGHJKLMNPQRSTUVWXYZ23456789+/";
+      const scramble = (str, len) => {
+        let n = 2166136261;
+        for (const ch of str) n = Math.imul(n ^ ch.charCodeAt(0), 16777619);
+        return Array.from({ length: len || str.length }, () => ABC[((n = Math.imul(n ^ (n >>> 13), 1540483477) + 11) >>> 7) % ABC.length]).join("");
+      };
+      const withHit = (text, query) =>
+        text.split(new RegExp(`(${query})`, "i")).map((t, i) => (i % 2 ? h("mark", { text: t }) : doc.createTextNode(t)));
+      const rowFor = (D, row, after) => {
+        const cls = "demo__row" + (row.hit ? " is-hit" : "") + (row.mark ? " is-marked" : "");
+        if (D.kind === "code") return h("li", { class: cls }, [h("code", { text: after ? row.fixed : row.text })]);
+        if (D.kind === "form") {
+          return h("li", { class: cls }, [
+            h("span", { class: "demo__name", text: row.name }),
+            after && row.hide ? h("span", { class: "demo__bar", style: `--w:${row.text.length}` }) : h("span", { class: "demo__text", text: row.text }),
+          ]);
+        }
+        return h("li", { class: cls }, [
+          h("span", { class: "demo__name", text: after ? scramble(row.name, 14) : row.name }),
+          h("span", { class: "demo__text" }, after ? [doc.createTextNode(scramble(row.text))] : row.hit ? withHit(row.text, D.query) : [doc.createTextNode(row.text)]),
+        ]);
+      };
+      const side = (D, after) =>
+        h("div", { class: `demo__side demo__side--${after ? "after" : "before"}` }, [
+          h("p", { class: "demo__label eyebrow", text: after ? D.after : D.before }),
+          D.query
+            ? h("p", { class: "demo__query" }, [
+                h("span", { class: "demo__query-label", text: "Search" }),
+                h("span", { class: "demo__query-text", text: after ? scramble(D.query, 12) : D.query }),
+              ])
+            : null,
+          h("ul", { class: "demo__rows" }, D.rows.map((row) => rowFor(D, row, after))),
+        ]);
       el.replaceChildren(
         ...P.items.map((p, i) => {
           const id = p.name.toLowerCase().replace(/[^a-z0-9]+/g, "-");
-          const name = tpl(p.name);
-          return h("li", { "data-reveal": "", style: `--d:${i * 110}ms` }, [
-            h("a", { class: "showcase__row", href: `${S.href}#${id}` }, [
-              h("span", { class: "showcase__num eyebrow", text: String(i + 1).padStart(2, "0") }),
-              h("span", { class: "showcase__name", text: name }),
-              h("span", { class: "showcase__meta" }, [
-                h("span", { class: "showcase__desc", text: tpl(p.blurb || p.description) }),
-                h("span", { class: "showcase__status eyebrow", text: tpl(p.status) }),
-                h("span", { class: "showcase__go" }, [arrow()]),
+          const D = p.demo;
+          return h("li", { class: `product-panel${i ? "" : " product-panel--lead"}`, "data-reveal": "", style: `--d:${i * 110}ms` }, [
+            h("a", { class: "product-panel__link", href: `${S.href}#${id}`, draggable: "false" }, [
+              D
+                ? h("div", { class: `demo demo--${D.kind}`, "data-demo": "", "aria-hidden": "true" }, [
+                    side(D, false),
+                    side(D, true),
+                    h("span", { class: "demo__line" }, [
+                      svgEl("svg", { class: "demo__grip", viewBox: "0 0 24 24", focusable: "false" }),
+                    ]),
+                  ])
+                : null,
+              h("div", { class: "product-panel__foot" }, [
+                h("h3", { class: "product-panel__name", text: tpl(p.name) }),
+                h("p", { class: "product-panel__text", text: tpl(p.blurb || p.description) }),
+                h("span", { class: "product-panel__status eyebrow" + (p.soon ? "" : " is-live"), text: tpl(p.status) }),
+                h("span", { class: "product-panel__go" }, [arrow()]),
               ]),
             ]),
           ]);
         })
       );
+      el.querySelectorAll(".demo__grip").forEach((g) => g.append(svgEl("path", { d: "M9 7 4 12l5 5M15 7l5 5-5 5" })));
     },
 
     "home-programs"(el) {
@@ -2088,19 +2169,66 @@ const CONFIG = {
       },
       { passive: true }
     );
-    section.querySelectorAll(".showcase__row").forEach((row) => {
-      row.addEventListener("pointerenter", () => {
+    section.querySelectorAll(".product-panel__link").forEach((panel) => {
+      panel.addEventListener("pointerenter", () => {
         ts = 1.15;
         mascot.classList.add("is-hot");
-        section.querySelector(".showcase__list").classList.add("is-hovering");
         kick();
       });
-      row.addEventListener("pointerleave", () => {
+      panel.addEventListener("pointerleave", () => {
         ts = 1;
         mascot.classList.remove("is-hot");
-        section.querySelector(".showcase__list").classList.remove("is-hovering");
         kick();
       });
+    });
+  }
+
+  /* ---------- home: the red line in each product panel follows the pointer, or a sideways swipe ---------- */
+  function initDemos() {
+    const REST = 52;
+    doc.querySelectorAll("[data-demo]").forEach((demo, i) => {
+      const link = demo.closest("a");
+      const set = (v) => demo.style.setProperty("--cut", `${v.toFixed(1)}%`);
+      let startX = 0, dragged = false, timer = 0;
+      const follow = (e) => {
+        const r = demo.getBoundingClientRect();
+        // glide to the pointer once, then stay exactly on it
+        if (!demo.classList.contains("is-held")) {
+          demo.classList.add("is-held");
+          timer = setTimeout(() => demo.classList.add("is-tracking"), 170);
+        }
+        set(Math.max(3, Math.min(97, ((e.clientX - r.left) / r.width) * 100)));
+      };
+      const release = () => {
+        clearTimeout(timer);
+        demo.classList.remove("is-held", "is-tracking");
+        set(REST);
+      };
+      link.addEventListener("pointerdown", (e) => {
+        startX = e.clientX;
+        dragged = false;
+      });
+      link.addEventListener("pointermove", (e) => {
+        if (e.pointerType !== "mouse" && !dragged && Math.abs(e.clientX - startX) < 8) return;
+        if (e.pointerType !== "mouse") dragged = true;
+        follow(e);
+      });
+      link.addEventListener("pointerleave", release);
+      link.addEventListener("pointercancel", release);
+      // a swipe moves the line; only a tap opens the product
+      link.addEventListener("click", (e) => {
+        if (dragged) e.preventDefault();
+        dragged = false;
+      });
+      if (reduceMotion.matches || !("IntersectionObserver" in window)) return set(REST);
+      // the first time it is seen, the line sweeps in from the right
+      set(100);
+      const io = new IntersectionObserver(([entry]) => {
+        if (!entry.isIntersecting) return;
+        io.disconnect();
+        setTimeout(() => demo.classList.contains("is-held") || set(REST), 350 + i * 180);
+      }, { threshold: 0.5 });
+      io.observe(demo);
     });
   }
 
@@ -4189,6 +4317,7 @@ const CONFIG = {
   initParallax();
   initMarquee();
   initShowcase();
+  initDemos();
   initHero();
   initForm();
   initAccount();
@@ -4208,7 +4337,6 @@ const CONFIG = {
   // data-peek gets one ("right" or "sm" to vary); PEEK_SPOTS adds them to rendered cards.
   const PEEK_SPOTS = [
     [".pillars", "right"],
-    [".showcase__row", ""],
     [".inst-feature__plate", "right"],
     [".facts", "right"],
     [".steps", ""],

@@ -43,7 +43,7 @@ All copy lives in the `CONFIG` object at the top of `script.js`.
 - In a "statement", wrap one word in `*asterisks*` to make it the red italic accent.
 - An `&` in the company name is always rendered as the red italic ampersand in the hero and footer.
 - `home.partners` drives the "Participated under" strip: 12 logos, dealt across `layers` rows (2 by default), with alternate rows scrolling the other way. To add one, put a full-colour PNG on a transparent background in `assets/partners/` and add `{ name, logo, width, height }` to `items`. Plain text names also work. If you leave the list empty, the strip is hidden.
-- `home.showcase` holds the labels for the home page's product showcase. The rows themselves come from `products.items`, and each links to its product on `products.html`.
+- `home.showcase` holds the labels for the home page's product showcase. The panels come from `products.items`: `blurb` is the line under the name and `demo` is the example inside (what you see, and what the other side gets). Each panel links to its product on `products.html`.
 - `PLACEMENT_CLAIM` defaults to "Dedicated placement support". Do not change it to a guarantee without legal advice.
 
 ### Renaming the company: one extra step

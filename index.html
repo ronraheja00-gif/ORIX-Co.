@@ -116,11 +116,10 @@
             <a class="cta" href="products.html" data-href="home.about.build.href"><span class="cta__text" data-c="home.about.build.cta">Products</span><svg class="arrow" viewBox="0 0 32 10" aria-hidden="true" focusable="false"><path d="M0 5h31M26.5 1 31 5l-4.5 4"/></svg></a>
           </div>
           <svg class="halves__mark" viewBox="0 0 370 530" aria-hidden="true" focusable="false">
+            <defs><clipPath id="half-l"><path d="M-5-5H184.6V535H-5Z"/></clipPath><clipPath id="half-r"><path d="M184-5H375V535H184Z"/></clipPath></defs>
             <g class="halves__ghost"><path d="M0 4 43 110 184 221 327 110 369 4V144L184 287 0 144Z"/><path d="M0 170 163 293 133 330 52 267Z"/><path d="M369 166 315 266 234 333V485L184 528 134 485V331L184 307Z"/></g>
-            <path class="halves__piece halves__piece--top" fill="#CC111A" d="M0 4 43 110 184 221 327 110 369 4V144L184 287 0 144Z"/>
-            <path class="halves__piece halves__piece--left" fill="#CC111A" d="M0 170 163 293 133 330 52 267Z"/>
-            <path class="halves__piece halves__piece--right" fill="#CC111A" d="M369 166 315 266 234 333V485L184 528H183.4V307.4Z"/>
-            <path class="halves__piece halves__piece--stem" fill="#A30C14" d="M134 331 184 307V528L134 485Z"/>
+            <g class="halves__half halves__half--build"><g clip-path="url(#half-l)"><path fill="#CC111A" d="M0 4 43 110 184 221 327 110 369 4V144L184 287 0 144Z"/><path fill="#CC111A" d="M0 170 163 293 133 330 52 267Z"/><path fill="#CC111A" d="M369 166 315 266 234 333V485L184 528 134 485V331L184 307Z"/><path fill="#A30C14" d="M134 331 184 307V528L134 485Z"/></g></g>
+            <g class="halves__half halves__half--teach"><g clip-path="url(#half-r)"><path fill="#CC111A" d="M0 4 43 110 184 221 327 110 369 4V144L184 287 0 144Z"/><path fill="#CC111A" d="M0 170 163 293 133 330 52 267Z"/><path fill="#CC111A" d="M369 166 315 266 234 333V485L184 528 134 485V331L184 307Z"/><path fill="#A30C14" d="M134 331 184 307V528L134 485Z"/></g></g>
           </svg>
           <div class="halves__side halves__side--teach" data-reveal>
             <h2 class="halves__title" id="about-teach" data-c="home.about.teach.title" data-rich>We <span class="accent">teach.</span></h2>

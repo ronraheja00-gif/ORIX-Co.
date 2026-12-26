@@ -153,7 +153,7 @@ const CONFIG = {
     },
     about: {
       label: "About",
-      // The two sides of the logo. Wrap words in *asterisks* to make them the red accent.
+      // The two halves of the logo. Wrap words in *asterisks* to make them the red accent.
       build: { title: "We build.", text: "Our own products, designed and shipped in-house.", cta: "Products", href: "products.html" },
       teach: { title: "We *teach.*", text: "The craft behind them, taught through {institute}.", cta: "Training", href: "institute.html" },
       // kept for search engines and screen readers that skip the animation
@@ -3830,18 +3830,31 @@ const CONFIG = {
     });
   }
 
-  /* ---------- home: About. The four pieces of the logo rush in and collide when the band is in view ---------- */
+  /* ---------- home: About. The two halves of the logo slide together as the section scrolls in ---------- */
   function initHalves() {
     const sec = doc.querySelector("[data-halves]");
     if (!sec || reduceMotion.matches) return;
-    sec.classList.add("is-apart");
-    // plays when most of the logo is visible; resets once the band has left the screen, so it plays again next time
+    const mark = sec.querySelector(".halves__mark");
+    let raf = 0, near = false;
+    const update = () => {
+      raf = 0;
+      const r = mark.getBoundingClientRect();
+      const vh = window.innerHeight;
+      // starts as the logo comes into view, meets when its middle is a little below the middle of the screen
+      const p = Math.min(1, Math.max(0, (vh - r.top) / (vh * 0.42 + r.height / 2)));
+      sec.style.setProperty("--apart", Math.pow(1 - p, 1.6).toFixed(4));
+      sec.classList.toggle("is-joined", p === 1);
+    };
+    const kick = () => {
+      if (near && !raf) raf = requestAnimationFrame(update);
+    };
     new IntersectionObserver(([entry]) => {
-      if (entry.intersectionRatio >= 0.7) sec.classList.replace("is-apart", "is-joined");
-    }, { threshold: [0, 0.7, 1] }).observe(sec.querySelector(".halves__mark"));
-    new IntersectionObserver(([entry]) => {
-      if (!entry.isIntersecting) sec.classList.replace("is-joined", "is-apart");
-    }).observe(sec);
+      near = entry.isIntersecting;
+      kick();
+    }, { rootMargin: "20% 0px" }).observe(sec);
+    window.addEventListener("scroll", kick, { passive: true });
+    window.addEventListener("resize", kick);
+    update();
   }
 
   /* ---------- watermarks: faint marks, grids and mascots behind sections ---------- */

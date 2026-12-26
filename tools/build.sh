@@ -10,6 +10,11 @@ cp -r ./*.html style.css script.js theme.js favicon.svg apple-touch-icon.png og-
 SITE="${SITE_URL:-https://orix-co.orixandco.workers.dev}"; SITE="${SITE%/}"
 [[ "$SITE" =~ ^https://[A-Za-z0-9.-]+$ ]] || { echo "SITE_URL must look like https://yourdomain.com"; exit 1; }
 sed -i.bak -E "s#(property=\"og:url\" content=\")/#\1$SITE/#; s#((og|twitter):image\" content=\")(og-image|assets/)#\1$SITE/\3#" dist/*.html
+# Give style.css and the scripts a version that changes with their content, so a browser never mixes old and new files.
+for f in style.css script.js theme.js; do
+  v=$(cksum < "$f" | cut -d' ' -f1)
+  sed -i.bak -E "s#((href|src)=\"/?$f)\"#\1?v=$v\"#g" dist/*.html
+done
 rm -f dist/*.bak
 { echo '<?xml version="1.0" encoding="UTF-8"?>'; echo '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
   for p in "" products institute python-course; do echo "  <url><loc>$SITE/$p</loc></url>"; done; echo '</urlset>'; } > dist/sitemap.xml

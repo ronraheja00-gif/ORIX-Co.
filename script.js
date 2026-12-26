@@ -2211,9 +2211,10 @@ const CONFIG = {
       if (!raf) raf = requestAnimationFrame(draw);
     };
     const colours = () => {
-      const css = getComputedStyle(doc.documentElement);
-      fill = css.getPropertyValue("--flow-fill").trim();
-      line = css.getPropertyValue("--flow-line").trim();
+      // kept here, not in style.css: a late or outdated stylesheet would leave them empty, and canvas then paints solid black
+      const dark = doc.documentElement.dataset.theme === "dark";
+      fill = dark ? "rgba(244, 240, 233, 0.03)" : "rgba(96, 84, 70, 0.065)";
+      line = dark ? "rgba(244, 240, 233, 0.1)" : "rgba(10, 10, 10, 0.1)";
       kick();
     };
     colours();

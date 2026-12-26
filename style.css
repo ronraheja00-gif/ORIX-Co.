@@ -35,8 +35,6 @@
   --on-dark-mute: rgba(255, 255, 255, 0.62);
   --hair-dark: rgba(255, 255, 255, 0.14);
   --shade: rgba(110, 88, 64, 0.075);
-  --flow-fill: rgba(96, 84, 70, 0.065);
-  --flow-line: rgba(10, 10, 10, 0.1);
 
   --font: "Times New Roman", Tinos, Times, serif;
 
@@ -4403,7 +4401,7 @@ html[data-theme="dark"] {
   color-scheme: dark;
   --white: #141311; --ivory: #191815; --stone: #24221E; --ink: #F4F0E9; --ink-soft: #C2BCB2; --ink-mute: #A09A90;
   --red: #E8434A; --hair: rgba(244, 240, 233, 0.14); --hair-strong: rgba(244, 240, 233, 0.32);
-  --shade: rgba(244, 240, 233, 0.03); --flow-fill: rgba(244, 240, 233, 0.03); --flow-line: rgba(244, 240, 233, 0.1);
+  --shade: rgba(244, 240, 233, 0.03);
   background: #141311;
 }
 [data-theme="dark"] :is(.section--dark, .is-ink, .join, .site-footer, .flagship__dark, .visual, .os-card__panel, .inst-feature__panel, .inst-feature__plate, .course__player, .course__poster, .aicard__poster, .cert, .win, .ticker__band--ink, .pass, .pay__qr, .st-paper, .mascot-hi__bubble) {

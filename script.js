@@ -204,7 +204,6 @@ const CONFIG = {
       title: "Three products. Meet the mascot.",
       cta: "View all products",
       href: "products.html",
-      intro: "Each one keeps something private. Slide the red line to see how.",
     },
     // The institute panel on the home page. Its statement and programs come from `institute`.
     institute: {
@@ -280,20 +279,7 @@ const CONFIG = {
       {
         name: "Elements",
         blurb: "Search your documents without exposing them.", // short line for the home page list
-        // The home page panel: what you see on the left of the red line, what the other side gets on the right.
-        // Made-up examples. The right side is scrambled automatically. { hit: true } marks a search result.
-        demo: {
-          kind: "files",
-          before: "You see",
-          after: "The server sees",
-          query: "deposit",
-          rows: [
-            { name: "Lease agreement.pdf", text: "The deposit is returned within thirty days.", hit: true },
-            { name: "Blood report.pdf", text: "Iron is low. Repeat the test in six weeks." },
-            { name: "Bank letter.pdf", text: "Your fixed deposit matures in April.", hit: true },
-            { name: "Passport scan.pdf", text: "Valid until March 2031." },
-          ],
-        },
+        fx: "cipher", // how the name moves on the home page: "cipher" | "scan" | "ghost"
         flagship: true,
         description: "Verifiable searchable encryption. Search your documents without ever showing them to the server that stores and searches them.",
         headline: "Search everything. *Expose nothing.*",
@@ -348,18 +334,7 @@ const CONFIG = {
       {
         name: "Netherite",
         blurb: "A security scanner that never leaves your machine.", // short line for the home page list
-        demo: {
-          kind: "code",
-          before: "Your code",
-          after: "The fixed copy",
-          // { mark: true } is a line with a problem on the left, and a corrected line on the right
-          rows: [
-            { text: "def find(name):", fixed: "def find(name):" },
-            { text: '  q = "SELECT * FROM users"', fixed: '  q = "SELECT * FROM users"' },
-            { text: "  q += \" WHERE name='\" + name + \"'\"", fixed: '  q += " WHERE name = ?"', mark: true },
-            { text: "  return db.run(q)", fixed: "  return db.run(q, [name])", mark: true },
-          ],
-        },
+        fx: "scan",
         description: "A security scanner that runs on your own machine. It reads your project, flags vulnerabilities and writes a fixed copy of every file, using a local AI model, so your code never leaves your computer.",
         tags: ["Security", "Local AI", "Command line"],
         status: "Coming soon",
@@ -373,18 +348,7 @@ const CONFIG = {
       {
         name: "Phantom",
         blurb: "Hides personal data from AI browser agents.", // short line for the home page list
-        demo: {
-          kind: "form",
-          before: "Your page",
-          after: "The AI sees",
-          // { hide: true } is blacked out on the right
-          rows: [
-            { name: "Task", text: "Book the 9:40 to Pune" },
-            { name: "Name", text: "Asha Rao", hide: true },
-            { name: "Email", text: "asha@example.com", hide: true },
-            { name: "Password", text: "monsoon-42", hide: true },
-          ],
-        },
+        fx: "ghost",
         description: "An on-device privacy filter for AI browser agents. It finds and hides personal data, passwords and faces on the page before anything is sent to a cloud model.",
         tags: ["Privacy", "Browser extension", "On-device AI"],
         status: "Coming soon",
@@ -1698,68 +1662,21 @@ const CONFIG = {
     },
 
     showcase(el) {
-      const P = C.products;
       const S = C.home.showcase;
-      // stands in for encrypted text: same length, always the same for the same words
-      const ABC = "abcdefghijkmnpqrstuvwxyzABCDEFGHJKLMNPQRSTUVWXYZ23456789+/";
-      const scramble = (str, len) => {
-        let n = 2166136261;
-        for (const ch of str) n = Math.imul(n ^ ch.charCodeAt(0), 16777619);
-        return Array.from({ length: len || str.length }, () => ABC[((n = Math.imul(n ^ (n >>> 13), 1540483477) + 11) >>> 7) % ABC.length]).join("");
-      };
-      const withHit = (text, query) =>
-        text.split(new RegExp(`(${query})`, "i")).map((t, i) => (i % 2 ? h("mark", { text: t }) : doc.createTextNode(t)));
-      const rowFor = (D, row, after) => {
-        const cls = "demo__row" + (row.hit ? " is-hit" : "") + (row.mark ? " is-marked" : "");
-        if (D.kind === "code") return h("li", { class: cls }, [h("code", { text: after ? row.fixed : row.text })]);
-        if (D.kind === "form") {
-          return h("li", { class: cls }, [
-            h("span", { class: "demo__name", text: row.name }),
-            after && row.hide ? h("span", { class: "demo__bar", style: `--w:${row.text.length}` }) : h("span", { class: "demo__text", text: row.text }),
-          ]);
-        }
-        return h("li", { class: cls }, [
-          h("span", { class: "demo__name", text: after ? scramble(row.name, 14) : row.name }),
-          h("span", { class: "demo__text" }, after ? [doc.createTextNode(scramble(row.text))] : row.hit ? withHit(row.text, D.query) : [doc.createTextNode(row.text)]),
-        ]);
-      };
-      const side = (D, after) =>
-        h("div", { class: `demo__side demo__side--${after ? "after" : "before"}` }, [
-          h("p", { class: "demo__label eyebrow", text: after ? D.after : D.before }),
-          D.query
-            ? h("p", { class: "demo__query" }, [
-                h("span", { class: "demo__query-label", text: "Search" }),
-                h("span", { class: "demo__query-text", text: after ? scramble(D.query, 12) : D.query }),
-              ])
-            : null,
-          h("ul", { class: "demo__rows" }, D.rows.map((row) => rowFor(D, row, after))),
-        ]);
       el.replaceChildren(
-        ...P.items.map((p, i) => {
+        ...C.products.items.map((p, i) => {
           const id = p.name.toLowerCase().replace(/[^a-z0-9]+/g, "-");
-          const D = p.demo;
-          return h("li", { class: `product-panel${i ? "" : " product-panel--lead"}`, "data-reveal": "", style: `--d:${i * 110}ms` }, [
-            h("a", { class: "product-panel__link", href: `${S.href}#${id}`, draggable: "false" }, [
-              D
-                ? h("div", { class: `demo demo--${D.kind}`, "data-demo": "", "aria-hidden": "true" }, [
-                    side(D, false),
-                    side(D, true),
-                    h("span", { class: "demo__line" }, [
-                      svgEl("svg", { class: "demo__grip", viewBox: "0 0 24 24", focusable: "false" }),
-                    ]),
-                  ])
-                : null,
-              h("div", { class: "product-panel__foot" }, [
-                h("h3", { class: "product-panel__name", text: tpl(p.name) }),
-                h("p", { class: "product-panel__text", text: tpl(p.blurb || p.description) }),
-                h("span", { class: "product-panel__status eyebrow" + (p.soon ? "" : " is-live"), text: tpl(p.status) }),
-                h("span", { class: "product-panel__go" }, [arrow()]),
-              ]),
+          const name = tpl(p.name);
+          const status = p.buy ? `₹${p.buy.price}` : tpl(p.status);
+          return h("li", { "data-reveal": "", style: `--d:${i * 90}ms` }, [
+            h("a", { class: "product-row", href: `${S.href}#${id}`, "aria-label": `${name}, ${status}` }, [
+              h("span", { class: `product-row__name fx-${p.fx || "none"}`, "data-fx": p.fx || "", "data-word": name, text: name }),
+              h("span", { class: "product-row__status eyebrow" + (p.buy ? " is-live" : ""), text: status }),
+              arrow(),
             ]),
           ]);
         })
       );
-      el.querySelectorAll(".demo__grip").forEach((g) => g.append(svgEl("path", { d: "M9 7 4 12l5 5M15 7l5 5-5 5" })));
     },
 
     "home-programs"(el) {
@@ -2169,7 +2086,7 @@ const CONFIG = {
       },
       { passive: true }
     );
-    section.querySelectorAll(".product-panel__link").forEach((panel) => {
+    section.querySelectorAll(".product-row").forEach((panel) => {
       panel.addEventListener("pointerenter", () => {
         ts = 1.15;
         mascot.classList.add("is-hot");
@@ -2183,52 +2100,60 @@ const CONFIG = {
     });
   }
 
-  /* ---------- home: the red line in each product panel follows the pointer, or a sideways swipe ---------- */
-  function initDemos() {
-    const REST = 52;
-    doc.querySelectorAll("[data-demo]").forEach((demo, i) => {
-      const link = demo.closest("a");
-      const set = (v) => demo.style.setProperty("--cut", `${v.toFixed(1)}%`);
-      let startX = 0, dragged = false, timer = 0;
-      const follow = (e) => {
-        const r = demo.getBoundingClientRect();
-        // glide to the pointer once, then stay exactly on it
-        if (!demo.classList.contains("is-held")) {
-          demo.classList.add("is-held");
-          timer = setTimeout(() => demo.classList.add("is-tracking"), 170);
+  /* ---------- home: each product name makes one small move, when first seen and when pointed at ---------- */
+  function initProductNames() {
+    if (reduceMotion.matches) return;
+    const GLYPHS = "abcdeghknpsuvxyz2345679";
+    const NARROW = "fijlrt1"; // stand in for narrow letters, so they never touch
+    // Elements: the letters scramble and settle back, left to right. Each keeps its own width, so nothing shifts.
+    const cipher = (el) => {
+      const word = el.dataset.word;
+      if (!el.firstElementChild) {
+        el.replaceChildren(...[...word].map((ch) => h("span", { text: ch })));
+      }
+      const letters = [...el.children];
+      const widths = letters.map((l) => l.getBoundingClientRect().width);
+      letters.forEach((l, i) => (l.style.width = `${widths[i]}px`));
+      const size = parseFloat(getComputedStyle(el).fontSize);
+      const t0 = performance.now();
+      let last = 0;
+      const frame = (now) => {
+        const t = now - t0;
+        if (now - last > 55) {
+          last = now;
+          letters.forEach((l, i) => {
+            const on = t > i * 45 && t < 420 + i * 75;
+            const set = widths[i] < size * 0.4 ? NARROW : GLYPHS;
+            l.textContent = on ? set[Math.floor(Math.random() * set.length)] : word[i];
+            l.classList.toggle("is-cipher", on);
+          });
         }
-        set(Math.max(3, Math.min(97, ((e.clientX - r.left) / r.width) * 100)));
+        if (t < 480 + letters.length * 75) return requestAnimationFrame(frame);
+        letters.forEach((l, i) => {
+          l.textContent = word[i];
+          l.className = "";
+          l.style.width = "";
+        });
+        el.classList.remove("is-playing");
       };
-      const release = () => {
-        clearTimeout(timer);
-        demo.classList.remove("is-held", "is-tracking");
-        set(REST);
+      requestAnimationFrame(frame);
+    };
+    doc.querySelectorAll(".product-row").forEach((row, i) => {
+      const el = row.querySelector("[data-fx]");
+      const play = () => {
+        if (!el.dataset.fx || el.classList.contains("is-playing")) return;
+        el.classList.add("is-playing");
+        if (el.dataset.fx === "cipher") cipher(el);
       };
-      link.addEventListener("pointerdown", (e) => {
-        startX = e.clientX;
-        dragged = false;
-      });
-      link.addEventListener("pointermove", (e) => {
-        if (e.pointerType !== "mouse" && !dragged && Math.abs(e.clientX - startX) < 8) return;
-        if (e.pointerType !== "mouse") dragged = true;
-        follow(e);
-      });
-      link.addEventListener("pointerleave", release);
-      link.addEventListener("pointercancel", release);
-      // a swipe moves the line; only a tap opens the product
-      link.addEventListener("click", (e) => {
-        if (dragged) e.preventDefault();
-        dragged = false;
-      });
-      if (reduceMotion.matches || !("IntersectionObserver" in window)) return set(REST);
-      // the first time it is seen, the line sweeps in from the right
-      set(100);
+      el.addEventListener("animationend", () => el.classList.remove("is-playing"));
+      row.addEventListener("pointerenter", (e) => e.pointerType === "mouse" && play());
+      row.addEventListener("focus", () => row.matches(":focus-visible") && play());
       const io = new IntersectionObserver(([entry]) => {
         if (!entry.isIntersecting) return;
         io.disconnect();
-        setTimeout(() => demo.classList.contains("is-held") || set(REST), 350 + i * 180);
-      }, { threshold: 0.5 });
-      io.observe(demo);
+        setTimeout(play, 500 + i * 260);
+      }, { threshold: 0.9 });
+      io.observe(row);
     });
   }
 
@@ -4317,7 +4242,7 @@ const CONFIG = {
   initParallax();
   initMarquee();
   initShowcase();
-  initDemos();
+  initProductNames();
   initHero();
   initForm();
   initAccount();

@@ -153,8 +153,9 @@ const CONFIG = {
     },
     about: {
       label: "About",
-      // The scroll-lit manifesto. Wrap words in *asterisks* to make them the red accent.
-      manifesto: "We build. We *teach.*",
+      // The two halves of the logo. Wrap words in *asterisks* to make them the red accent.
+      build: { title: "We build.", text: "Our own products, designed and shipped in-house.", cta: "Products", href: "products.html" },
+      teach: { title: "We *teach.*", text: "The craft behind them, taught through {institute}.", cta: "Training", href: "institute.html" },
       // kept for search engines and screen readers that skip the animation
       statement: "We build *deep* tech, and teach it.",
       body: "Our own products, designed and shipped in-house. The craft behind them, taught through {institute}.",
@@ -3829,82 +3830,30 @@ const CONFIG = {
     });
   }
 
-  /* ---------- home: the scroll-lit manifesto, read aloud by the mascot ---------- */
-  function initManifesto() {
-    const sec = doc.querySelector("[data-manifesto]");
-    if (!sec) return;
-    const text = sec.querySelector("[data-manifesto-text]");
-    const reader = sec.querySelector(".manifesto__reader");
-    const bar = sec.querySelector(".manifesto__bar span");
-    const words = [];
-    text.textContent = "";
-    String(tpl(C.home.about.manifesto)).split(/(\*[^*]+\*)/).forEach((part) => {
-      if (!part) return;
-      const accent = /^\*[^*]+\*$/.test(part);
-      // One span per letter (kept inside its word so words never break); the reader walks letter by letter.
-      (accent ? part.slice(1, -1) : part).split(/(\s+)/).forEach((w) => {
-        if (!w) return;
-        if (/^\s+$/.test(w)) return void text.append(" ");
-        const word = h("span", { class: "mword", "aria-hidden": "true" });
-        [...w].forEach((ch) => {
-          const span = h("span", { class: "mw" + (accent ? " mw--accent" : ""), text: ch });
-          words.push(span);
-          word.append(span);
-        });
-        text.append(word);
-      });
-    });
-    text.setAttribute("aria-label", String(tpl(C.home.about.manifesto)).replace(/\*/g, ""));
-    text.setAttribute("data-lit", "0");
-    if (reduceMotion.matches || !words.length || !reader) {
-      words.forEach((w) => w.classList.add("is-lit"));
-      if (reader) reader.hidden = true;
-      return;
-    }
-    sec.classList.add("is-live");
-    text.append(reader); // the reader walks along inside the text block
-    if (!reader.querySelector(".mascot-hi")) reader.append(mascot("mascot-hi--reader"));
-    const hi = reader.querySelector(".mascot-hi");
-    let last = -1;
-    let ticking = false;
-    const place = (i) => {
-      const w = words[Math.max(0, Math.min(words.length - 1, i))];
-      // stand just after the last lit word, feet on its baseline
-      reader.style.transform = `translate3d(${(w.offsetLeft + w.offsetWidth).toFixed(1)}px, ${(w.offsetTop + w.offsetHeight).toFixed(1)}px, 0)`;
-    };
+  /* ---------- home: About. The two halves of the logo slide together as the section scrolls in ---------- */
+  function initHalves() {
+    const sec = doc.querySelector("[data-halves]");
+    if (!sec || reduceMotion.matches) return;
+    const mark = sec.querySelector(".halves__mark");
+    let raf = 0, near = false;
     const update = () => {
-      ticking = false;
-      const r = sec.getBoundingClientRect();
-      const run = sec.offsetHeight - window.innerHeight;
-      const p = Math.min(1, Math.max(0, -r.top / (run || 1)));
-      const lit = Math.min(words.length, Math.round(p * (words.length + 3)));
-      if (bar) bar.style.transform = `scaleX(${p.toFixed(4)})`;
-      if (lit === last) return;
-      words.forEach((w, i) => {
-        w.classList.toggle("is-lit", i < lit);
-        w.classList.toggle("is-head", i === lit - 1 && lit < words.length);
-      });
-      place(lit - 1);
-      reader.classList.remove("is-hop");
-      void reader.offsetWidth;
-      reader.classList.add("is-hop");
-      const done = lit >= words.length;
-      if (done && !hi.classList.contains("is-waving")) hi.classList.add("is-waving");
-      if (!done) hi.classList.remove("is-waving");
-      last = lit;
+      raf = 0;
+      const r = mark.getBoundingClientRect();
+      const vh = window.innerHeight;
+      // starts as the logo comes into view, meets when its middle is a little below the middle of the screen
+      const p = Math.min(1, Math.max(0, (vh - r.top) / (vh * 0.42 + r.height / 2)));
+      sec.style.setProperty("--apart", Math.pow(1 - p, 1.6).toFixed(4));
+      sec.classList.toggle("is-joined", p === 1);
     };
-    const onScroll = () => {
-      if (!ticking) {
-        ticking = true;
-        requestAnimationFrame(update);
-      }
+    const kick = () => {
+      if (near && !raf) raf = requestAnimationFrame(update);
     };
-    window.addEventListener("scroll", onScroll, { passive: true });
-    window.addEventListener("resize", () => {
-      last = -1;
-      onScroll();
-    });
-    if (doc.fonts && doc.fonts.ready) doc.fonts.ready.then(() => ((last = -1), update()));
+    new IntersectionObserver(([entry]) => {
+      near = entry.isIntersecting;
+      kick();
+    }, { rootMargin: "20% 0px" }).observe(sec);
+    window.addEventListener("scroll", kick, { passive: true });
+    window.addEventListener("resize", kick);
     update();
   }
 
@@ -4246,7 +4195,7 @@ const CONFIG = {
   addMarks();
   initDepth();
   initMascotSlots();
-  initManifesto();
+  initHalves();
   initPasses();
   initTilt();
   initUnfold();

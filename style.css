@@ -4205,14 +4205,17 @@ body[data-page] .footer__cta-side .button:hover, body[data-page] .footer__cta-si
 
 /* ---------- 02 Products: three names, one small move each ---------- */
 @property --scan { syntax: "<percentage>"; inherits: true; initial-value: 100%; }
-.showcase { padding-block: clamp(44px, 4.4vw, 68px); }
-.showcase .showcase__head { align-items: center; margin-bottom: clamp(10px, 1.4vw, 20px); }
-.showcase__names > li + li { border-top: 1px solid var(--hair); }
-.product-row { display: grid; grid-template-columns: 1fr auto 44px; align-items: center; gap: clamp(14px, 2vw, 32px); padding-block: clamp(10px, 1.15vw, 18px); color: var(--ink); text-decoration: none; transition: opacity 0.5s var(--ease-soft); }
-.product-row__name { position: relative; justify-self: start; font-size: clamp(50px, 7.4vw, 112px); line-height: 1.06; letter-spacing: -0.03em; white-space: nowrap; transition: transform 0.9s var(--ease); }
+.showcase { padding-block: clamp(28px, 2.6vw, 40px) clamp(40px, 3.6vw, 56px); }
+.showcase .showcase__head { align-items: center; margin-bottom: clamp(14px, 1.5vw, 22px); }
+/* one slim strip: the three names side by side */
+.showcase__names { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.showcase__names > li + li { border-left: 1px solid var(--hair); }
+.product-row { display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 10px 16px; padding: 2px clamp(18px, 2.4vw, 40px) 4px; color: var(--ink); text-decoration: none; transition: opacity 0.5s var(--ease-soft); }
+.showcase__names > li:first-child .product-row { padding-left: 0; }
+.product-row__name { position: relative; grid-column: 1 / -1; justify-self: start; font-size: clamp(42px, 5.5vw, 84px); line-height: 1.06; letter-spacing: -0.03em; white-space: nowrap; }
 .product-row__status { font-size: 12px; color: var(--ink-mute); }
 .product-row__status.is-live { color: var(--red); }
-.product-row .arrow { width: 40px; }
+.product-row .arrow { width: 32px; }
 /* Elements */
 .fx-cipher > span { display: inline-block; text-align: center; white-space: nowrap; }
 .fx-cipher > .is-cipher { color: var(--red); }
@@ -4229,19 +4232,23 @@ body[data-page] .footer__cta-side .button:hover, body[data-page] .footer__cta-si
 @keyframes name-ghost { 0% { --scan: 0%; } 42%, 56% { --scan: 100%; } 100% { --scan: 0%; } }
 @media (hover: hover) {
   .showcase__names:has(.product-row:hover) .product-row:not(:hover) { opacity: 0.28; }
-  .product-row:hover .product-row__name { transform: translateX(clamp(6px, 1vw, 16px)); }
   .product-row:hover .arrow { color: var(--red); transform: translateX(4px); }
 }
 @media (max-width: 860px) {
   .showcase .showcase__head { flex-direction: row; }
   .showcase .showcase__head .label-num { display: none; }
-  .product-row { grid-template-columns: 1fr auto; }
-  .product-row .arrow { display: none; }
+  .product-row { padding-inline: 18px; }
 }
 @media (max-width: 560px) {
   .showcase__head .cta { gap: 10px; white-space: nowrap; font-size: 11px; letter-spacing: 0.1em; }
   .showcase__head .cta .arrow { width: 24px; }
+  .showcase .showcase__head { margin-bottom: 4px; }
+  .showcase__names { grid-template-columns: minmax(0, 1fr); }
+  .showcase__names > li + li { border-left: 0; border-top: 1px solid var(--hair); }
+  .product-row { grid-template-columns: 1fr auto; padding: 5px 0; }
+  .product-row__name { grid-column: auto; font-size: 38px; line-height: 1.16; }
   .product-row__status { font-size: 11px; letter-spacing: 0.14em; }
+  .product-row .arrow { display: none; }
 }
 
 /* ---------- Light / dark switch: a hairline pill whose sun slides across and becomes a moon ---------- */

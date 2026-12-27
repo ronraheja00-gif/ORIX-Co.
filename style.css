@@ -2849,7 +2849,7 @@ a.button { text-decoration: none; }
 .mascot-hi--pay { margin-top: 24px; }
 
 /* =====================================================================
-   Detail pass: watermarks, grain, progress, spotlights, ticker, mascot life
+   Detail pass: watermarks, grain, progress, spotlights, mascot life
    ===================================================================== */
 
 /* ---------- watermarks ---------- */
@@ -2957,50 +2957,6 @@ a.button { text-decoration: none; }
 .spot:hover > .spot__ticks { opacity: 1; inset: 10px; }
 .works li .spot__ticks, .passes__tab .spot__ticks, .stat .spot__ticks { display: none; }
 
-/* ---------- ticker: two crossing bands ---------- */
-.ticker {
-  position: relative;
-  z-index: 2;
-  height: clamp(150px, 15vw, 220px);
-  margin-block: 0;
-  background: var(--ivory);
-  pointer-events: none;
-  overflow: clip;
-}
-.ticker__band {
-  position: absolute;
-  left: -5%;
-  right: -5%;
-  top: 50%;
-  padding: 14px 0;
-  overflow: hidden;
-  white-space: nowrap;
-  box-shadow: var(--shadow-2);
-}
-.ticker__band--red { background: var(--red); color: var(--white); transform: translateY(-50%) rotate(-3deg); }
-.ticker__band--ink { background: var(--ink); color: var(--white); transform: translateY(-50%) rotate(2.2deg); opacity: 0.96; }
-.ticker__track { display: inline-flex; animation: ticker 38s linear infinite; }
-.ticker__band--ink .ticker__track { animation-direction: reverse; animation-duration: 46s; }
-.ticker__run { display: inline-flex; align-items: center; gap: 28px; padding-right: 28px; }
-.ticker__word { font-size: clamp(18px, 2vw, 28px); letter-spacing: 0.14em; text-transform: uppercase; }
-.ticker__band--ink .ticker__word { font-style: italic; text-transform: none; letter-spacing: 0.02em; }
-.ticker__star { font-size: 14px; opacity: 0.7; }
-@keyframes ticker { to { transform: translateX(-50%); } }
-.mascot-hi--runner {
-  --m: 34px;
-  position: absolute;
-  top: calc(50% - 46px);
-  left: -60px;
-  z-index: 3;
-  animation: runner 14s linear infinite;
-}
-.mascot-hi--runner svg { animation: walk-bounce 0.32s ease-in-out infinite alternate; }
-@keyframes runner {
-  from { left: -60px; transform: translateY(calc(-3deg * 0)) rotate(-3deg); top: calc(50% - 46px + 30px); }
-  to { left: calc(100% + 60px); top: calc(50% - 46px - 36px); }
-}
-@media (max-width: 560px) { .ticker__band { padding: 10px 0; } .mascot-hi--runner { --m: 26px; } }
-
 /* ---------- mascot life ---------- */
 .mascot-hi { cursor: pointer; -webkit-tap-highlight-color: transparent; }
 .mascot-hi svg { rotate: var(--lean, 0deg); translate: 0 var(--peek, 0%); transition: rotate 0.5s var(--ease), translate 0.5s var(--ease); }
@@ -3067,13 +3023,7 @@ a.button { text-decoration: none; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .grain, .ticker__track, .mascot-hi--runner, .mascot-hi--runner svg { animation: none; }
-  .mascot-hi--runner { display: none; }
-}
-.mascot-hi--runner { filter: brightness(0) invert(1) drop-shadow(0 2px 0 rgba(0, 0, 0, 0.25)); rotate: -3deg; animation-name: runner2; }
-@keyframes runner2 {
-  from { left: -6%; top: calc(50% - 22px + 2.9vw); }
-  to { left: 104%; top: calc(50% - 22px - 2.9vw); }
+  .grain { animation: none; }
 }
 .join .pass .mascot-hi::after { color: var(--ink-mute); }
 .is-idle .mascot-hi::after { content: "z z"; font-weight: 400; letter-spacing: 0.1em; }
@@ -4329,7 +4279,7 @@ html[data-theme="dark"] {
   --shade: rgba(244, 240, 233, 0.03);
   background: #141311;
 }
-[data-theme="dark"] :is(.section--dark, .is-ink, .join, .site-footer, .flagship__dark, .visual, .os-card__panel, .inst-feature__panel, .inst-feature__plate, .course__player, .course__poster, .aicard__poster, .cert, .win, .ticker__band--ink, .pass, .pay__qr, .st-paper, .award, .letter, .mascot-hi__bubble) {
+[data-theme="dark"] :is(.section--dark, .is-ink, .join, .site-footer, .flagship__dark, .visual, .os-card__panel, .inst-feature__panel, .inst-feature__plate, .course__player, .course__poster, .aicard__poster, .cert, .win, .pass, .pay__qr, .st-paper, .award, .letter, .mascot-hi__bubble) {
   color-scheme: light;
   --white: #FFFFFF; --ivory: #FAF8F5; --stone: #F1ECE5; --ink: #0A0A0A; --ink-soft: #4B4844; --ink-mute: #6A6661;
   --hair: rgba(10, 10, 10, 0.12); --hair-strong: rgba(10, 10, 10, 0.28);
@@ -4343,7 +4293,6 @@ html[data-theme="dark"] {
 [data-theme="dark"] .hero:not(.is-ink) .hero__trace path { stroke: rgba(244, 240, 233, 0.09); }
 [data-theme="dark"] .hero:not(.is-ink) .hero__trace .trace-fill { fill: rgba(244, 240, 233, 0.025); stroke: none; }
 [data-theme="dark"] .hero.is-ink + .products { background: #0A0A0A; }
-[data-theme="dark"] .ticker__band--red { --red: #CC111A; color: #FFFFFF; }
 [data-theme="dark"] .pass, [data-theme="dark"] .mascot-hi__bubble { --red: #CC111A; }
 [data-theme="dark"] .showcase::before { background: radial-gradient(50% 60% at 85% 20%, rgba(244, 240, 233, 0.045), transparent 70%); }
 /* logos in the strips and next to the lectures turn white */

@@ -39,9 +39,6 @@ const CONFIG = {
   // Phone view: long sections are folded behind this button.
   FOLD: { more: "View details", less: "Show less" },
 
-  // The scrolling band between sections.
-  ticker: ["Elements", "High tech", "Netherite", "Deep tech", "Phantom", "Real products", "{institute}", "Real skills"],
-
   meta: {
     home: {
       title: "{name} — Quiet, considered technology",
@@ -1546,9 +1543,7 @@ const CONFIG = {
       const items = C.products.items;
       const flag = items.find((p) => p.flagship) || items[0];
       const rest = items.filter((p) => p !== flag);
-      const band = h("div", { class: "ticker", "aria-hidden": "true" });
-      renderers.ticker(band);
-      el.replaceChildren(flagship(flag, items.indexOf(flag)), band, ...(rest.length ? [moreProducts(rest, 1)] : []));
+      el.replaceChildren(flagship(flag, items.indexOf(flag)), ...(rest.length ? [moreProducts(rest, 1)] : []));
       el.querySelectorAll(".flagship__dark").forEach((n) => n.setAttribute("data-wm", "grid"));
       el.querySelectorAll(".more").forEach((n) => n.setAttribute("data-wm", "mark"));
     },
@@ -1656,16 +1651,6 @@ const CONFIG = {
         ...(F.ai ? [aiSection(F.ai)] : [])
       );
     },
-    // Two crossing bands of words, with a mascot running along the red one.
-    ticker(el) {
-      const words = (C.ticker || []).map((w) => tpl(w));
-      const strip = (cls, list) => {
-        const run = () => h("span", { class: "ticker__run" }, list.flatMap((w) => [h("span", { class: "ticker__word", text: w }), h("span", { class: "ticker__star", text: "✦" })]));
-        return h("div", { class: `ticker__band ${cls}` }, [h("div", { class: "ticker__track" }, [run(), run()])]);
-      };
-      el.replaceChildren(strip("ticker__band--ink", words.slice().reverse()), strip("ticker__band--red", words), mascot("mascot-hi--runner"));
-    },
-
     "product-jump"(el) {
       el.replaceChildren(
         ...C.products.items.map((p, i) =>

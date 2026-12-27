@@ -2603,7 +2603,7 @@ const CONFIG = {
       p("award__course", course),
       p("award__line", K.detail),
       h("div", { class: "award__foot" }, [
-        h("div", { class: "award__sign" }, [art("sign", "signature.svg", 410, 164), p("", K.sign), p("", "{institute}")]),
+        h("div", { class: "award__sign" }, [art("sign", "signature.svg", 410, 168), p("", K.sign), p("", "{institute}")]),
         h("div", { class: "award__check" }, [art("award__qr", "certificate-qr.svg", 33, 33), h("div", null, [p("", K.scan), p("", K.id)])]),
       ]),
       art("award__tower", "tower.svg", 264, 880),
@@ -2619,7 +2619,7 @@ const CONFIG = {
       ...L.body.map((t) => p("", t)),
       h("ul", { class: "letter__rows" }, L.rows.map((t) => h("li", { text: tpl(t) }))),
       p("", L.bye),
-      h("div", { class: "letter__sign" }, [h("div", null, [art("sign", "signature.svg", 410, 164), p("", L.from)]), p("", L.accept)]),
+      h("div", { class: "letter__sign" }, [h("div", null, [art("sign", "signature.svg", 410, 168), p("", L.from)]), p("", L.accept)]),
     ]);
     const tag = () => h("span", { class: "receive__sample", "aria-hidden": "true", text: tpl(R.sample) });
     return h("section", { class: "receive", "aria-labelledby": "receive-title", "data-reveal": "" }, [

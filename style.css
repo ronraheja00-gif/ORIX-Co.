@@ -4275,8 +4275,8 @@ body[data-page] .footer__cta-side .button:hover, body[data-page] .footer__cta-si
 .award__course { margin-top: 0.5cqw; font-size: 3.7cqw; }
 .award__course + .award__line { margin-top: 0.7cqw; }
 .award__foot { margin-top: auto; display: flex; justify-content: space-between; align-items: flex-end; gap: 4cqw; font-size: 1.8cqw; color: #4B4844; }
-.award__sign { width: 27cqw; }
-.award__sign .sign { width: 23cqw; height: auto; margin: 0 0 -0.6cqw 1cqw; }
+.award__sign { width: 23cqw; }
+.award__sign .sign { width: 13cqw; height: auto; margin: 0 0 0.2cqw 0.6cqw; }
 .award__sign .sign + p { padding-top: 1cqw; border-top: 1px solid rgba(15, 30, 45, 0.5); }
 .award__check { display: flex; align-items: flex-end; gap: 1.3cqw; }
 .award__qr { width: 7.4cqw; height: 7.4cqw; }
@@ -4291,7 +4291,7 @@ body[data-page] .footer__cta-side .button:hover, body[data-page] .footer__cta-si
 .letter__rows { margin-block: 1cqw; border-top: 1px solid rgba(0, 0, 0, 0.22); }
 .letter__rows li { padding: 1.5cqw 0; border-bottom: 1px solid rgba(0, 0, 0, 0.22); }
 .letter__sign { margin-top: auto; display: grid; align-items: end; grid-template-columns: 1fr 1fr; gap: 8cqw; }
-.letter__sign .sign { width: 34cqw; height: auto; margin: 0 0 -1cqw 0; }
+.letter__sign .sign { width: 20cqw; height: auto; margin: 0 0 0.4cqw 1cqw; }
 .letter__sign p { padding-top: 1.4cqw; border-top: 1px solid rgba(0, 0, 0, 0.5); }
 @media (max-width: 1100px) {
   .receive { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); }

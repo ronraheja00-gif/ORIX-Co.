@@ -4254,9 +4254,11 @@ body[data-page] .footer__cta-side .button:hover, body[data-page] .footer__cta-si
 @media (max-width: 370px) { .showcase__head .cta .arrow { display: none; } }
 
 /* ---------- course page: what you'll receive (sample certificate and offer letter) ---------- */
-.receive { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1.98fr) minmax(0, 1.03fr); align-items: center; gap: clamp(20px, 2.4vw, 36px); padding: clamp(24px, 2.6vw, 40px); background: var(--stone); border-radius: 14px; }
+.receive { position: relative; grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1.98fr) minmax(0, 1.03fr); align-items: center; gap: clamp(20px, 2.4vw, 36px); padding: clamp(24px, 2.6vw, 40px); background: var(--stone); border-radius: 14px; }
 .receive__title { margin-top: 14px; font-weight: 400; font-size: clamp(30px, 2.9vw, 42px); line-height: 1.08; letter-spacing: -0.02em; }
 .receive__title .accent { font-style: italic; color: var(--red); }
+.receive > .peeker { --m: 64px; }
+.courses__list > .receive { margin-top: 84px; }
 .receive__lede { margin-top: 16px; max-width: 24em; font-size: 17px; line-height: 1.5; color: var(--ink-soft); }
 .receive__item { margin: 0; align-self: start; }
 .receive__item figcaption { margin-top: 18px; padding-right: 76px; }
@@ -4304,9 +4306,11 @@ body[data-page] .footer__cta-side .button:hover, body[data-page] .footer__cta-si
 }
 @media (max-width: 640px) {
   .receive { grid-template-columns: minmax(0, 1fr); gap: 16px; padding: 22px 16px; }
-  .receive__item + .receive__item { width: 78%; }
+  .receive > .peeker { --m: 52px; }
+  .receive__item + .receive__item { display: grid; grid-template-columns: 1.08fr 1fr; gap: 14px; align-items: center; }
+  .receive__item figcaption p { font-size: 15px; }
   .receive__item figcaption { margin-top: 14px; padding-right: 0; }
-  .receive__item + .receive__item { margin-top: 8px; }
+  .receive__item + .receive__item figcaption { margin-top: 0; }
 }
 
 /* ---------- Light / dark switch: a hairline pill whose sun slides across and becomes a moon ---------- */

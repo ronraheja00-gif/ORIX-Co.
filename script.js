@@ -77,7 +77,8 @@ const CONFIG = {
   coursePage: {
     back: "← All trainings",
     syllabus: "What you'll learn",
-    // The "what you'll receive" band under the video and Buy button. Shown on courses with `receive: true`.
+    // The "what you'll receive" band under the video and Buy button, and under the course on institute.html.
+    // Shown for courses with `receive: true`.
     receive: {
       label: "When you finish",
       title: "What you'll *receive.*",
@@ -1557,7 +1558,7 @@ const CONFIG = {
       const items = C.institute.courses.items;
       const soon = items.filter((c) => c.soon);
       el.replaceChildren(
-        ...items.filter((c) => !c.soon).map((c) => courseArticle(c, "card")),
+        ...items.filter((c) => !c.soon).flatMap((c) => [courseArticle(c, "card"), c.receive ? receiveBand(c) : null].filter(Boolean)),
         ...(soon.length ? [h("div", { class: "soons" }, soon.map(soonCard))] : [])
       );
     },
@@ -2641,6 +2642,7 @@ const CONFIG = {
           h("figcaption", null, [h("h3", { text: tpl(R.items[i].title) }), p("", R.items[i].text)]),
         ])
       ),
+      peeker("peeker--right"),
     ]);
   }
 

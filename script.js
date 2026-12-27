@@ -88,13 +88,16 @@ const CONFIG = {
         { title: "Certificate of Completion", text: "From {institute}, with its own ID that anyone can check online." },
         { title: "Internship offer letter", text: "From {name}, with your role, dates and terms." },
       ],
-      certificate: { line: "This certifies that", completed: "has completed", detail: "ten weekly lessons and every quiz", sign: "Authorised signatory", id: "Certificate ID" },
+      certificate: { line: "This certifies that", completed: "has successfully completed", detail: "including ten weekly lessons and a quiz after each one.", sign: "Authorised signatory", id: "Certificate ID", scan: "Scan to verify" },
       letter: {
-        title: "Offer of Internship",
+        title: "Internship Offer Letter",
+        ref: "Ref. no.",
         hello: "Dear Your Name,",
-        body: ["Congratulations on completing {course}.", "We are pleased to offer you an internship with {name}, on the terms below."],
-        rows: ["Role", "Start date", "Length", "Terms"],
-        bye: "Welcome to the team.",
+        body: ["Congratulations on completing your training. We are pleased to offer you an internship at {name}:"],
+        rows: ["Role", "Start date", "Duration", "Terms"],
+        bye: "To accept, please sign and return a copy of this letter.",
+        from: "For {name}",
+        accept: "Accepted by",
       },
     },
     // "at a glance" under the course poster; {weeks} is the number of weeks
@@ -1110,7 +1113,7 @@ const CONFIG = {
     const found = [];
     while (walk.nextNode()) {
       const n = walk.currentNode;
-      if (n.data.includes(name) && !n.parentElement.closest(".brand, .footer__mark, .hero__title, .orix, svg, script, style, noscript, option, title")) found.push(n);
+      if (n.data.includes(name) && !n.parentElement.closest(".brand, .letter, .footer__mark, .hero__title, .orix, svg, script, style, noscript, option, title")) found.push(n);
     }
     found.forEach((n) => {
       const parts = n.data.split(name);
@@ -2589,30 +2592,33 @@ const CONFIG = {
     const p = (cls, text) => h("p", { class: cls, text: tpl(text, { course }) });
     const title = h("h2", { class: "receive__title" });
     setRich(title, tpl(R.title));
+    const art = (cls, src, width, height) => h("img", { class: cls, src: `assets/institute/${src}`, alt: "", width, height, loading: "lazy", decoding: "async" });
     const certificate = h("div", { class: "award", "aria-hidden": "true" }, [
-      h("div", { class: "award__page" }, [
-        h("img", { class: "award__crest", src: "assets/institute/adore-crest.webp", alt: "", width: 584, height: 355, loading: "lazy", decoding: "async" }),
-        p("award__org", "{institute}"),
-        p("award__title", C.institute.certificate.title),
-        p("award__line", K.line),
-        p("award__name", R.name),
-        p("award__line", K.completed),
-        p("award__course", course),
-        p("award__detail", K.detail),
-        h("div", { class: "award__foot" }, [p("", R.date), p("", K.sign), p("", K.id)]),
+      h("div", { class: "award__head" }, [art("award__crest", "adore-crest.webp", 584, 355), p("", "{institute}")]),
+      p("award__title", C.institute.certificate.title),
+      p("award__line", K.line),
+      p("award__name", R.name),
+      p("award__line", K.completed),
+      p("award__course", course),
+      p("award__line", K.detail),
+      h("div", { class: "award__foot" }, [
+        h("div", { class: "award__sign" }, [p("", K.sign), p("", "{institute}")]),
+        h("div", { class: "award__check" }, [art("award__qr", "certificate-qr.svg", 33, 33), h("div", null, [p("", K.scan), p("", K.id)])]),
       ]),
+      art("award__tower", "tower.svg", 264, 880),
     ]);
-    const head = h("div", { class: "letter__head" }, [h("span", { class: "letter__brand", text: tpl("{name}") }), h("span", { text: tpl(R.date) })]);
+    const brand = h("p", { class: "letter__brand" });
+    brand.innerHTML = '<svg viewBox="0 0 370 530" focusable="false"><path d="M0 4 43 110 184 221 327 110 369 4V144L184 287 0 144Z"/><path d="M0 170 163 293 133 330 52 267Z"/><path d="M369 166 315 266 234 333V485L184 528 134 485V331L184 307Z"/><path d="M134 331 184 307V528L134 485Z"/></svg>';
+    brand.append(tpl("{name}"));
     const letter = h("div", { class: "letter", "aria-hidden": "true" }, [
-      h("div", { class: "letter__page" }, [
-        head,
-        p("letter__title", L.title),
-        p("", L.hello),
-        ...L.body.map((t) => p("", t)),
-        h("ul", { class: "letter__rows" }, L.rows.map((t) => h("li", { text: tpl(t) }))),
-        p("", L.bye),
-        h("div", { class: "letter__sign" }, [p("", K.sign), p("", "{name}")]),
-      ]),
+      h("div", { class: "letter__head" }, [brand, p("", "{email}")]),
+      h("div", { class: "letter__meta" }, [p("", L.ref), p("", R.date)]),
+      p("letter__title", L.title),
+      p("", L.hello),
+      ...L.body.map((t) => p("", t)),
+      h("ul", { class: "letter__rows" }, L.rows.map((t) => h("li", { text: tpl(t) }))),
+      p("", L.bye),
+      h("div", { class: "letter__sign" }, [p("", L.from), p("", L.accept)]),
     ]);
     const tag = () => h("span", { class: "receive__sample", "aria-hidden": "true", text: tpl(R.sample) });
     return h("section", { class: "receive", "aria-labelledby": "receive-title", "data-reveal": "" }, [

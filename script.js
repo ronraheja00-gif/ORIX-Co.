@@ -91,14 +91,16 @@ const CONFIG = {
       ],
       certificate: { line: "This certifies that", completed: "has successfully completed", detail: "including ten weekly lessons and a quiz after each one.", sign: "Authorised signatory", id: "Certificate ID", scan: "Scan to verify" },
       letter: {
-        title: "Internship Offer Letter",
-        ref: "Ref. no.",
+        date: "Date:",
+        ref: "Ref:",
+        subject: "Offer of internship",
         hello: "Dear Your Name,",
-        body: ["Congratulations on completing your training. We are pleased to offer you an internship at {name}:"],
-        rows: ["Role", "Start date", "Duration", "Terms"],
-        bye: "To accept, please sign and return a copy of this letter.",
-        from: "For {name}",
-        accept: "Accepted by",
+        body: "Congratulations on completing {course}. We are pleased to offer you an internship with {name}, as set out below.",
+        rows: [["Role", "Python Intern"], ["Start date", "Agreed with you"], ["Duration", "Agreed with you"]],
+        more: "Your work and full terms are set out on the next page. To accept, please sign below and return a copy of this letter.",
+        bye: "Yours sincerely,",
+        from: ["Authorised signatory", "{name}"],
+        accept: ["Accepted by", "Name and date"],
       },
     },
     // "at a glance" under the course poster; {weeks} is the number of weeks
@@ -2612,14 +2614,19 @@ const CONFIG = {
     brand.innerHTML = '<svg viewBox="0 0 370 530" focusable="false"><path d="M0 4 43 110 184 221 327 110 369 4V144L184 287 0 144Z"/><path d="M0 170 163 293 133 330 52 267Z"/><path d="M369 166 315 266 234 333V485L184 528 134 485V331L184 307Z"/><path d="M134 331 184 307V528L134 485Z"/></svg>';
     brand.append(tpl("{name}"));
     const letter = h("div", { class: "letter", "aria-hidden": "true" }, [
-      h("div", { class: "letter__head" }, [brand, p("", "{email}")]),
-      h("div", { class: "letter__meta" }, [p("", L.ref), p("", R.date)]),
-      p("letter__title", L.title),
+      brand,
+      h("div", { class: "letter__meta" }, [p("", L.date), p("", L.ref)]),
+      p("letter__subject", L.subject),
       p("", L.hello),
-      ...L.body.map((t) => p("", t)),
-      h("ul", { class: "letter__rows" }, L.rows.map((t) => h("li", { text: tpl(t) }))),
-      p("", L.bye),
-      h("div", { class: "letter__sign" }, [h("div", null, [art("sign", "signature.svg", 410, 168), p("", L.from)]), p("", L.accept)]),
+      p("", L.body),
+      h("dl", { class: "letter__rows" }, L.rows.map(([k, v]) => h("div", null, [h("dt", { text: tpl(k) }), h("dd", { text: tpl(v) })]))),
+      p("", L.more),
+      p("letter__bye", L.bye),
+      h("div", { class: "letter__sign" }, [
+        h("div", null, [art("sign", "signature.svg", 410, 168), ...L.from.map((t) => p("", t))]),
+        h("div", null, L.accept.map((t) => p("", t))),
+      ]),
+      p("letter__foot", "{name}  ·  {email}"),
     ]);
     const tag = () => h("span", { class: "receive__sample", "aria-hidden": "true", text: tpl(R.sample) });
     return h("section", { class: "receive", "aria-labelledby": "receive-title", "data-reveal": "" }, [

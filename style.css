@@ -4282,17 +4282,22 @@ body[data-page] .footer__cta-side .button:hover, body[data-page] .footer__cta-si
 .award__qr { width: 7.4cqw; height: 7.4cqw; }
 .award__tower { position: absolute; right: 6cqw; top: 4.4cqw; bottom: 4.4cqw; height: calc(100% - 8.8cqw); width: auto; }
 /* the offer letter: company letterhead */
-.letter { aspect-ratio: 0.707; padding: 8cqw 9cqw 7.5cqw; display: flex; flex-direction: column; gap: 2.5cqw; font-size: 3.45cqw; line-height: 1.45; color: #161616; }
-.letter__head { display: flex; align-items: center; justify-content: space-between; padding-bottom: 4.4cqw; border-bottom: 0.5cqw solid #161616; color: #5C5853; }
-.letter__brand { display: flex; align-items: center; gap: 2.4cqw; font-size: 6.4cqw; line-height: 1; color: #161616; }
-.letter__brand svg { height: 9.4cqw; width: auto; fill: #CC111A; }
-.letter__meta { display: flex; justify-content: space-between; color: #5C5853; }
-.letter__title { margin-top: 3.4cqw; font-size: 7cqw; line-height: 1.15; letter-spacing: -0.01em; }
-.letter__rows { margin-block: 1cqw; border-top: 1px solid rgba(0, 0, 0, 0.22); }
-.letter__rows li { padding: 1.5cqw 0; border-bottom: 1px solid rgba(0, 0, 0, 0.22); }
-.letter__sign { margin-top: auto; display: grid; align-items: end; grid-template-columns: 1fr 1fr; gap: 8cqw; }
-.letter__sign .sign { width: 20cqw; height: auto; margin: 0 0 0.4cqw 1cqw; }
-.letter__sign p { padding-top: 1.4cqw; border-top: 1px solid rgba(0, 0, 0, 0.5); }
+.letter { aspect-ratio: 0.707; padding: 8cqw 10cqw 5cqw; display: flex; flex-direction: column; font-size: 3.15cqw; line-height: 1.5; color: #1C1B1A; }
+.letter__brand { display: flex; align-items: center; gap: 2.2cqw; padding-bottom: 5cqw; border-bottom: 1px solid #CC111A; font-size: 6cqw; line-height: 1; }
+.letter__brand svg { height: 8.6cqw; width: auto; fill: #CC111A; }
+.letter__meta { display: grid; grid-template-columns: 1fr 24cqw; margin-top: 4cqw; color: #5C5853; }
+.letter__subject { margin: 4.6cqw 0 3cqw; font-size: 5.2cqw; line-height: 1.2; }
+.letter__subject + p { margin-bottom: 2.2cqw; }
+.letter__rows { margin: 3.4cqw 0; padding: 1cqw 3.4cqw; background: #F3EFE9; }
+.letter__rows div { display: grid; grid-template-columns: 24cqw 1fr; padding: 1cqw 0; }
+.letter__rows dt { color: #5C5853; }
+.letter__rows dd { margin: 0; }
+.letter__bye { margin-top: 3cqw; }
+.letter__sign { display: grid; grid-template-columns: 1fr 1fr; align-items: end; gap: 9cqw; line-height: 1.4; }
+.letter__sign .sign { display: block; width: 18cqw; height: auto; margin: 1cqw 0 0.4cqw 1cqw; }
+.letter__sign p:first-of-type { padding-top: 1.3cqw; border-top: 1px solid rgba(0, 0, 0, 0.45); }
+.letter__sign p + p { color: #5C5853; }
+.letter__foot { margin-top: auto; text-align: center; font-size: 2.7cqw; color: #6A6661; white-space: pre; }
 @media (max-width: 1100px) {
   .receive { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); }
   .receive__text { grid-column: 1 / -1; }

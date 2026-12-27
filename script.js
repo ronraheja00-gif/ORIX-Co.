@@ -81,6 +81,7 @@ const CONFIG = {
     receive: {
       label: "When you finish",
       title: "What you'll *receive.*",
+      text: "Finish all ten weeks and pass every quiz to earn both.",
       sample: "Sample",
       name: "Your Name",
       date: "Date",
@@ -2602,7 +2603,7 @@ const CONFIG = {
       p("award__course", course),
       p("award__line", K.detail),
       h("div", { class: "award__foot" }, [
-        h("div", { class: "award__sign" }, [p("", K.sign), p("", "{institute}")]),
+        h("div", { class: "award__sign" }, [art("sign", "signature.svg", 410, 164), p("", K.sign), p("", "{institute}")]),
         h("div", { class: "award__check" }, [art("award__qr", "certificate-qr.svg", 33, 33), h("div", null, [p("", K.scan), p("", K.id)])]),
       ]),
       art("award__tower", "tower.svg", 264, 880),
@@ -2618,17 +2619,21 @@ const CONFIG = {
       ...L.body.map((t) => p("", t)),
       h("ul", { class: "letter__rows" }, L.rows.map((t) => h("li", { text: tpl(t) }))),
       p("", L.bye),
-      h("div", { class: "letter__sign" }, [p("", L.from), p("", L.accept)]),
+      h("div", { class: "letter__sign" }, [h("div", null, [art("sign", "signature.svg", 410, 164), p("", L.from)]), p("", L.accept)]),
     ]);
     const tag = () => h("span", { class: "receive__sample", "aria-hidden": "true", text: tpl(R.sample) });
     return h("section", { class: "receive", "aria-labelledby": "receive-title", "data-reveal": "" }, [
       h("div", { class: "receive__text" }, [
         p("eyebrow eyebrow--rule", R.label),
         ((title.id = "receive-title"), title),
-        h("ol", { class: "receive__list" }, R.items.map((it) => h("li", null, [h("h3", { text: tpl(it.title) }), p("", it.text)]))),
+        p("receive__lede", R.text),
       ]),
-      h("div", { class: "receive__doc receive__doc--certificate" }, [certificate, tag()]),
-      h("div", { class: "receive__doc receive__doc--letter" }, [letter, tag()]),
+      ...[certificate, letter].map((paper, i) =>
+        h("figure", { class: "receive__item" }, [
+          h("div", { class: "receive__doc" }, [paper, tag()]),
+          h("figcaption", null, [h("h3", { text: tpl(R.items[i].title) }), p("", R.items[i].text)]),
+        ])
+      ),
     ]);
   }
 

@@ -4254,13 +4254,14 @@ body[data-page] .footer__cta-side .button:hover, body[data-page] .footer__cta-si
 @media (max-width: 370px) { .showcase__head .cta .arrow { display: none; } }
 
 /* ---------- course page: what you'll receive (sample certificate and offer letter) ---------- */
-.receive { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1.18fr) minmax(0, 2fr) minmax(0, 1fr); align-items: center; gap: clamp(20px, 2.4vw, 36px); padding: clamp(24px, 2.6vw, 40px); background: var(--stone); border-radius: 14px; }
+.receive { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1.98fr) minmax(0, 1.03fr); align-items: center; gap: clamp(20px, 2.4vw, 36px); padding: clamp(24px, 2.6vw, 40px); background: var(--stone); border-radius: 14px; }
 .receive__title { margin-top: 14px; font-weight: 400; font-size: clamp(30px, 2.9vw, 42px); line-height: 1.08; letter-spacing: -0.02em; }
 .receive__title .accent { font-style: italic; color: var(--red); }
-.receive__list { margin-top: 22px; }
-.receive__list li { padding-block: 14px; border-top: 1px solid var(--hair); }
-.receive__list h3 { font-weight: 400; font-size: 20px; line-height: 1.25; }
-.receive__list p { margin-top: 4px; font-size: 16px; line-height: 1.45; color: var(--ink-soft); }
+.receive__lede { margin-top: 16px; max-width: 24em; font-size: 17px; line-height: 1.5; color: var(--ink-soft); }
+.receive__item { margin: 0; align-self: start; }
+.receive__item figcaption { margin-top: 18px; padding-right: 76px; }
+.receive__item h3 { font-weight: 400; font-size: 20px; line-height: 1.25; }
+.receive__item figcaption p { margin-top: 3px; font-size: 16px; line-height: 1.4; color: var(--ink-soft); }
 .receive__doc { position: relative; container-type: inline-size; }
 .receive__sample { position: absolute; right: 14px; bottom: -12px; padding: 3px 9px; border-radius: 99px; background: #0F1E2D; color: #FFF; font-size: 12px; line-height: 1.4; }
 .award, .letter { color: #0F1E2D; background: #FFFEFB; box-shadow: 0 18px 44px rgba(15, 30, 45, 0.18); }
@@ -4274,7 +4275,9 @@ body[data-page] .footer__cta-side .button:hover, body[data-page] .footer__cta-si
 .award__course { margin-top: 0.5cqw; font-size: 3.7cqw; }
 .award__course + .award__line { margin-top: 0.7cqw; }
 .award__foot { margin-top: auto; display: flex; justify-content: space-between; align-items: flex-end; gap: 4cqw; font-size: 1.8cqw; color: #4B4844; }
-.award__sign { width: 27cqw; padding-top: 1cqw; border-top: 1px solid rgba(15, 30, 45, 0.5); }
+.award__sign { width: 27cqw; }
+.award__sign .sign { width: 23cqw; height: auto; margin: 0 0 -1.3cqw 1cqw; }
+.award__sign .sign + p { padding-top: 1cqw; border-top: 1px solid rgba(15, 30, 45, 0.5); }
 .award__check { display: flex; align-items: flex-end; gap: 1.3cqw; }
 .award__qr { width: 7.4cqw; height: 7.4cqw; }
 .award__tower { position: absolute; right: 6cqw; top: 4.4cqw; bottom: 4.4cqw; height: calc(100% - 8.8cqw); width: auto; }
@@ -4287,19 +4290,18 @@ body[data-page] .footer__cta-side .button:hover, body[data-page] .footer__cta-si
 .letter__title { margin-top: 3.4cqw; font-size: 7cqw; line-height: 1.15; letter-spacing: -0.01em; }
 .letter__rows { margin-block: 1cqw; border-top: 1px solid rgba(0, 0, 0, 0.22); }
 .letter__rows li { padding: 1.5cqw 0; border-bottom: 1px solid rgba(0, 0, 0, 0.22); }
-.letter__sign { margin-top: auto; display: grid; grid-template-columns: 1fr 1fr; gap: 8cqw; }
+.letter__sign { margin-top: auto; display: grid; align-items: end; grid-template-columns: 1fr 1fr; gap: 8cqw; }
+.letter__sign .sign { width: 34cqw; height: auto; margin: 0 0 -2.2cqw 0; }
 .letter__sign p { padding-top: 1.4cqw; border-top: 1px solid rgba(0, 0, 0, 0.5); }
 @media (max-width: 1100px) {
   .receive { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); }
   .receive__text { grid-column: 1 / -1; }
-  .receive__list { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
 }
 @media (max-width: 640px) {
   .receive { grid-template-columns: minmax(0, 1fr); gap: 16px; padding: 22px 16px; }
-  .receive__list { grid-template-columns: 1fr; gap: 0; margin-top: 14px; }
-  .receive__list li { padding-block: 10px; }
-  .receive__doc--letter .letter { aspect-ratio: auto; height: 53cqw; padding-bottom: 0; overflow: hidden; }
-  .receive__list p { font-size: 15px; }
+  .receive__item + .receive__item { width: 78%; }
+  .receive__item figcaption { margin-top: 14px; padding-right: 0; }
+  .receive__item + .receive__item { margin-top: 8px; }
 }
 
 /* ---------- Light / dark switch: a hairline pill whose sun slides across and becomes a moon ---------- */

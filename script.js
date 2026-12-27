@@ -77,6 +77,26 @@ const CONFIG = {
   coursePage: {
     back: "← All trainings",
     syllabus: "What you'll learn",
+    // The "what you'll receive" band under the video and Buy button. Shown on courses with `receive: true`.
+    receive: {
+      label: "When you finish",
+      title: "What you'll *receive.*",
+      sample: "Sample",
+      name: "Your Name",
+      date: "Date",
+      items: [
+        { title: "Certificate of Completion", text: "From {institute}, with its own ID that anyone can check online." },
+        { title: "Internship offer letter", text: "From {name}, with your role, dates and terms." },
+      ],
+      certificate: { line: "This certifies that", completed: "has completed", detail: "ten weekly lessons and every quiz", sign: "Authorised signatory", id: "Certificate ID" },
+      letter: {
+        title: "Offer of Internship",
+        hello: "Dear Your Name,",
+        body: ["Congratulations on completing {course}.", "We are pleased to offer you an internship with {name}, on the terms below."],
+        rows: ["Role", "Start date", "Length", "Terms"],
+        bye: "Welcome to the team.",
+      },
+    },
     // "at a glance" under the course poster; {weeks} is the number of weeks
     facts: [
       ["{weeks} weeks", "One lecture a week, at your pace"],
@@ -466,6 +486,7 @@ const CONFIG = {
             "Lectures and materials: CS50's Introduction to Programming with Python by David J. Malan, Harvard University, licensed under CC BY-NC-SA 4.0. Adore Institute of Technology is not affiliated with or endorsed by Harvard University or CS50.",
           weeksLabel: "Ten weeks",
           // What finishing earns. Keep this true: change it if the arrangement changes.
+          receive: true,
           reward: "Finish all ten weeks and pass every quiz to earn your {institute} certificate and an internship.",
           rewardSmall: "Internship role, dates, length and terms are agreed with you when you finish. The certificate is issued by {institute}; it is not a Harvard University or CS50 certificate.",
           play: "Play the first lecture",
@@ -2517,6 +2538,7 @@ const CONFIG = {
           ),
         ])
       : null;
+    const receive = page && c.receive ? receiveBand(c) : null;
     const article = h(
       "article",
       { class: `course course--${mode}`, id: `course-${c.id}`, "aria-labelledby": `course-${c.id}-title`, "data-course": page ? c.id : null },
@@ -2540,6 +2562,7 @@ const CONFIG = {
             : c.access ? addonCard(c.access, page ? "page" : "card", c.page) : null,
           share,
         ]),
+        receive,
         weeks,
         h("p", { class: "course__credit", text: tpl(c.credit) }),
       ]
@@ -2555,6 +2578,52 @@ const CONFIG = {
       if (more) weeks.append(more);
     }
     return article;
+  }
+
+  // Sample certificate and offer letter. All sizes inside are in cqw, so each scales like a picture of paper.
+  function receiveBand(c) {
+    const R = C.coursePage.receive;
+    const K = R.certificate;
+    const L = R.letter;
+    const course = tpl(c.title);
+    const p = (cls, text) => h("p", { class: cls, text: tpl(text, { course }) });
+    const title = h("h2", { class: "receive__title" });
+    setRich(title, tpl(R.title));
+    const certificate = h("div", { class: "award", "aria-hidden": "true" }, [
+      h("div", { class: "award__page" }, [
+        h("img", { class: "award__crest", src: "assets/institute/adore-crest.webp", alt: "", width: 584, height: 355, loading: "lazy", decoding: "async" }),
+        p("award__org", "{institute}"),
+        p("award__title", C.institute.certificate.title),
+        p("award__line", K.line),
+        p("award__name", R.name),
+        p("award__line", K.completed),
+        p("award__course", course),
+        p("award__detail", K.detail),
+        h("div", { class: "award__foot" }, [p("", R.date), p("", K.sign), p("", K.id)]),
+      ]),
+    ]);
+    const head = h("div", { class: "letter__head" }, [h("span", { class: "letter__brand", text: tpl("{name}") }), h("span", { text: tpl(R.date) })]);
+    const letter = h("div", { class: "letter", "aria-hidden": "true" }, [
+      h("div", { class: "letter__page" }, [
+        head,
+        p("letter__title", L.title),
+        p("", L.hello),
+        ...L.body.map((t) => p("", t)),
+        h("ul", { class: "letter__rows" }, L.rows.map((t) => h("li", { text: tpl(t) }))),
+        p("", L.bye),
+        h("div", { class: "letter__sign" }, [p("", K.sign), p("", "{name}")]),
+      ]),
+    ]);
+    const tag = () => h("span", { class: "receive__sample", "aria-hidden": "true", text: tpl(R.sample) });
+    return h("section", { class: "receive", "aria-labelledby": "receive-title", "data-reveal": "" }, [
+      h("div", { class: "receive__text" }, [
+        p("eyebrow eyebrow--rule", R.label),
+        ((title.id = "receive-title"), title),
+        h("ol", { class: "receive__list" }, R.items.map((it) => h("li", null, [h("h3", { text: tpl(it.title) }), p("", it.text)]))),
+      ]),
+      h("div", { class: "receive__doc receive__doc--certificate" }, [certificate, tag()]),
+      h("div", { class: "receive__doc receive__doc--letter" }, [letter, tag()]),
+    ]);
   }
 
   // A mascot that peeps out from behind the top edge of a card, blinks, and ducks back in.

@@ -4253,6 +4253,55 @@ body[data-page] .footer__cta-side .button:hover, body[data-page] .footer__cta-si
 }
 @media (max-width: 370px) { .showcase__head .cta .arrow { display: none; } }
 
+/* ---------- course page: what you'll receive (sample certificate and offer letter) ---------- */
+.receive { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1.18fr) minmax(0, 2fr) minmax(0, 1fr); align-items: center; gap: clamp(20px, 2.4vw, 36px); padding: clamp(24px, 2.6vw, 40px); background: var(--stone); border-radius: 14px; }
+.receive__title { margin-top: 14px; font-weight: 400; font-size: clamp(30px, 2.9vw, 42px); line-height: 1.08; letter-spacing: -0.02em; }
+.receive__title .accent { font-style: italic; color: var(--red); }
+.receive__list { margin-top: 22px; }
+.receive__list li { padding-block: 14px; border-top: 1px solid var(--hair); }
+.receive__list h3 { font-weight: 400; font-size: 20px; line-height: 1.25; }
+.receive__list p { margin-top: 4px; font-size: 16px; line-height: 1.45; color: var(--ink-soft); }
+.receive__doc { position: relative; container-type: inline-size; }
+.receive__sample { position: absolute; right: 14px; bottom: -12px; padding: 3px 9px; border-radius: 99px; background: #0F1E2D; color: #FFF; font-size: 12px; line-height: 1.4; }
+.award, .letter { color: #0F1E2D; background: #FFFEFB; box-shadow: 0 18px 44px rgba(15, 30, 45, 0.18); }
+/* the certificate */
+.award { aspect-ratio: 1.414; padding: 2.2cqw; background: #0F1E2D; }
+.award__page { height: 100%; display: flex; flex-direction: column; align-items: center; padding: 3.4cqw 6cqw 2.6cqw; background: #FFFEFB; border: 0.35cqw solid #C9A96E; text-align: center; line-height: 1.2; }
+.award__crest { width: 18.5cqw; height: auto; }
+.award__org { margin-top: 1.4cqw; font-size: 2.1cqw; color: #80623A; }
+.award__title { margin-top: 1.5cqw; font-size: 5.8cqw; letter-spacing: -0.015em; }
+.award__line { margin-top: 2cqw; font-size: 1.95cqw; color: #4B4844; }
+.award__name { margin-top: 0.4cqw; padding: 0 5cqw 0.5cqw; border-bottom: 1px solid #C9A96E; font-size: 7.4cqw; font-style: italic; line-height: 1.12; }
+.award__course { margin-top: 0.4cqw; font-size: 3.6cqw; }
+.award__detail { margin-top: 0.5cqw; font-size: 1.95cqw; color: #4B4844; }
+.award__foot { width: 100%; margin-top: auto; display: grid; grid-template-columns: repeat(3, 1fr); gap: 5cqw; }
+.award__foot p { padding-top: 0.7cqw; border-top: 1px solid rgba(15, 30, 45, 0.4); font-size: 1.75cqw; color: #4B4844; }
+/* the offer letter */
+.letter { aspect-ratio: 0.707; border-top: 1.6cqw solid #CC111A; font-size: 4.1cqw; line-height: 1.45; }
+.letter__page { height: 100%; display: flex; flex-direction: column; gap: 2.6cqw; padding: 7cqw 8.5cqw; }
+.letter__head { display: flex; align-items: center; gap: 2.4cqw; padding-bottom: 4cqw; border-bottom: 1px solid rgba(15, 30, 45, 0.18); }
+.letter__head .letter__brand svg { height: 7cqw; width: auto; }
+.letter__head span:last-child { margin-left: auto; color: #6A6661; }
+.letter__brand { font-size: 5.6cqw; }
+.letter__title { margin-top: 2.5cqw; font-size: 8.6cqw; line-height: 1.1; letter-spacing: -0.015em; }
+.letter__rows { margin-block: 1cqw; }
+.letter__rows li { display: flex; align-items: flex-end; gap: 3cqw; padding-top: 1.8cqw; }
+.letter__rows li::after { content: ""; flex: 1; margin-bottom: 1.2cqw; border-bottom: 1px solid rgba(15, 30, 45, 0.3); }
+.letter__sign { margin-top: auto; width: 56%; padding-top: 1.4cqw; border-top: 1px solid rgba(15, 30, 45, 0.4); line-height: 1.3; }
+@media (max-width: 1100px) {
+  .receive { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); }
+  .receive__text { grid-column: 1 / -1; }
+  .receive__list { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+}
+@media (max-width: 640px) {
+  .receive { grid-template-columns: minmax(0, 1fr); gap: 16px; padding: 22px 16px; }
+  .receive__list { grid-template-columns: 1fr; gap: 0; margin-top: 14px; }
+  .receive__list li { padding-block: 10px; }
+  .receive__doc--letter .letter { aspect-ratio: 1.62; overflow: hidden; }
+  .receive__doc--letter .letter__page { height: auto; }
+  .receive__list p { font-size: 15px; }
+}
+
 /* ---------- Light / dark switch: a hairline pill whose sun slides across and becomes a moon ---------- */
 .theme { display: grid; place-items: center; flex: none; width: 52px; height: 44px; margin-left: clamp(18px, 2vw, 32px); padding: 0; border: 0; background: none; color: var(--ink); cursor: pointer; }
 .theme__track { position: relative; width: 44px; height: 24px; border: 1px solid var(--hair-strong); border-radius: 999px; transition: border-color 0.4s var(--ease-soft); }
@@ -4272,7 +4321,7 @@ html[data-theme="dark"] {
   --shade: rgba(244, 240, 233, 0.03);
   background: #141311;
 }
-[data-theme="dark"] :is(.section--dark, .is-ink, .join, .site-footer, .flagship__dark, .visual, .os-card__panel, .inst-feature__panel, .inst-feature__plate, .course__player, .course__poster, .aicard__poster, .cert, .win, .ticker__band--ink, .pass, .pay__qr, .st-paper, .mascot-hi__bubble) {
+[data-theme="dark"] :is(.section--dark, .is-ink, .join, .site-footer, .flagship__dark, .visual, .os-card__panel, .inst-feature__panel, .inst-feature__plate, .course__player, .course__poster, .aicard__poster, .cert, .win, .ticker__band--ink, .pass, .pay__qr, .st-paper, .award, .letter, .mascot-hi__bubble) {
   color-scheme: light;
   --white: #FFFFFF; --ivory: #FAF8F5; --stone: #F1ECE5; --ink: #0A0A0A; --ink-soft: #4B4844; --ink-mute: #6A6661;
   --hair: rgba(10, 10, 10, 0.12); --hair-strong: rgba(10, 10, 10, 0.28);

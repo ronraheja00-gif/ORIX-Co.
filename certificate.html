@@ -30,7 +30,9 @@
   <script src="theme.js"></script>
   <link rel="stylesheet" href="style.css">
   <script src="assets/vendor/supabase.js" defer></script>
+  <script src="assets/vendor/qrcode.js" defer></script>
   <script src="script.js" defer></script>
+  <style>@page { size: A4 landscape; margin: 0; }</style>
 </head>
 <body data-page="certificate">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -71,23 +73,7 @@
       <div class="container">
         <h1 class="visually-hidden" id="cert-heading">Certificate</h1>
         <p class="certpage__status" data-cert-status aria-live="polite">Checking certificate…</p>
-        <article class="cert" data-cert-card hidden data-peek="">
-          <div class="cert__frame">
-            <p class="cert__org">Adore Institute of Technology</p>
-            <h2 class="cert__title" data-cert="title"></h2>
-            <p class="cert__line" data-cert="line"></p>
-            <p class="cert__name" data-cert="name"></p>
-            <p class="cert__line" data-cert="completed"></p>
-            <p class="cert__course" data-cert="course"></p>
-            <p class="cert__based" data-cert="based"></p>
-            <p class="cert__detail" data-cert="detail"></p>
-            <div class="cert__foot">
-              <p data-cert="issued"></p>
-              <p data-cert="id"></p>
-            </div>
-            <p class="cert__verify" data-cert="verify"></p>
-          </div>
-        </article>
+        <article class="cert" data-cert-card hidden></article>
         <p class="cert__small" data-cert-small></p>
         <button class="button certpage__print" type="button" data-cert-print hidden><span>Print or save as PDF</span></button>
       </div>

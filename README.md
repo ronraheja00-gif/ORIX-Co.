@@ -219,6 +219,8 @@ Students with the track:
 3. take that week's 5-question quiz (4 right to pass, 30 s between attempts);
 4. once all 10 weeks are passed, enter their name and get a certificate at
    `certificate.html?id=…`, which anyone can open to check it is real.
+   The page, the study space preview and the sample on the sales pages all use one
+   design (`awardPaper()` in script.js); printing gives one A4 landscape page with a QR code.
 
 All of this is decided in the database (`supabase/schema.sql`, section 9): without
 an approved `python-track` order the RPCs answer `no_access`. Quiz answers never

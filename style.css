@@ -3252,24 +3252,17 @@ a.button { text-decoration: none; }
 .certpage { padding-top: calc(var(--header-h) + clamp(40px, 6vw, 80px)); }
 .certpage__status { text-align: center; color: var(--ink-soft); }
 .certpage__status:empty { display: none; }
-.cert { max-width: 880px; margin: 0 auto; padding: 14px; background: #0F1E2D; border-radius: 6px; box-shadow: 0 30px 80px rgba(15, 30, 45, 0.25); }
-.cert__frame { display: grid; justify-items: center; gap: 10px; padding: clamp(32px, 6vw, 72px) clamp(20px, 5vw, 64px); background: #FBF8F3; border: 1px solid #C9A96E; outline: 1px solid #C9A96E; outline-offset: -8px; text-align: center; }
-.cert__badge { width: 64px; height: auto; margin-bottom: 6px; }
-.cert__org { font-size: 13px; letter-spacing: 0.32em; text-transform: uppercase; color: #9C7E54; }
-.cert__title { font-size: clamp(1.8rem, 4.4vw, 3rem); font-weight: 400; line-height: 1.1; margin: 6px 0 10px; }
-.cert__line { font-size: 15px; color: var(--ink-soft); font-style: italic; }
-.cert__name { font-size: clamp(2rem, 5.5vw, 3.6rem); line-height: 1.1; padding: 4px 24px 10px; border-bottom: 1px solid #C9A96E; margin-bottom: 6px; overflow-wrap: anywhere; }
-.cert__course { font-size: clamp(1.3rem, 3vw, 1.9rem); }
-.cert__based { font-size: 14px; color: #9C7E54; }
-.cert__detail { max-width: 36em; font-size: 15px; color: var(--ink-soft); }
-.cert__foot { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 28px; margin-top: 18px; font-size: 13px; color: var(--ink-soft); }
-.cert__verify { font-size: 11px; color: var(--ink-mute); overflow-wrap: anywhere; }
-.cert__small { max-width: 880px; margin: 18px auto 0; font-size: 11px; line-height: 1.6; text-align: center; color: var(--ink-mute); }
+.cert { max-width: 1040px; margin: 0 auto; container-type: inline-size; }
+.cert__small { max-width: 1040px; margin: 18px auto 0; font-size: 11px; line-height: 1.6; text-align: center; color: var(--ink-mute); }
+@media (min-width: 901px) { .cert:not([hidden]) + .cert__small { display: none; } } /* already on the certificate, readable there */
 .certpage__print { display: flex; margin: 24px auto 0; }
 @media print {
   .site-header, .site-footer, .certpage__print, .skip-link, .progress, .grain { display: none !important; }
-  .certpage { padding: 0; }
-  .cert { box-shadow: none; }
+  .cert__small, .certpage__status, .mascot-hi, .peeker { display: none !important; }
+  .certpage, .certpage .container { padding: 0; margin: 0; max-width: none; width: 100%; }
+  .cert { max-width: none; width: 297mm; break-inside: avoid; }
+  .cert .award { aspect-ratio: auto; height: 209mm; overflow: hidden; box-shadow: none; }
+  .cert, .cert * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
   body { background: #fff; }
 }
 .band--sources .marquee__logo { height: calc(clamp(34px, 3.4vw, 50px) * var(--logo-size, 1)); mix-blend-mode: multiply; }
@@ -3292,7 +3285,7 @@ a.button { text-decoration: none; }
 
   /* Small labels a little larger */
   .pill, .works__tag, .stat__label, .pass__admit, .pass__no, .course__price { font-size: 11px; }
-  .band__note, .cert__small, .cert__verify { font-size: 12px; }
+  .band__note, .cert__small { font-size: 12px; }
   .course__play-text { white-space: nowrap; }
 
   /* Week cards: one per row, buttons on the right */
@@ -3584,7 +3577,6 @@ a.button { text-decoration: none; }
 .pcard .peeker { --m: 56px; }
 .pcard:nth-child(2) .peeker { --peek-delay: 4.2s; }
 .apply__form .peeker, .account__panel .peeker { --m: 48px; --peek-delay: 2.4s; }
-.cert .peeker { --m: 56px; }
 .course .peeker { --m: 72px; } @media (max-width: 640px) { .course .peeker { --m: 56px; } }
 @media (max-width: 640px) {
   .band--sources .fold-btn { display: flex; margin: 18px auto 0; border-color: var(--hair-strong); }
@@ -4076,12 +4068,8 @@ body[data-page] .footer__cta-side .button:hover, body[data-page] .footer__cta-si
 .st-pips li { flex: 1; height: 10px; border-radius: 3px; background: rgba(15, 30, 45, 0.14); }
 .st-pips [data-on] { background: var(--st-green); }
 .st-cert__count { margin-top: 8px; }
-.st-paper { display: grid; align-content: center; justify-items: center; gap: 0.5em; aspect-ratio: 1.42; padding: 6%; border: 1px solid var(--st-gold); outline: 1px solid var(--st-gold); outline-offset: -10px; background: #fff; box-shadow: 0 30px 60px -36px rgba(15, 30, 45, 0.6); text-align: center; transition: filter 1s var(--ease-soft), opacity 1s var(--ease-soft); }
+.st-paper { container-type: inline-size; transition: filter 1s var(--ease-soft), opacity 1s var(--ease-soft); }
 .st-paper[data-locked] { filter: grayscale(1); opacity: 0.55; }
-.st-paper__inst { font-size: 16px; color: var(--st-goldink); }
-.st-paper__kind { font-size: clamp(20px, 2vw, 28px); line-height: 1.2; }
-.st-paper__name { max-width: 100%; margin-top: 0.3em; padding: 0 0.6em 0.15em; border-bottom: 1px solid var(--st-line); font-size: clamp(22px, 2.3vw, 34px); font-style: italic; line-height: 1.2; overflow-wrap: anywhere; }
-.st-paper__course { font-size: 16px; color: var(--ink-soft); }
 .st-claim { margin-top: 20px; }
 .st-claim__row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 6px; }
 .st-input { flex: 1 1 220px; min-width: 0; min-height: 48px; padding: 10px 16px; border: 1px solid rgba(15, 30, 45, 0.4); border-radius: 10px; background: #fff; font-size: 18px !important; }
@@ -4281,7 +4269,16 @@ body[data-page] .footer__cta-side .button:hover, body[data-page] .footer__cta-si
 .award__sign .sign { width: 13cqw; height: auto; margin: 0 0 0.2cqw 0.6cqw; }
 .award__sign .sign + p { padding-top: 1cqw; border-top: 1px solid rgba(15, 30, 45, 0.5); }
 .award__check { display: flex; align-items: flex-end; gap: 1.3cqw; }
-.award__qr { width: 7.4cqw; height: 7.4cqw; }
+.award__qr { flex: none; width: 7.4cqw; height: 7.4cqw; }
+.award__qr svg { display: block; width: 100%; height: 100%; }
+.award__name { overflow-wrap: anywhere; }
+/* the student's own certificate: issue date, ID and small print */
+.award--real { aspect-ratio: 1.42; padding-top: 4.4cqw; padding-bottom: 3.4cqw; }
+.award--real .award__crest { width: 11.5cqw; }
+.award--real .award__title { margin-top: 4cqw; font-weight: 400; }
+.award--real .award__line { margin-top: 1.7cqw; }
+.award--real .award__course + .award__line { margin-top: 0.5cqw; }
+.award__small { margin-top: 1.8cqw; padding-top: 1cqw; border-top: 1px solid rgba(15, 30, 45, 0.16); font-size: 1.08cqw; line-height: 1.45; color: #6A6661; overflow-wrap: anywhere; }
 .award__tower { position: absolute; right: 6cqw; top: 4.4cqw; bottom: 4.4cqw; height: calc(100% - 8.8cqw); width: auto; }
 /* the offer letter: company letterhead */
 .letter { aspect-ratio: 0.707; padding: 8cqw 10cqw 5cqw; display: flex; flex-direction: column; font-size: 3.15cqw; line-height: 1.5; color: #1C1B1A; }
@@ -4372,7 +4369,6 @@ html[data-theme="dark"] {
 [data-theme="dark"] :is(.st, .st-wait) { --st-navy: #F4F0E9; --st-goldink: #D8BC86; --st-green: #6FBF8E; --st-line: rgba(244, 240, 233, 0.16); --st-soft: #24221E; --st-bad: #F0797E; }
 [data-theme="dark"] :is(.st-hero, .st-action__card, .st-code, .st-toast, .st .st-btn--gold) { --st-navy: #0F1E2D; }
 [data-theme="dark"] :is(.st-hero, .st-action__card, .st-code) { box-shadow: inset 0 0 0 1px rgba(244, 240, 233, 0.1); }
-[data-theme="dark"] .st-paper { --st-line: rgba(15, 30, 45, 0.14); --st-goldink: #80623A; }
 [data-theme="dark"] :is(.st-main, .st-opt, .st-input, .st-notes__area) { background: #1C1B18; }
 [data-theme="dark"] .st-stop[aria-current] { background: #24221E; box-shadow: none; }
 [data-theme="dark"] .st-stop:hover, [data-theme="dark"] .st-btn--line:hover { background: rgba(244, 240, 233, 0.08); }

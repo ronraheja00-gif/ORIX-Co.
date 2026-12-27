@@ -90,7 +90,6 @@ const CONFIG = {
         { title: "Certificate of Completion", text: "From {institute}, with its own ID that anyone can check online." },
         { title: "Internship offer letter", text: "From {name}, with your role, dates and terms." },
       ],
-      certificate: { line: "This certifies that", completed: "has successfully completed", detail: "including ten weekly lessons and a quiz after each one.", sign: "Authorised signatory", id: "Certificate ID", scan: "Scan to verify" },
       letter: {
         date: "Date:",
         ref: "Ref:",
@@ -750,9 +749,11 @@ const CONFIG = {
     certificate: {
       title: "Certificate of Completion",
       line: "This certifies that",
-      completed: "has completed",
-      detail: "finishing every weekly lesson and passing every quiz.",
+      completed: "has successfully completed",
+      detail: "including every weekly lesson and the quiz after each one.",
       issued: "Issued",
+      sign: "Authorised signatory",
+      scan: "Scan to verify",
       id: "Certificate ID",
       verify: "Verify this certificate at",
       print: "Print or save as PDF",
@@ -2587,30 +2588,55 @@ const CONFIG = {
     return article;
   }
 
+  const paperArt = (cls, src, width, height, load) => h("img", { class: cls, src: `assets/institute/${src}`, alt: "", width, height, loading: load || "lazy", decoding: "async" });
+  // One certificate, used for the sample, the study space preview and the real page (certificate.html).
+  // Sizes are in cqw: put it in a box with `container-type: inline-size` and it scales like a sheet of paper.
+  // `real` = { date, url, based } fills in the student's own details, small print and QR code.
+  function awardPaper(name, course, real) {
+    const T = C.institute.certificate;
+    const p = (cls, text) => h("p", { class: cls || null, text: tpl(text) });
+    const nameEl = p("award__name", "");
+    let qr = paperArt("award__qr", "certificate-qr.svg", 33, 33);
+    if (real && window.qrcode) {
+      const code = window.qrcode(0, "M");
+      code.addData(real.url);
+      code.make();
+      qr = h("div", { class: "award__qr" });
+      qr.innerHTML = code.createSvgTag({ cellSize: 4, margin: 0, scalable: true });
+    }
+    const paper = h("div", { class: real ? "award award--real" : "award", "aria-hidden": real ? null : "true" }, [
+      h("div", { class: "award__head" }, [paperArt("award__crest", "adore-crest.webp", 584, 355, real && "eager"), p("", "{institute}")]),
+      real ? h("h2", { class: "award__title", text: tpl(T.title) }) : p("award__title", T.title),
+      p("award__line", T.line),
+      nameEl,
+      p("award__line", T.completed),
+      p("award__course", course),
+      p("award__line", T.detail),
+      h("div", { class: "award__foot" }, [
+        h("div", { class: "award__sign" }, [paperArt("sign", "signature.svg", 410, 168, real && "eager"), p("", T.sign), p("", "{institute}")]),
+        h("div", { class: "award__check" }, [qr, h("div", null, [p("", T.scan), p("", real ? real.date : T.id)])]),
+      ]),
+      real ? h("div", { class: "award__small" }, [p("", `${T.verify} ${real.url}`), p("", `${real.based ? `${real.based}. ` : ""}${tpl(T.small)}`)]) : null,
+      paperArt("award__tower", "tower.svg", 264, 880, real && "eager"),
+    ]);
+    // Long names get smaller so they stay on one line where they can.
+    paper.setName = (text) => {
+      nameEl.textContent = text;
+      nameEl.style.fontSize = `${text.length > 60 ? 3 : Math.max(4, Math.min(real ? 7.8 : 8.6, 122 / Math.max(1, text.length))).toFixed(2)}cqw`;
+    };
+    paper.setName(name);
+    return paper;
+  }
+
   // Sample certificate and offer letter. All sizes inside are in cqw, so each scales like a picture of paper.
   function receiveBand(c) {
     const R = C.coursePage.receive;
-    const K = R.certificate;
     const L = R.letter;
     const course = tpl(c.title);
     const p = (cls, text) => h("p", { class: cls, text: tpl(text, { course }) });
     const title = h("h2", { class: "receive__title" });
     setRich(title, tpl(R.title));
-    const art = (cls, src, width, height) => h("img", { class: cls, src: `assets/institute/${src}`, alt: "", width, height, loading: "lazy", decoding: "async" });
-    const certificate = h("div", { class: "award", "aria-hidden": "true" }, [
-      h("div", { class: "award__head" }, [art("award__crest", "adore-crest.webp", 584, 355), p("", "{institute}")]),
-      p("award__title", C.institute.certificate.title),
-      p("award__line", K.line),
-      p("award__name", R.name),
-      p("award__line", K.completed),
-      p("award__course", course),
-      p("award__line", K.detail),
-      h("div", { class: "award__foot" }, [
-        h("div", { class: "award__sign" }, [art("sign", "signature.svg", 410, 168), p("", K.sign), p("", "{institute}")]),
-        h("div", { class: "award__check" }, [art("award__qr", "certificate-qr.svg", 33, 33), h("div", null, [p("", K.scan), p("", K.id)])]),
-      ]),
-      art("award__tower", "tower.svg", 264, 880),
-    ]);
+    const certificate = awardPaper(R.name, course);
     const brand = h("p", { class: "letter__brand" });
     brand.innerHTML = '<svg viewBox="0 0 370 530" focusable="false"><path d="M0 4 43 110 184 221 327 110 369 4V144L184 287 0 144Z"/><path d="M0 170 163 293 133 330 52 267Z"/><path d="M369 166 315 266 234 333V485L184 528 134 485V331L184 307Z"/><path d="M134 331 184 307V528L134 485Z"/></svg>';
     brand.append(tpl("{name}"));
@@ -2624,7 +2650,7 @@ const CONFIG = {
       p("", L.more),
       p("letter__bye", L.bye),
       h("div", { class: "letter__sign" }, [
-        h("div", null, [art("sign", "signature.svg", 410, 168), ...L.from.map((t) => p("", t))]),
+        h("div", null, [paperArt("sign", "signature.svg", 410, 168), ...L.from.map((t) => p("", t))]),
         h("div", null, L.accept.map((t) => p("", t))),
       ]),
       p("letter__foot", "{name}  ·  {email}"),
@@ -3360,19 +3386,14 @@ const CONFIG = {
       const done = passedCount();
       const ready = done === total;
       const full = ((user.user_metadata || {}).full_name || "").trim();
-      const name = h("p", { class: "st-paper__name", text: full || t(L.certYour) });
-      const paper = h("div", { class: "st-paper", "aria-hidden": "true", "data-locked": ready || certId ? null : "" }, [
-        h("p", { class: "st-paper__inst", text: t("{institute}") }),
-        h("p", { class: "st-paper__kind", text: t(C.institute.certificate.title) }),
-        name,
-        h("p", { class: "st-paper__course", text: t(c.title) }),
-      ]);
+      const award = awardPaper(full || t(L.certYour), t(c.title));
+      const paper = h("div", { class: "st-paper", "aria-hidden": "true", "data-locked": ready || certId ? null : "" }, [award]);
       const side = h("div", { class: "st-cert__side" }, [
         h("h2", { class: "st-cert__title", text: t(certId ? L.certHave : ready ? L.certReady : L.certTitle) }),
         h("p", { class: "st-cert__text", text: t(certId ? L.certHaveText : ready ? L.certReadyText : c.reward) }),
       ]);
       if (certId) side.append(h("a", { class: "st-btn st-btn--gold", href: `certificate.html?id=${encodeURIComponent(certId)}` }, [h("span", { text: t(L.certView) })]));
-      else if (ready) side.append(claimForm(name));
+      else if (ready) side.append(claimForm(award));
       else
         side.append(
           h("ol", { class: "st-pips", role: "img", "aria-label": t(L.certCount, { done }) }, c.weeks.map((_, w) => h("li", { "data-on": stateOf(w) === "passed" ? "" : null }))),
@@ -3385,7 +3406,7 @@ const CONFIG = {
     function claimForm(preview) {
       const input = h("input", { class: "st-input", type: "text", id: "st-cert-name", name: "full_name", autocomplete: "name", maxlength: "80", "aria-describedby": "st-cert-error" });
       input.value = ((user.user_metadata || {}).full_name || "").trim();
-      input.addEventListener("input", () => (preview.textContent = input.value.trim() || t(L.certYour)));
+      input.addEventListener("input", () => preview.setName(input.value.trim() || t(L.certYour)));
       const err = h("p", { class: "st-cert__error", id: "st-cert-error", role: "alert" });
       const b = btn(t(L.certClaim), "st-btn--gold");
       b.type = "submit";
@@ -3405,8 +3426,7 @@ const CONFIG = {
         drawOverview();
         drawCert();
         drawWeek();
-        preview.textContent = name;
-        certCard.querySelector(".st-paper__name").textContent = name;
+        certCard.querySelector(".award").setName(name);
       });
       return form;
     }
@@ -3444,19 +3464,16 @@ const CONFIG = {
     if (error) return fail(tpl(T.offline));
     const r = Array.isArray(data) ? data[0] : data;
     if (!r) return fail(tpl(T.missing));
-    const set = (k, v) => ($(`[data-cert="${k}"]`).textContent = v);
-    set("title", tpl(T.title));
-    set("line", tpl(T.line));
-    set("name", r.full_name);
-    set("completed", tpl(T.completed));
-    set("course", r.course_title);
-    set("based", r.based_on);
-    set("detail", tpl(T.detail));
-    set("issued", `${tpl(T.issued)} ${new Date(r.issued_at).toLocaleDateString(undefined, { year: "numeric", month: "long", day: "numeric" })}`);
-    set("id", `${tpl(T.id)} ${certId}`);
-    set("verify", `${tpl(T.verify)} ${location.origin}${location.pathname}?id=${certId}`);
+    const card = $("[data-cert-card]");
+    card.replaceChildren(
+      awardPaper(r.full_name, r.course_title, {
+        based: r.based_on,
+        date: `${tpl(T.issued)} ${new Date(r.issued_at).toLocaleDateString("en-GB", { year: "numeric", month: "long", day: "numeric" })}`,
+        url: `${location.origin}${location.pathname}?id=${certId}`,
+      })
+    );
     doc.title = `${r.full_name} · ${tpl(T.title)} · ${C.INSTITUTE_NAME}`;
-    $("[data-cert-card]").hidden = false;
+    card.hidden = false;
     $("[data-cert-status]").textContent = "";
     const pr = $("[data-cert-print]");
     pr.hidden = false;
